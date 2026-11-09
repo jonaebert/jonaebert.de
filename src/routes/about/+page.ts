@@ -59,7 +59,7 @@ export const load: PageLoad = async ({ fetch, params }) => {
 				],
 				supervisory_board: [
 					{
-						title: 'Mitglied des Aufsichtsrats der Flughafen Braunschweig-Wolfsburg GmbH',
+						title: 'Aufsichtsrat der Flughafen Braunschweig-Wolfsburg GmbH',
 						company: 'Flughafen Braunschweig-Wolfsburg GmbH',
 						start: '2026-11',
 						end: '',
@@ -67,6 +67,57 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						skills: [],
 						image: 'logo_stadt_braunschweig.png',
 						link: 'https://www.fhbwe.de'
+					},
+					{
+						title: 'Gesellschafterversammlung der Hafenbetriebesgesellschaft Braunschweig mbH',
+						company: 'Hafenbetriebesgesellschaft Braunschweig mbH',
+						start: '2026-11',
+						end: '',
+						description: [],
+						skills: [],
+						image: 'logo_stadt_braunschweig.png',
+						link: ''
+					},
+					{
+						title:
+							'Mitgliederversammlung der Forschungsflughafen braunschweig e. V. (Stellvertretung)',
+						company: 'Forschungsflughafen braunschweig e. V.',
+						start: '2026-11',
+						end: '',
+						description: [],
+						skills: [],
+						image: 'logo_stadt_braunschweig.png',
+						link: ''
+					},
+					{
+						title: 'Fluglärmkommission',
+						company: 'Fluglärmkommission',
+						start: '2026-11',
+						end: '',
+						description: [],
+						skills: [],
+						image: 'logo_stadt_braunschweig.png',
+						link: ''
+					},
+					{
+						title: 'Beirat des Naturparks Elm-Lappwald',
+						company: 'Naturparks Elm-Lappwald',
+						start: '2026-11',
+						end: '',
+						description: [],
+						skills: [],
+						image: 'logo_stadt_braunschweig.png',
+						link: ''
+					},
+					{
+						title: 'Verbandsversammlung Wasserverband Mittlere Oker (Stellvertretung)',
+						company: 'Wasserverband Mittlere Oker',
+						start: '2026-11',
+						end: '',
+						description: [],
+						skills: [],
+						image: 'logo_stadt_braunschweig.png',
+						link: ''
 					}
 				],
 				work_experience: [
