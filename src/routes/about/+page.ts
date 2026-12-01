@@ -76,7 +76,7 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						end: '',
 						description: [],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_flughafen_bs_wob.webp',
 						link: 'https://www.fhbwe.de'
 					},
 					{
@@ -86,7 +86,7 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						end: '',
 						description: [],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_hafen_braunschweig.webp',
 						link: 'https://www.braunschweig-hafen.de'
 					},
 					{
@@ -97,7 +97,7 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						end: '',
 						description: [],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_forschungsflughafen.webp',
 						link: ''
 					},
 					{
