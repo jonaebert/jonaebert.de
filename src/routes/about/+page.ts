@@ -117,7 +117,7 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						description: [],
 						skills: [],
 						image: 'logo_stadt_braunschweig.png',
-						link: 'https://wasserverband-mittlere-oker.de'
+						link: ''
 					}
 				],
 				work_experience: [
