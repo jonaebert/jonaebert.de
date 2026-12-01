@@ -55,6 +55,17 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						skills: [],
 						image: 'logo_gruene.svg',
 						link: 'https://braunschweig.de'
+					},
+					{
+						title:
+							'Bürger:inmitglied im Umwelt- und Grünflächenausschuss des Rates der Stadt Braunschweig',
+						company: 'Stadt Braunschweig',
+						start: '2025-04',
+						end: '2026-11',
+						description: [],
+						skills: [],
+						image: 'logo_stadt_braunschweig.png',
+						link: 'https://braunschweig.de'
 					}
 				],
 				supervisory_board: [
@@ -239,17 +250,6 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						skills: [],
 						image: 'logo_gruene.svg',
 						link: 'https://gruene-braunschweig.de'
-					},
-					{
-						title:
-							'Bürger:inmitglied im Umwelt- und Grünflächenausschuss des Rates der Stadt Braunschweig',
-						company: 'Stadt Braunschweig',
-						start: '2025-04',
-						end: '2026-11',
-						description: [],
-						skills: [],
-						image: 'logo_stadt_braunschweig.png',
-						link: 'https://braunschweig.de'
 					},
 					{
 						title: 'Plakatiermanager:in im Wahlkampfteam Bundestagswahl 2025',
