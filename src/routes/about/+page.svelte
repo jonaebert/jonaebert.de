@@ -246,18 +246,28 @@
 													<div
 														class="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-zinc-50 dark:bg-zinc-900 grid place-items-center overflow-hidden"
 													>
-														<a
-															href={item.link}
-															target="_blank"
-															rel="noreferrer"
-															class="grid place-items-center h-full w-full"
-														>
-															<Image
-																classNames="h-7 w-7 sm:h-8 sm:w-8 rounded-full"
-																src={`/about_logos/${item.image}`}
-																alt={`Logo von ${item.company}`}
-															/>
-														</a>
+														{#if item.link}
+															<a
+																href={item.link}
+																target="_blank"
+																rel="noreferrer"
+																class="grid place-items-center h-full w-full"
+															>
+																<Image
+																	classNames="h-7 w-7 sm:h-8 sm:w-8 rounded-full"
+																	src={`/about_logos/${item.image}`}
+																	alt={`Logo von ${item.company}`}
+																/>
+															</a>
+														{:else}
+															<div class="grid place-items-center h-full w-full">
+																<Image
+																	classNames="h-7 w-7 sm:h-8 sm:w-8 rounded-full"
+																	src={`/about_logos/${item.image}`}
+																	alt={`Logo von ${item.company}`}
+																/>
+															</div>
+														{/if}
 													</div>
 												</div>
 											</div>
@@ -274,14 +284,18 @@
 															{item.title}
 														</div>
 														<div class="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-															<a
-																href={item.link}
-																target="_blank"
-																rel="noreferrer"
-																class="hover:underline"
-															>
+															{#if item.link}
+																<a
+																	href={item.link}
+																	target="_blank"
+																	rel="noreferrer"
+																	class="hover:underline"
+																>
+																	{item.company}
+																</a>
+															{:else}
 																{item.company}
-															</a>
+															{/if}
 														</div>
 													</div>
 
