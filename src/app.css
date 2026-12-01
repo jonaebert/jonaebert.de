@@ -46,108 +46,20 @@
 	--bubble-highlight: #d8c95e;
 }
 
-@layer utilities {
-	.text-accent {
-		color: var(--accent);
-	}
-	.bg-accent {
-		background-color: var(--accent);
-	}
-	.bg-accent-hover:hover {
-		background-color: var(--accent-hover);
-	}
-	.ring-accent {
-		--tw-ring-color: var(--accent);
-	}
-	.border-accent {
-		border-color: var(--accent);
-	}
-
-	/* Mach's Grün Farben */
-	.bg-tanne {
-		background-color: var(--tanne);
-	}
-	.bg-klee {
-		background-color: var(--klee);
-	}
-	.bg-grashalm {
-		background-color: var(--grashalm);
-	}
-	.bg-sand {
-		background-color: var(--sand);
-	}
-	.bg-magenta {
-		background-color: var(--magenta);
-	}
-
-	/* Textfarben */
-	.text-tanne {
-		color: var(--tanne);
-	}
-	.text-klee {
-		color: var(--klee);
-	}
-	.text-grashalm {
-		color: var(--grashalm);
-	}
-	.text-sand {
-		color: var(--sand);
-	}
-	.text-magenta {
-		color: var(--magenta);
-	}
-
-	/* Borderfarben */
-	.border-tanne {
-		border-color: var(--tanne);
-	}
-	.border-klee {
-		border-color: var(--klee);
-	}
-	.border-grashalm {
-		border-color: var(--grashalm);
-	}
-	.border-sand {
-		border-color: var(--sand);
-	}
-	.border-magenta {
-		border-color: var(--magenta);
-	}
-
-	/* Ringfarben (für Focus-States) */
-	.ring-tanne {
-		--tw-ring-color: var(--tanne);
-	}
-	.ring-klee {
-		--tw-ring-color: var(--klee);
-	}
-	.ring-grashalm {
-		--tw-ring-color: var(--grashalm);
-	}
-	.ring-sand {
-		--tw-ring-color: var(--sand);
-	}
-	.ring-magenta {
-		--tw-ring-color: var(--magenta);
-	}
-
-	/* Hover-States */
-	.hover\:bg-tanne:hover {
-		background-color: var(--tanne);
-	}
-	.hover\:bg-klee:hover {
-		background-color: var(--klee);
-	}
-}
-
 @theme {
 	/* Fonts */
 	--font-ubuntu: Ubuntu;
 	--font-barlow: Barlow;
 	--font-barlow-condensed: Barlow Condensed;
 
-	/* Colors */
+	/* Colors (als Tailwind-Farben registriert, damit auch Opazitäten wie bg-tanne/20 funktionieren) */
 	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-tanne: var(--tanne);
+	--color-klee: var(--klee);
+	--color-grashalm: var(--grashalm);
+	--color-sand: var(--sand);
+	--color-magenta: var(--magenta);
 }
 
 /*
@@ -173,14 +85,6 @@ body {
 	@apply font-ubuntu;
 }
 
-/* Container für den Inhalt mit Abstand */
-.container {
-	padding-left: 5%;
-	padding-right: 5%;
-	max-width: 100%;
-	margin: 0 auto;
-}
-
 /* Styles for Privacy */
 @media print {
 	.ms-editor-squiggles-container {
@@ -191,13 +95,60 @@ body {
 	all: initial;
 }
 
-/* Buttons */
-.button-m {
-	@apply py-3;
-	@apply px-6;
-	@apply rounded-full;
-	@apply font-bold;
-	@apply cursor-pointer;
+/* ==========================================================
+   Design-System: einheitliche Bausteine für alle Seiten
+   ========================================================== */
+@layer components {
+	/* Überschriften */
+	.page-title {
+		@apply text-3xl font-semibold tracking-tight text-balance sm:text-4xl;
+	}
+	.section-title {
+		@apply text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-zinc-50;
+	}
+
+	/* Eyebrow-Label (Pille mit Punkt) */
+	.eyebrow {
+		@apply inline-flex w-fit items-center gap-2 rounded-full border border-zinc-200/70 bg-white/70 px-3 py-1 text-xs text-zinc-700 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-900/60 dark:text-zinc-200;
+	}
+	.eyebrow-on-image {
+		@apply inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-white/90 backdrop-blur;
+	}
+	.eyebrow-dot {
+		@apply h-2 w-2 rounded-full bg-accent;
+	}
+	/* Auf Bild-/Tannen-Bannern ist accent zu dunkel – dort Grashalm verwenden */
+	.eyebrow-on-image .eyebrow-dot {
+		@apply bg-grashalm;
+	}
+
+	/* Karten */
+	.card {
+		@apply rounded-2xl border border-zinc-200/70 bg-white dark:border-zinc-800/70 dark:bg-zinc-950;
+	}
+	.card-muted {
+		@apply rounded-2xl border border-zinc-200/70 bg-zinc-50 dark:border-zinc-800/70 dark:bg-zinc-900/40;
+	}
+
+	/* Buttons */
+	.btn {
+		@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-300 ease-in-out hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 motion-reduce:hover:scale-100;
+	}
+	.btn-primary {
+		@apply bg-accent text-white hover:bg-accent-hover dark:text-zinc-950;
+	}
+	.btn-secondary {
+		@apply text-accent ring-1 ring-accent/40 ring-inset hover:bg-zinc-50 dark:hover:bg-zinc-900/40;
+	}
+	.btn-neutral {
+		@apply bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white;
+	}
+	.btn-campaign {
+		@apply bg-magenta text-white hover:bg-magenta/90;
+	}
+	.btn-lg {
+		@apply px-6 py-3;
+	}
 }
 
 /* Theme Switch */
