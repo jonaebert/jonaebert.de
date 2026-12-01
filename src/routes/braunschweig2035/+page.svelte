@@ -86,7 +86,7 @@
 					<h2
 						class="font-barlow-condensed uppercase text-3xl md:text-4xl text-zinc-900 dark:text-white"
 					>
-						Aktuelles <span class="text-tanne">zur Wahl</span>
+						Aktuelles <span class="text-tanne">aus Braunschweig</span>
 					</h2>
 					<p class="mt-2 text-lg text-zinc-600 dark:text-zinc-800">
 						Neuigkeiten, Veranstaltungen und meine Positionen zu aktuellen Themen
@@ -96,8 +96,7 @@
 
 			{#if posts.length === 0}
 				<p class="text-zinc-600 dark:text-zinc-800 text-center">
-					Aktuell keine Beiträge zur Kommunalwahl gefunden. <br /> Bitte schauen Sie später noch einmal
-					vorbei.
+					Aktuell keine Beiträge gefunden. <br /> Bitte schauen Sie später noch einmal vorbei.
 				</p>
 			{:else}
 				<Blog {posts} limit={4} />

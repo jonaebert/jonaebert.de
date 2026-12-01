@@ -25,14 +25,10 @@
 				>
 					<Icon name="star" classes="h-6 w-6" />
 				</div>
-				<h3
-					class="mb-3 text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-				>
-					Wahlkampf unterstützen
-				</h3>
+				<h3 class="subsection-title mb-3">Aktiv werden</h3>
 				<p class="text-zinc-600 dark:text-zinc-400 mb-4">
-					Helfen Sie mit bei Plakataktionen, an Infoständen oder beim digitalen Wahlkampf – jede
-					Hilfe zählt!
+					Machen Sie mit bei Aktionen, an Infoständen oder in unseren Arbeitsgruppen – jede Hilfe
+					zählt!
 				</p>
 				<a
 					href="https://gruene-braunschweig.gruenes-cms.de/startseite-1"
@@ -50,13 +46,13 @@
 				</div>
 				<h3 class="subsection-title mb-3">Spenden</h3>
 				<p class="text-zinc-600 dark:text-zinc-400 mb-4">
-					Finanzielle Unterstützung hilft uns dabei, den Wahlkampf professionell zu führen und eine
-					hohe Sichtbarkeit zu erreichen.
+					Finanzielle Unterstützung hilft uns dabei, grüne Politik in Braunschweig sichtbar zu
+					machen und voranzubringen.
 				</p>
 				<div class="text-xs text-zinc-600 dark:text-zinc-400 mb-4">
 					<p class="font-bold">HINWEIS:</p>
 					<p>
-						Ich selbst nehme keine Spenden an. Wenn Sie unseren Wahlkampf in Braunschweig jedoch
+						Ich selbst nehme keine Spenden an. Wenn Sie unsere Arbeit in Braunschweig jedoch
 						unterstützen möchten, haben Sie die Möglichkeit, an den Kreisverband von BÜNDNIS 90/DIE
 						GRÜNEN Braunschweig zu spenden.
 					</p>

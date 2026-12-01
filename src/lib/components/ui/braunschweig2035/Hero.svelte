@@ -76,8 +76,9 @@
 			</h1>
 
 			<p class="text-xl md:text-2xl text-white/90 max-w-lg">
-				Ich kandidiere für den Stadtbezirksrat und Stadtrat, um mich für Klimaschutz, soziale
-				Gerechtigkeit und eine klimaresiliente Stadt, in der alle gut leben können, einzusetzen.
+				Seit der Kommunalwahl 2026 bin ich im Rat der Stadt und im Stadtbezirksrat und setze mich
+				dort für Klimaschutz, soziale Gerechtigkeit und eine klimaresiliente Stadt ein, in der alle
+				gut leben können.
 			</p>
 
 			<div class="flex flex-wrap gap-4 pt-4">
@@ -86,7 +87,7 @@
 					href="/braunschweig2035#mitmachen"
 					class="btn btn-lg border border-white/30 bg-white/10 text-white hover:bg-white/20"
 				>
-					Jetzt unterstützen
+					Mitmachen
 				</a>
 			</div>
 		</div>

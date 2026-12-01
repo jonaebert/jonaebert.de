@@ -5,8 +5,8 @@
 			Mach's Grün
 		</h2>
 		<p class="text-lg text-zinc-700 dark:text-zinc-800 max-w-2xl mx-auto mb-8">
-			Jede Stimme zählt! Geben Sie mir Ihre bei der Kommunalwahl 2026 und lassen Sie uns gemeinsam
-			etwas bewegen!
+			Danke für Ihre Stimme bei der Kommunalwahl 2026! Lassen Sie uns jetzt gemeinsam Braunschweig
+			zukunftsfähig gestalten.
 		</p>
 		<div class="flex flex-wrap justify-center gap-4">
 			<a
