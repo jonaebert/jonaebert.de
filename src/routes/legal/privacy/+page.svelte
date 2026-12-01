@@ -133,17 +133,11 @@
 					</p>
 
 					<div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-						<a
-							class="text-accent underline underline-offset-4 decoration-zinc-300 hover:decoration-current dark:decoration-zinc-700 break-all"
-							href={`mailto:${contact.mail}`}
-						>
+						<a class="link break-all" href={`mailto:${contact.mail}`}>
 							{contact.mail}
 						</a>
 
-						<a
-							class="text-accent underline underline-offset-4 decoration-zinc-300 hover:decoration-current dark:decoration-zinc-700 break-all"
-							href="/legal/imprint"
-						>
+						<a class="link break-all" href="/legal/imprint">
 							{uri.url.protocol}//{uri.url.host}/legal/imprint
 						</a>
 					</div>
@@ -163,9 +157,8 @@
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Nach der DSGVO stehen Ihnen die nachfolgend aufgeführten Rechte zu, die Sie jederzeit bei
-					dem unter <a href="#controller" class="text-accent underline underline-offset-4"
-						>Verantwortliche Stelle</a
-					> genannten Verantwortlichen geltend machen können:
+					dem unter <a href="#controller" class="link">Verantwortliche Stelle</a> genannten Verantwortlichen
+					geltend machen können:
 				</p>
 
 				<ul class="mt-5 grid gap-3">
@@ -231,7 +224,7 @@
 					<div
 						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
-						<h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">Widerrufsrecht</h3>
+						<h3 class="subsection-title">Widerrufsrecht</h3>
 						<p class="mt-2 text-zinc-700 dark:text-zinc-300">
 							Sie haben das Recht, die von Ihnen erteilte Einwilligung zur Datenverarbeitung
 							jederzeit zu widerrufen.
@@ -241,9 +234,7 @@
 					<div
 						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
-						<h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">
-							Widerspruchsrecht
-						</h3>
+						<h3 class="subsection-title">Widerspruchsrecht</h3>
 						<p class="mt-2 text-zinc-700 dark:text-zinc-300">
 							Sie haben das Recht, jederzeit gegen die Verarbeitung Ihrer Daten, die wir auf unser
 							berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO stützen, Widerspruch
@@ -399,7 +390,7 @@
 					</p>
 					<div class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
 						<a
-							class="text-accent underline underline-offset-4 decoration-zinc-300 hover:decoration-current dark:decoration-zinc-700 break-all"
+							class="link break-all"
 							href="https://www.hetzner.de/"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -407,7 +398,7 @@
 							Internetseite
 						</a>
 						<a
-							class="text-accent underline underline-offset-4 decoration-zinc-300 hover:decoration-current dark:decoration-zinc-700 break-all"
+							class="link break-all"
 							href="https://www.hetzner.de/rechtliches/datenschutz"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -477,19 +468,19 @@
 
 						<div class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
 							<a
-								class="text-accent underline underline-offset-4 break-all"
+								class="link break-all"
 								href="https://www.cloudflare.com/"
 								target="_blank"
 								rel="noopener noreferrer">Internetseite</a
 							>
 							<a
-								class="text-accent underline underline-offset-4 break-all"
+								class="link break-all"
 								href="https://www.cloudflare.com/privacypolicy/"
 								target="_blank"
 								rel="noopener noreferrer">Datenschutzerklärung</a
 							>
 							<a
-								class="text-accent underline underline-offset-4 break-all"
+								class="link break-all"
 								href="https://blog.cloudflare.com/what-cloudflare-logs/"
 								target="_blank"
 								rel="noopener noreferrer">Umfang der Datenerfassung</a
@@ -540,7 +531,7 @@
 
 					<div class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
 						<a
-							class="text-accent underline underline-offset-4 decoration-zinc-300 hover:decoration-current dark:decoration-zinc-700 break-all"
+							class="link break-all"
 							href="https://www.cloudflare.com/"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -548,7 +539,7 @@
 							Internetseite
 						</a>
 						<a
-							class="text-accent underline underline-offset-4 decoration-zinc-300 hover:decoration-current dark:decoration-zinc-700 break-all"
+							class="link break-all"
 							href="https://www.cloudflare.com/privacypolicy/"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -593,9 +584,7 @@
 				<div
 					class="mt-6 rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 				>
-					<h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">
-						Angaben zu dem von uns genutzten Drittanbieter
-					</h3>
+					<h3 class="subsection-title">Angaben zu dem von uns genutzten Drittanbieter</h3>
 					<p class="mt-2 text-zinc-700 dark:text-zinc-300">
 						Das Kontaktformular übermittelt Daten an eine selbstgehostete Instanz von n8n bei
 						Hetzner. Die erhaltenen Nachrichten und Daten werden von unserer Seite umgehend nach der
@@ -604,7 +593,7 @@
 
 					<div class="mt-3">
 						<a
-							class="text-accent underline underline-offset-4 break-all"
+							class="link break-all"
 							href="https://www.hetzner.de/rechtliches/datenschutz"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -669,7 +658,7 @@
 							<div class="mt-1 font-medium text-zinc-950 dark:text-zinc-50">{item.handle}</div>
 							<div class="mt-4 text-xs">
 								<a
-									class="text-accent underline underline-offset-4 break-all"
+									class="link break-all"
 									href={item.privacyUrl}
 									target="_blank"
 									rel="noopener noreferrer">Zur Datenschutzerklärung von {item.label}</a

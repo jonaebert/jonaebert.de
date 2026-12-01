@@ -297,13 +297,7 @@
 							/>
 							<span class="text-sm text-zinc-800 dark:text-zinc-200">
 								Ich bin mit der
-								<a
-									class="text-accent hover:underline underline-offset-4"
-									href="/legal/privacy"
-									target="_blank"
-								>
-									Datenschutzerklärung
-								</a>
+								<a class="link" href="/legal/privacy" target="_blank"> Datenschutzerklärung </a>
 								einverstanden.
 							</span>
 						</label>
@@ -417,7 +411,7 @@
 			<div class="lg:sticky lg:top-24 space-y-6">
 				{#if barrierChecked}
 					<div class="rounded-2xl border border-accent/30 bg-accent/10 p-6">
-						<h3 class="text-base font-semibold text-accent">Barriere melden</h3>
+						<h3 class="box-title text-accent">Barriere melden</h3>
 						<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
 							Wenn du magst, nenne kurz Seite/Ort, was genau nicht funktioniert und welches
 							Gerät/Browser du nutzt.
@@ -425,17 +419,14 @@
 					</div>
 				{/if}
 				<div class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-6">
-					<h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">Kontaktwege</h3>
+					<h3 class="box-title">Kontaktwege</h3>
 
 					<div class="mt-4 space-y-3">
 						<div
 							class="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
 							<div class="text-sm font-medium text-zinc-900 dark:text-zinc-100">E-Mail</div>
-							<a
-								class="mt-1 block break-all text-accent hover:underline underline-offset-4 text-sm"
-								href="mailto:{contact.mail}"
-							>
+							<a class="link mt-1 block break-all text-sm" href="mailto:{contact.mail}">
 								{contact.mail}
 							</a>
 						</div>

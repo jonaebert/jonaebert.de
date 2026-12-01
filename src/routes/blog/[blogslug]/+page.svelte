@@ -217,10 +217,8 @@
 					/>
 
 					<!-- Infos -->
-					<div
-						class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-4"
-					>
-						<h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Infos</h2>
+					<div class="box">
+						<h2 class="box-title">Infos</h2>
 
 						<dl class="mt-3 space-y-3 text-sm">
 							{#if post?.updatedAt}

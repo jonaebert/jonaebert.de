@@ -287,10 +287,8 @@
 				<!-- Right column -->
 				<div class="lg:col-span-4 space-y-4 lg:sticky lg:top-24 self-start">
 					<!-- Actions -->
-					<div
-						class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-zinc-50 dark:bg-zinc-900/40 p-4"
-					>
-						<h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Aktionen</h2>
+					<div class="box">
+						<h2 class="box-title">Aktionen</h2>
 
 						<div class="mt-3 grid gap-3">
 							{#if event.externalEventURL}
@@ -317,10 +315,8 @@
 					</div>
 
 					<!-- Details -->
-					<div
-						class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-4"
-					>
-						<h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Details</h2>
+					<div class="box">
+						<h2 class="box-title">Details</h2>
 
 						<dl class="mt-3 space-y-3 text-sm">
 							<div

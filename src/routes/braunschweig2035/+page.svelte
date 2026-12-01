@@ -39,14 +39,12 @@
 					>
 						<Icon name="earth" classes="h-6 w-6 stroke-20" />
 					</div>
-					<h3 class="text-xl font-bold mb-3">Klimaneutrale Stadt</h3>
+					<h3 class="subsection-title mb-3">Klimaneutrale Stadt</h3>
 					<p class="text-zinc-600 dark:text-zinc-400 mb-4">
 						Bis 2035 soll Braunschweig klimaneutral werden – mit sozialem Ausgleich und innovativen
 						Lösungen für die Bereiche Energie, Verkehr und Bauen.
 					</p>
-					<a href="/braunschweig2035/climate" class="text-accent font-medium hover:underline"
-						>Mehr erfahren</a
-					>
+					<a href="/braunschweig2035/climate" class="link font-medium">Mehr erfahren</a>
 				</div>
 
 				<!-- Thema 2 -->
@@ -58,12 +56,12 @@
 					>
 						<Icon name="pin" classes="h-6 w-6" />
 					</div>
-					<h3 class="text-xl font-bold mb-3">Lebenswerte Quartiere</h3>
+					<h3 class="subsection-title mb-3">Lebenswerte Quartiere</h3>
 					<p class="text-zinc-600 dark:text-zinc-400 mb-4">
 						Entsiegelung vorantreiben, Grünflächen erhalten und lebendige Nachbarschaften für alle
 						Generationen fördern. Für eine klimaresiliente Stadt, in der alle gut leben können!
 					</p>
-					<!--<a href="/wohnraum" class="text-accent font-medium hover:underline">Mehr erfahren</a>-->
+					<!--<a href="/wohnraum" class="link font-medium">Mehr erfahren</a>-->
 				</div>
 
 				<!-- Thema 3 -->
@@ -75,12 +73,12 @@
 					>
 						<Icon name="lightning" classes="h-6 w-6" />
 					</div>
-					<h3 class="text-xl font-bold mb-3">Moderne Mobilität</h3>
+					<h3 class="subsection-title mb-3">Moderne Mobilität</h3>
 					<p class="text-zinc-600 dark:text-zinc-400 mb-4">
 						Sichere Radwege, ein attraktiver ÖPNV und autofreie Zonen sind wichtig, damit sich alle
 						gut und sicher in der Stadt fortbewegen können.
 					</p>
-					<!--<a href="/mobilitaet" class="text-accent font-medium hover:underline">Mehr erfahren</a>-->
+					<!--<a href="/mobilitaet" class="link font-medium">Mehr erfahren</a>-->
 				</div>
 			</div>
 		</div>

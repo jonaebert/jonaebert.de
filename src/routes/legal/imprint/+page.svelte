@@ -93,11 +93,7 @@
 					>
 						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Web</div>
 						<div class="mt-1">
-							<a
-								class="text-accent underline underline-offset-4 break-all"
-								href={contact.web}
-								rel="me noopener noreferrer"
-							>
+							<a class="link break-all" href={contact.web} rel="me noopener noreferrer">
 								{uri.url.protocol}//{uri.url.host}{contact.web}
 							</a>
 						</div>
@@ -108,7 +104,7 @@
 					>
 						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Mail</div>
 						<div class="mt-1">
-							<a class="text-accent underline underline-offset-4" href={`mailto:${contact.mail}`}>
+							<a class="link" href={`mailto:${contact.mail}`}>
 								{contact.mail}
 							</a>
 						</div>
@@ -146,9 +142,7 @@
 			</section>
 
 			<section id="links" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50">
-					Haftung für Links
-				</h3>
+				<h3 class="subsection-title">Haftung für Links</h3>
 				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen
 					Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.

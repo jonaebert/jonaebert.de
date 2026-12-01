@@ -205,9 +205,7 @@
 			{#each headings.sections as section}
 				<section id={`cv-${section.key}`} class="scroll-mt-24">
 					<div>
-						<h3
-							class="text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-						>
+						<h3 class="subsection-title">
 							{section.title}
 						</h3>
 

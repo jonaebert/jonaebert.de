@@ -37,7 +37,7 @@
 				<a
 					href="https://gruene-braunschweig.gruenes-cms.de/startseite-1"
 					target="_blank"
-					class="text-accent font-medium hover:underline">Mehr erfahren</a
+					class="link font-medium">Mehr erfahren</a
 				>
 			</div>
 
@@ -48,11 +48,7 @@
 				>
 					<Icon name="donation" classes="h-6 w-6" />
 				</div>
-				<h3
-					class="mb-3 text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-				>
-					Spenden
-				</h3>
+				<h3 class="subsection-title mb-3">Spenden</h3>
 				<p class="text-zinc-600 dark:text-zinc-400 mb-4">
 					Finanzielle Unterstützung hilft uns dabei, den Wahlkampf professionell zu führen und eine
 					hohe Sichtbarkeit zu erreichen.
@@ -65,10 +61,8 @@
 						GRÜNEN Braunschweig zu spenden.
 					</p>
 				</div>
-				<a
-					href="https://gruene-braunschweig.de"
-					target="_blank"
-					class="text-accent font-medium hover:underline">Jetzt spenden</a
+				<a href="https://gruene-braunschweig.de" target="_blank" class="link font-medium"
+					>Jetzt spenden</a
 				>
 			</div>
 
@@ -79,16 +73,12 @@
 				>
 					<Icon name="comment" classes="h-6 w-6" />
 				</div>
-				<h3
-					class="mb-3 text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-				>
-					Ideen einbringen
-				</h3>
+				<h3 class="subsection-title mb-3">Ideen einbringen</h3>
 				<p class="text-zinc-600 dark:text-zinc-400 mb-4">
 					Ihre Meinung ist mir wichtig! Teilen Sie mir Ihre Anliegen und Vorschläge für Braunschweig
 					mit.
 				</p>
-				<a href="/contact" class="text-accent font-medium hover:underline">Kontakt aufnehmen</a>
+				<a href="/contact" class="link font-medium">Kontakt aufnehmen</a>
 			</div>
 		</div>
 	</div>
