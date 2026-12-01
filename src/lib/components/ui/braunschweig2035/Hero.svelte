@@ -42,7 +42,7 @@
 		<div class="absolute w-[200%] h-[40%] bg-magenta transform -rotate-12"></div>
 	</div>
 
-	<div class="container mx-auto px-4 grid lg:grid-cols-2 gap-8 items-center pt-32 z-20">
+	<div class="px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-center pt-32 z-20">
 		<!-- Left Content -->
 		<div class="text-white space-y-6">
 			<div class="inline-block bg-grashalm text-tanne px-4 py-2 rounded-full text-sm font-bold">
@@ -80,15 +80,10 @@
 			</p>
 
 			<div class="flex flex-wrap gap-4 pt-4">
-				<a
-					href="/braunschweig2035#themen"
-					class="px-6 py-3 bg-accent text-white rounded-lg font-medium hover:bg-accent/90 transition-colors"
-				>
-					Meine Themen
-				</a>
+				<a href="/braunschweig2035#themen" class="btn btn-primary btn-lg"> Meine Themen </a>
 				<a
 					href="/braunschweig2035#mitmachen"
-					class="px-6 py-3 border-2 border-white/30 text-white rounded-lg font-medium bg-white/10 hover:bg-white/20 transition-colors"
+					class="btn btn-lg border border-white/30 bg-white/10 text-white hover:bg-white/20"
 				>
 					Jetzt unterstützen
 				</a>
@@ -105,7 +100,7 @@
 					classNames="relative w-full max-w-md max-h-[25vh] rounded-2xl shadow-2xl"
 				/>
 				<div
-					class="-mt-7 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-4 py-2 rounded-lg text-center"
+					class="-mt-7 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-4 py-2 rounded-xl text-center"
 				>
 					<span class="font-bold text-accent">{name}</span>
 					<span class="text-sm text-zinc-600 dark:text-zinc-400"> ({pronouns})</span>
