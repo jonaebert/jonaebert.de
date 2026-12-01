@@ -6,7 +6,6 @@
 		faYoutube,
 		faTiktok,
 		faLinkedinIn,
-		faGithub,
 		faMastodon,
 		faBluesky,
 		faFacebookF
@@ -32,7 +31,6 @@
 		{ href: 'https://www.youtube.com/@jonaebertbs', icon: faYoutube, label: 'YouTube' },
 		{ href: 'https://www.tiktok.com/@jonaebertbs', icon: faTiktok, label: 'TikTok' },
 		{ href: 'https://www.linkedin.com/in/jonaebert', icon: faLinkedinIn, label: 'LinkedIn' },
-		{ href: 'https://github.com/jonaebert', icon: faGithub, label: 'GitHub' },
 		{ href: '/rss.xml', icon: faRss, label: 'RSS Feed' }
 	];
 </script>
