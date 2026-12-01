@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { pageTitle } from '#lib/util/title.js';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { name, pronouns, je_cms_base_url, uri } from '#lib/store.js';
+	import { je_cms_base_url, uri } from '#lib/store.js';
 	import { FormatDate } from '#lib/util/date.js';
 	import Image from '#lib/components/ui/Image.svelte';
 	import Copyright from '#lib/components/ui/Copyright.svelte';
@@ -87,7 +88,7 @@
 </script>
 
 <svelte:head>
-	<title>{post?.title} – {name} ({pronouns})</title>
+	<title>{pageTitle(post?.title)}</title>
 	<link rel="canonical" href={uri.url.href} />
 	<meta property="og:title" content={post?.title} />
 	{#if post?.cover}

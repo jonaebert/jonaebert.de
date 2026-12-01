@@ -2,7 +2,12 @@
 	import { page } from '$app/state';
 	import Image from '#lib/components/ui/Image.svelte';
 	import { img_alte_waage } from '#lib/store.js';
+	import { pageTitle } from '#lib/util/title.js';
 </script>
+
+<svelte:head>
+	<title>{pageTitle(`Fehler ${page.status}`)}</title>
+</svelte:head>
 
 <section class="container py-8 sm:py-12">
 	<div

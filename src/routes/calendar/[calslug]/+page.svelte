@@ -1,12 +1,6 @@
 <script lang="ts">
-	import {
-		name,
-		je_cms_base_url,
-		je_api_base_url,
-		pronouns,
-		uri,
-		img_alte_waage
-	} from '#lib/store.js';
+	import { pageTitle } from '#lib/util/title.js';
+	import { je_cms_base_url, je_api_base_url, uri, img_alte_waage } from '#lib/store.js';
 	import { goto } from '$app/navigation';
 	import { FormatDate } from '#lib/util/date.js';
 	import { Icon, type IconName } from '#lib/components/icons/index.js';
@@ -150,7 +144,7 @@
 </script>
 
 <svelte:head>
-	<title>{event.subject} – {name} ({pronouns})</title>
+	<title>{pageTitle(event.subject)}</title>
 	<link rel="canonical" href={uri.url.href} />
 	<meta property="og:title" content={event.subject} />
 	<meta property="og:image" content={getCoverUrl(event.cover, false)} />
