@@ -31,9 +31,7 @@
 
 			<div class="grid md:grid-cols-3 gap-8">
 				<!-- Thema 1 -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-6 rounded-2xl shadow-sm hover:shadow-lg transition-shadow"
-				>
+				<div class="card p-6 shadow-sm transition-shadow hover:shadow-lg">
 					<div
 						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
 					>
@@ -48,9 +46,7 @@
 				</div>
 
 				<!-- Thema 2 -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-6 rounded-2xl shadow-sm hover:shadow-lg transition-shadow"
-				>
+				<div class="card p-6 shadow-sm transition-shadow hover:shadow-lg">
 					<div
 						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
 					>
@@ -65,9 +61,7 @@
 				</div>
 
 				<!-- Thema 3 -->
-				<div
-					class="bg-white dark:bg-zinc-800 p-6 rounded-2xl shadow-sm hover:shadow-lg transition-shadow"
-				>
+				<div class="card p-6 shadow-sm transition-shadow hover:shadow-lg">
 					<div
 						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
 					>
