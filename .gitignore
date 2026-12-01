@@ -414,3 +414,5 @@ src/lib/api/openapi.ts
 
 # Ignore test route
 src/routes/test
+# Claude Code (lokale Einstellungen, nicht committen)
+.claude/
