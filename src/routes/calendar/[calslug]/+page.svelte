@@ -86,8 +86,7 @@
 				return {
 					label: 'Hier kannst du mich treffen',
 					iconName: 'meet',
-					class: `${base} bg-emerald-50 text-emerald-700 border-emerald-200
-					        dark:bg-emerald-950/35 dark:text-emerald-200 dark:border-emerald-900/60`
+					class: `${base} bg-accent/10 text-accent border-accent/30`
 				};
 			case 'tentative':
 				return {
@@ -150,8 +149,8 @@
 	<meta property="og:image" content={getCoverUrl(event.cover, false)} />
 </svelte:head>
 
-<section class="container py-10 sm:py-14">
-	<div class="max-w-5xl mx-auto space-y-6">
+<section>
+	<div class="space-y-6">
 		<!-- HEADER / HERO -->
 		<div
 			class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
@@ -178,7 +177,7 @@
 				</div>
 				<div class="absolute inset-0 bg-zinc-950/45 dark:bg-zinc-950/55" aria-hidden="true"></div>
 			{:else}
-				<div class="absolute inset-0 bg-emerald-900 dark:bg-emerald-950"></div>
+				<div class="absolute inset-0 bg-tanne dark:bg-zinc-900" aria-hidden="true"></div>
 			{/if}
 
 			<BubbleBackground preset="section" />
@@ -233,9 +232,7 @@
 				</div>
 
 				<div class="mt-auto max-w-3xl">
-					<h1
-						class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white text-balance"
-					>
+					<h1 class="page-title text-white">
 						{event.subject}
 					</h1>
 				</div>
@@ -298,9 +295,7 @@
 						<div class="mt-3 grid gap-3">
 							{#if event.externalEventURL}
 								<button
-									class="inline-flex w-full items-center justify-center gap-2 rounded-xl
-									       bg-accent px-4 py-2 text-sm font-medium text-white
-									       hover:bg-accent-hover hover:cursor-pointer"
+									class="btn btn-primary w-full py-2"
 									on:click={() => window.open(event.externalEventURL, '_blank')}
 								>
 									<Icon name="link" classes="h-4 w-4" />
@@ -309,13 +304,7 @@
 							{/if}
 
 							{#if event.documentId}
-								<button
-									class="inline-flex w-full items-center justify-center gap-2 rounded-xl
-									       ring-1 ring-inset ring-accent/40 px-4 py-2
-									       text-sm font-medium text-accent
-									       hover:bg-zinc-100 dark:hover:bg-zinc-800/40 hover:cursor-pointer"
-									on:click={downloadICS}
-								>
+								<button class="btn btn-secondary w-full py-2" on:click={downloadICS}>
 									<Icon name="calendar" classes="h-4 w-4" />
 									<span>Zum Kalender hinzufügen</span>
 								</button>

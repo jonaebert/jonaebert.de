@@ -96,8 +96,8 @@
 	{/if}
 </svelte:head>
 
-<section class="container py-10 sm:py-14">
-	<div class="max-w-5xl mx-auto space-y-6">
+<section>
+	<div class="space-y-6">
 		<!-- HEADER / HERO -->
 		<div
 			class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
@@ -124,9 +124,7 @@
 				</div>
 				<div class="absolute inset-0 bg-zinc-950/45 dark:bg-zinc-950/55" aria-hidden="true"></div>
 			{:else}
-				<div
-					class="absolute inset-0 bg-linear-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-950"
-				></div>
+				<div class="absolute inset-0 bg-tanne dark:bg-zinc-900" aria-hidden="true"></div>
 			{/if}
 
 			<BubbleBackground preset="section" />
@@ -182,7 +180,7 @@
 
 				<!-- BOTTOM CONTENT -->
 				<div class="mt-auto max-w-3xl">
-					<h1 class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white">
+					<h1 class="page-title text-white">
 						{post?.title}
 					</h1>
 

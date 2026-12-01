@@ -46,15 +46,12 @@
 				bg-white/60 backdrop-blur-md border border-white/50 shadow-sm
 				dark:bg-zinc-950/20 dark:backdrop-blur-sm dark:border-white/10 dark:shadow-none"
 			>
-				<div
-					class="inline-flex scale-105 items-center gap-2 rounded-full px-3 py-1 text-xs bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800/70"
-				>
-					<span class="text-zinc-600 dark:text-zinc-400"><Slogan /></span>
+				<div class="eyebrow">
+					<span class="eyebrow-dot"></span>
+					<span><Slogan /></span>
 				</div>
 				<div>
-					<h1
-						class="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-					>
+					<h1 class="page-title mt-4 text-zinc-950 dark:text-zinc-50">
 						<span class="text-accent font-bold">{name}</span>
 						<span class="text-zinc-700 dark:text-zinc-300">({pronouns})</span>
 					</h1>
@@ -103,26 +100,13 @@
 					</div>
 
 					<div class="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:gap-3">
-						<a
-							href="/about"
-							class="inline-flex w-full sm:w-auto items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white hover:scale-105 transition-transform ease-in-out duration-300"
-						>
-							Über mich
-						</a>
+						<a href="/about" class="btn btn-neutral w-full sm:w-auto"> Über mich </a>
 
-						<a
-							href="/braunschweig2035"
-							class="inline-flex w-full sm:w-auto items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium bg-magenta text-white hover:scale-105 transition-transform ease-in-out duration-300"
-						>
+						<a href="/braunschweig2035" class="btn btn-campaign w-full sm:w-auto">
 							Braunschweig 2035
 						</a>
 
-						<a
-							href="/contact"
-							class="inline-flex w-full sm:w-auto items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium ring-1 ring-inset ring-accent/40 text-accent hover:bg-zinc-50 dark:hover:bg-zinc-900/40 hover:scale-105 transition-transform ease-in-out duration-300"
-						>
-							Kontakt
-						</a>
+						<a href="/contact" class="btn btn-secondary w-full sm:w-auto"> Kontakt </a>
 					</div>
 				</div>
 				<div class="mt-6 w-fit">

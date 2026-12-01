@@ -117,16 +117,12 @@
 				<div
 					class="w-full sm:max-w-2xl rounded-2xl p-4 sm:p-5 bg-white/60 backdrop-blur-md border border-white/50 shadow-sm dark:bg-zinc-950/20 dark:backdrop-blur-sm dark:border-white/10 dark:shadow-none"
 				>
-					<div
-						class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800/70"
-					>
-						<span class="h-2 w-2 rounded-full bg-accent"></span>
-						<span class="text-zinc-600 dark:text-zinc-400"><Slogan /></span>
+					<div class="eyebrow">
+						<span class="eyebrow-dot"></span>
+						<span><Slogan /></span>
 					</div>
 
-					<h1
-						class="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-					>
+					<h1 class="page-title mt-4 text-zinc-950 dark:text-zinc-50">
 						<span class="text-accent font-bold">{name}</span>
 						<span class="text-zinc-700 dark:text-zinc-300">({pronouns})</span>
 					</h1>
@@ -149,18 +145,10 @@
 					</p>
 
 					<div class="mt-5 grid grid-cols-1 sm:flex sm:flex-wrap gap-3">
-						<a
-							href="/braunschweig2035"
-							class="inline-flex w-full sm:w-auto items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium bg-magenta text-white hover:scale-105 transition-transform ease-in-out duration-300"
-						>
+						<a href="/braunschweig2035" class="btn btn-campaign w-full sm:w-auto">
 							Braunschweig 2035
 						</a>
-						<a
-							href="/contact"
-							class="inline-flex w-full sm:w-auto items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium ring-1 ring-inset ring-accent/40 text-accent hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40 hover:scale-105 transition-transform duration-300"
-						>
-							Kontakt
-						</a>
+						<a href="/contact" class="btn btn-secondary w-full sm:w-auto"> Kontakt </a>
 					</div>
 
 					<div class="mt-6 w-fit">
@@ -203,11 +191,9 @@
 
 <!-- CV -->
 {#if headings && items}
-	<section
-		class="mt-5 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-4 sm:p-6 lg:p-8"
-	>
+	<section class="card mt-5 p-4 sm:p-6 lg:p-8">
 		<header class="max-w-3xl">
-			<h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+			<h2 class="section-title">
 				{headings.main}
 			</h2>
 			<p class="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
@@ -219,7 +205,9 @@
 			{#each headings.sections as section}
 				<section id={`cv-${section.key}`} class="scroll-mt-24">
 					<div>
-						<h3 class="text-xl sm:text-2xl font-semibold text-zinc-950 dark:text-zinc-100">
+						<h3
+							class="text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
+						>
 							{section.title}
 						</h3>
 
@@ -348,7 +336,7 @@
 											<div class="mt-5 grid gap-5">
 												{#each item.subcategories as subcategory}
 													<div
-														class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-zinc-50 dark:bg-zinc-950/35 p-4"
+														class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-zinc-50 dark:bg-zinc-900/40 p-4"
 													>
 														<div class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
 															{subcategory.title}
