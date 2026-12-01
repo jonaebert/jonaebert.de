@@ -275,7 +275,7 @@
 								href={copyrightItem?.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="text-accent underline-offset-2 hover:underline cursor-pointer"
+								class="link cursor-pointer"
 								on:click|stopPropagation
 							>
 								© {copyrightItem?.name}

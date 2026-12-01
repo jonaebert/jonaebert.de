@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Wahlbereiche from '#lib/components/ui/Wahlbereiche.svelte';
 	import { onMount, onDestroy } from 'svelte';
 	import { je_cms_base_url, name, pronouns } from '#lib/store.js';
 	import Image from '#lib/components/ui/Image.svelte';
@@ -42,7 +43,7 @@
 		<div class="absolute w-[200%] h-[40%] bg-magenta transform -rotate-12"></div>
 	</div>
 
-	<div class="container mx-auto px-4 grid lg:grid-cols-2 gap-8 items-center pt-32 z-20">
+	<div class="px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-center pt-32 z-20">
 		<!-- Left Content -->
 		<div class="text-white space-y-6">
 			<div class="inline-block bg-grashalm text-tanne px-4 py-2 rounded-full text-sm font-bold">
@@ -75,22 +76,18 @@
 			</h1>
 
 			<p class="text-xl md:text-2xl text-white/90 max-w-lg">
-				Ich kandidiere für den Stadtbezirksrat und Stadtrat, um mich für Klimaschutz, soziale
-				Gerechtigkeit und eine klimaresiliente Stadt, in der alle gut leben können, einzusetzen.
+				Seit der Kommunalwahl 2026 bin ich im Rat der Stadt und im Stadtbezirksrat und setze mich
+				dort für Klimaschutz, soziale Gerechtigkeit und eine klimaresiliente Stadt ein, in der alle
+				gut leben können.
 			</p>
 
 			<div class="flex flex-wrap gap-4 pt-4">
-				<a
-					href="/braunschweig2035#themen"
-					class="px-6 py-3 bg-accent text-white rounded-lg font-medium hover:bg-accent/90 transition-colors"
-				>
-					Meine Themen
-				</a>
+				<a href="/braunschweig2035#themen" class="btn btn-primary btn-lg"> Meine Themen </a>
 				<a
 					href="/braunschweig2035#mitmachen"
-					class="px-6 py-3 border-2 border-white/30 text-white rounded-lg font-medium bg-white/10 hover:bg-white/20 transition-colors"
+					class="btn btn-lg border border-white/30 bg-white/10 text-white hover:bg-white/20"
 				>
-					Jetzt unterstützen
+					Mitmachen
 				</a>
 			</div>
 		</div>
@@ -105,7 +102,7 @@
 					classNames="relative w-full max-w-md max-h-[25vh] rounded-2xl shadow-2xl"
 				/>
 				<div
-					class="-mt-7 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-4 py-2 rounded-lg text-center"
+					class="-mt-7 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-4 py-2 rounded-xl text-center"
 				>
 					<span class="font-bold text-accent">{name}</span>
 					<span class="text-sm text-zinc-600 dark:text-zinc-400"> ({pronouns})</span>
@@ -115,34 +112,7 @@
 				class="group relative bg-white/70 dark:bg-zinc-950/60 backdrop-blur rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-4 sm:p-6 overflow-hidden"
 			>
 				<div class="space-y-3">
-					<h3
-						class="text-lg sm:text-xl font-semibold leading-snug text-zinc-900 dark:text-zinc-100"
-					>
-						Für euch in Braunschweig
-					</h3>
-
-					<div class="text-zinc-600 dark:text-zinc-400 space-y-3">
-						<div
-							class="rounded-xl p-4 text-sm sm:text-md bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
-						>
-							<p class="font-bold">Rat der Stadt Braunschweig</p>
-							<div class="flex flex-nowrap gap-2 items-center">
-								<p>Wahlbereich 21 (Braunschweig Südost)</p>
-								<p>•</p>
-								<p class="font-bold">Platz 2</p>
-							</div>
-						</div>
-						<div
-							class="rounded-xl p-4 text-sm sm:text-md bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
-						>
-							<p class="font-bold">Stadtbezirksrat 322</p>
-							<div class="flex flex-nowrap gap-2 items-center">
-								<p>Nördliche Schunter-/Okeraue</p>
-								<p>•</p>
-								<p class="font-bold">Platz 1</p>
-							</div>
-						</div>
-					</div>
+					<Wahlbereiche />
 				</div>
 			</div>
 		</div>

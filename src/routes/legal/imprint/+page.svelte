@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHeader from '#lib/components/layout/PageHeader.svelte';
 	import { name, address, contact, uri } from '#lib/store.js';
 
 	const social = [
@@ -27,23 +28,13 @@
 	<link rel="canonical" href={uri.url.href} />
 </svelte:head>
 
-<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-	<header class="mx-auto max-w-5xl">
-		<p class="text-sm tracking-wide text-zinc-600 dark:text-zinc-400">Rechtliches</p>
-		<h1 class="mt-2 text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
-			Impressum
-		</h1>
-	</header>
+<div>
+	<PageHeader eyebrow="Rechtliches" title="Impressum" />
 
-	<div
-		class="mt-8 grid w-full max-w-5xl mx-auto gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start"
-	>
+	<div class="mt-6 grid w-full gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
 		<!-- TOC -->
 		<aside class="lg:sticky lg:top-24 min-w-0">
-			<details
-				class="w-full min-w-0 rounded-3xl border border-zinc-200/70 bg-white/70 p-4 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/40 lg:open"
-				open
-			>
+			<details class="card w-full min-w-0 p-4 lg:open" open>
 				<summary class="cursor-pointer select-none list-none">
 					<div>
 						<p class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
@@ -59,7 +50,7 @@
 							<li>
 								<a
 									href={`#${item.id}`}
-									class="block rounded-2xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100/70 dark:text-zinc-300 dark:hover:bg-zinc-900/40 transition"
+									class="block rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100/70 dark:text-zinc-300 dark:hover:bg-zinc-900/40 transition"
 								>
 									<span class="text-accent">#</span>
 									{item.label}
@@ -73,13 +64,8 @@
 
 		<!-- Content -->
 		<div class="grid gap-6 min-w-0">
-			<section
-				id="tmg"
-				class="scroll-mt-28 rounded-3xl border border-zinc-200/70 bg-white/70 p-5 sm:p-6 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/40 min-w-0 overflow-hidden"
-			>
-				<h2 class="text-xl sm:text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
-					Angaben gemäß § 5 Telemediengesetz
-				</h2>
+			<section id="tmg" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+				<h2 class="section-title">Angaben gemäß § 5 Telemediengesetz</h2>
 
 				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
@@ -89,39 +75,36 @@
 				</div>
 			</section>
 
-			<section
-				id="contact"
-				class="scroll-mt-28 rounded-3xl border border-zinc-200/70 bg-white/70 p-5 sm:p-6 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/40 min-w-0 overflow-hidden"
-			>
-				<h2 class="text-xl sm:text-2xl font-semibold text-zinc-950 dark:text-zinc-50">Kontakt</h2>
+			<section id="contact" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+				<h2 class="section-title">Kontakt</h2>
 
 				<dl class="mt-5 grid gap-4 sm:grid-cols-2">
-					<div class="rounded-2xl border border-zinc-200/60 p-4 dark:border-zinc-800/60">
+					<div
+						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+					>
 						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
 							Telefax
 						</div>
 						<div class="mt-1 text-zinc-900 dark:text-zinc-100">{contact.fax}</div>
 					</div>
 
-					<div class="rounded-2xl border border-zinc-200/60 p-4 dark:border-zinc-800/60">
+					<div
+						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+					>
 						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Web</div>
 						<div class="mt-1">
-							<a
-								class="text-accent underline underline-offset-4 break-all"
-								href={contact.web}
-								rel="me noopener noreferrer"
-							>
+							<a class="link break-all" href={contact.web} rel="me noopener noreferrer">
 								{uri.url.protocol}//{uri.url.host}{contact.web}
 							</a>
 						</div>
 					</div>
 
 					<div
-						class="rounded-2xl border border-zinc-200/60 p-4 dark:border-zinc-800/60 sm:col-span-2"
+						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:col-span-2"
 					>
 						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Mail</div>
 						<div class="mt-1">
-							<a class="text-accent underline underline-offset-4" href={`mailto:${contact.mail}`}>
+							<a class="link" href={`mailto:${contact.mail}`}>
 								{contact.mail}
 							</a>
 						</div>
@@ -129,13 +112,8 @@
 				</dl>
 			</section>
 
-			<section
-				id="responsible"
-				class="scroll-mt-28 rounded-3xl border border-zinc-200/70 bg-white/70 p-5 sm:p-6 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/40 min-w-0 overflow-hidden"
-			>
-				<h2 class="text-xl sm:text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
-					Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV
-				</h2>
+			<section id="responsible" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+				<h2 class="section-title">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
 
 				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
@@ -145,13 +123,8 @@
 				</div>
 			</section>
 
-			<section
-				id="disclaimer"
-				class="scroll-mt-28 rounded-3xl border border-zinc-200/70 bg-white/70 p-5 sm:p-6 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/40 min-w-0 overflow-hidden"
-			>
-				<h2 class="text-xl sm:text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
-					Haftungsausschluss
-				</h2>
+			<section id="disclaimer" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+				<h2 class="section-title">Haftungsausschluss</h2>
 
 				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
@@ -168,13 +141,8 @@
 				</p>
 			</section>
 
-			<section
-				id="links"
-				class="scroll-mt-28 rounded-3xl border border-zinc-200/70 bg-white/70 p-5 sm:p-6 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/40 min-w-0 overflow-hidden"
-			>
-				<h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50">
-					Haftung für Links
-				</h3>
+			<section id="links" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+				<h3 class="subsection-title">Haftung für Links</h3>
 				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen
 					Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.
@@ -187,17 +155,14 @@
 				</p>
 			</section>
 
-			<section
-				id="social"
-				class="scroll-mt-28 rounded-3xl border border-zinc-200/70 bg-white/70 p-5 sm:p-6 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/40 min-w-0 overflow-hidden"
-			>
-				<h2 class="text-xl sm:text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
-					Social Media
-				</h2>
+			<section id="social" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+				<h2 class="section-title">Social Media</h2>
 
 				<ul class="mt-5 grid gap-3 sm:grid-cols-2">
 					{#each social as s}
-						<li class="rounded-2xl border border-zinc-200/60 p-4 dark:border-zinc-800/60">
+						<li
+							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						>
 							<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
 								{s.label}
 							</div>

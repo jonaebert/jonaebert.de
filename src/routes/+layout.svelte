@@ -11,24 +11,11 @@
 	import { applyTheme, getStoredTheme } from '#lib/util/theme.js';
 
 	// Initialisierung Variablen
-	import { name, uri, pronouns, slogan } from '#lib/store.js';
+	import { uri } from '#lib/store.js';
+	import { pageTitle, routeTitles } from '#lib/util/title.js';
 
-	// Seiten-Titel dynamisch setzen
-	$: activeRoute = uri.url.pathname;
-	$: pageTitle =
-		activeRoute === '/'
-			? name + ' (' + pronouns + ') - ' + slogan
-			: activeRoute === '/braunschweig2035'
-				? 'Kommunalwahl 2026 – Braunschweig 2035 – ' + name + ' (' + pronouns + ') - ' + slogan
-				: activeRoute === '/about'
-					? 'Über mich - ' + name + ' (' + pronouns + ') - ' + slogan
-					: activeRoute === '/contact'
-						? 'Kontakt - ' + name + ' (' + pronouns + ') - ' + slogan
-						: activeRoute === '/legal/privacy'
-							? 'Datenschutzerklärung - ' + name + ' (' + pronouns + ') - ' + slogan
-							: activeRoute === '/legal/imprint'
-								? 'Impressum - ' + name + ' (' + pronouns + ') - ' + slogan
-								: name + ' (' + pronouns + ') - ' + slogan;
+	// Seiten-Titel dynamisch setzen (einheitliches Format, siehe #lib/util/title)
+	$: pageTitleText = pageTitle(routeTitles[uri.url.pathname]);
 	// Theme Toggle
 	onMount(() => {
 		const storedTheme = getStoredTheme();
@@ -47,7 +34,7 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle}</title>
+	<title>{pageTitleText}</title>
 </svelte:head>
 
 <div class="min-h-dvh bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">

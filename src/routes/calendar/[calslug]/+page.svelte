@@ -1,12 +1,6 @@
 <script lang="ts">
-	import {
-		name,
-		je_cms_base_url,
-		je_api_base_url,
-		pronouns,
-		uri,
-		img_alte_waage
-	} from '#lib/store.js';
+	import { pageTitle } from '#lib/util/title.js';
+	import { je_cms_base_url, je_api_base_url, uri, img_alte_waage } from '#lib/store.js';
 	import { goto } from '$app/navigation';
 	import { FormatDate } from '#lib/util/date.js';
 	import { Icon, type IconName } from '#lib/components/icons/index.js';
@@ -92,8 +86,8 @@
 				return {
 					label: 'Hier kannst du mich treffen',
 					iconName: 'meet',
-					class: `${base} bg-emerald-50 text-emerald-700 border-emerald-200
-					        dark:bg-emerald-950/35 dark:text-emerald-200 dark:border-emerald-900/60`
+					class: `${base} bg-sand text-tanne border-sand
+					        dark:bg-tanne/70 dark:text-sand dark:border-tanne`
 				};
 			case 'tentative':
 				return {
@@ -150,19 +144,19 @@
 </script>
 
 <svelte:head>
-	<title>{event.subject} – {name} ({pronouns})</title>
+	<title>{pageTitle(event.subject)}</title>
 	<link rel="canonical" href={uri.url.href} />
 	<meta property="og:title" content={event.subject} />
 	<meta property="og:image" content={getCoverUrl(event.cover, false)} />
 </svelte:head>
 
-<section class="container py-10 sm:py-14">
-	<div class="max-w-5xl mx-auto space-y-6">
+<section>
+	<div class="space-y-6">
 		<!-- HEADER / HERO -->
 		<div
 			class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
 		>
-			{#if getCoverUrl(event?.cover, true)}
+			{#if event?.cover}
 				<div
 					class="absolute inset-0 bg-cover bg-center"
 					style="background-image: url({getCoverUrl(event.cover, true)});"
@@ -184,7 +178,7 @@
 				</div>
 				<div class="absolute inset-0 bg-zinc-950/45 dark:bg-zinc-950/55" aria-hidden="true"></div>
 			{:else}
-				<div class="absolute inset-0 bg-emerald-900 dark:bg-emerald-950"></div>
+				<div class="absolute inset-0 bg-tanne dark:bg-zinc-900" aria-hidden="true"></div>
 			{/if}
 
 			<BubbleBackground preset="section" />
@@ -239,9 +233,7 @@
 				</div>
 
 				<div class="mt-auto max-w-3xl">
-					<h1
-						class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white text-balance"
-					>
+					<h1 class="page-title text-white">
 						{event.subject}
 					</h1>
 				</div>
@@ -296,17 +288,13 @@
 				<!-- Right column -->
 				<div class="lg:col-span-4 space-y-4 lg:sticky lg:top-24 self-start">
 					<!-- Actions -->
-					<div
-						class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-zinc-50 dark:bg-zinc-900/40 p-4"
-					>
-						<h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Aktionen</h2>
+					<div class="box">
+						<h2 class="box-title">Aktionen</h2>
 
 						<div class="mt-3 grid gap-3">
 							{#if event.externalEventURL}
 								<button
-									class="inline-flex w-full items-center justify-center gap-2 rounded-xl
-									       bg-accent px-4 py-2 text-sm font-medium text-white
-									       hover:bg-accent-hover hover:cursor-pointer"
+									class="btn btn-primary w-full py-2"
 									on:click={() => window.open(event.externalEventURL, '_blank')}
 								>
 									<Icon name="link" classes="h-4 w-4" />
@@ -315,13 +303,7 @@
 							{/if}
 
 							{#if event.documentId}
-								<button
-									class="inline-flex w-full items-center justify-center gap-2 rounded-xl
-									       ring-1 ring-inset ring-accent/40 px-4 py-2
-									       text-sm font-medium text-accent
-									       hover:bg-zinc-100 dark:hover:bg-zinc-800/40 hover:cursor-pointer"
-									on:click={downloadICS}
-								>
+								<button class="btn btn-secondary w-full py-2" on:click={downloadICS}>
 									<Icon name="calendar" classes="h-4 w-4" />
 									<span>Zum Kalender hinzufügen</span>
 								</button>
@@ -334,10 +316,8 @@
 					</div>
 
 					<!-- Details -->
-					<div
-						class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-4"
-					>
-						<h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Details</h2>
+					<div class="box">
+						<h2 class="box-title">Details</h2>
 
 						<dl class="mt-3 space-y-3 text-sm">
 							<div
