@@ -86,7 +86,8 @@
 				return {
 					label: 'Hier kannst du mich treffen',
 					iconName: 'meet',
-					class: `${base} bg-accent/10 text-accent border-accent/30`
+					class: `${base} bg-sand text-tanne border-sand
+					        dark:bg-tanne/70 dark:text-sand dark:border-tanne`
 				};
 			case 'tentative':
 				return {
