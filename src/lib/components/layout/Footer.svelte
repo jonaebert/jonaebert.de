@@ -38,14 +38,14 @@
 					<div
 						class="inline-flex scale-105 items-center gap-2 rounded-full border border-[var(--accent)]/15 bg-white/70 px-3 py-1 text-xs backdrop-blur-sm dark:border-[var(--accent)]/20 dark:bg-zinc-900/70"
 					>
-						<span class="text-[var(--accent)]"><Slogan /></span>
+						<span class="text-accent"><Slogan /></span>
 					</div>
 
 					<div class="mt-4">
 						<h2
 							class="mt-4 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-3xl"
 						>
-							<span class="font-bold text-[var(--accent)]">{name}</span>
+							<span class="font-bold text-accent">{name}</span>
 							<span class="ml-2 text-zinc-500 dark:text-zinc-400">({pronouns})</span>
 						</h2>
 					</div>
@@ -65,7 +65,7 @@
 							<div
 								class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100"
 							>
-								<Icon name="scale" classes="h-4 w-4 text-[var(--accent)]" />
+								<Icon name="scale" classes="h-4 w-4 text-accent" />
 								<span>Rechtliches</span>
 							</div>
 
@@ -87,14 +87,14 @@
 							<div
 								class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100"
 							>
-								<Icon name="compass" classes="h-4 w-4 text-[var(--accent)]" />
+								<Icon name="compass" classes="h-4 w-4 text-accent" />
 								<span>Empfehlungen</span>
 							</div>
 
 							<nav class="mt-4 flex flex-col gap-3">
 								{#each recLinks as item}
 									<a
-										class="text-sm text-zinc-600 transition hover:text-[var(--accent)] hover:underline underline-offset-4 dark:text-zinc-400 dark:hover:text-[var(--accent)]"
+										class="text-sm text-zinc-600 transition hover:text-accent hover:underline underline-offset-4 dark:text-zinc-400 dark:hover:text-[var(--accent)]"
 										href={item.href}
 										target="_blank"
 										rel="noopener noreferrer"
@@ -122,7 +122,7 @@
 								href="https://kit.svelte.dev/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="transition hover:text-[var(--accent)] hover:underline"
+								class="transition hover:text-accent hover:underline"
 							>
 								SvelteKit
 							</a>
@@ -131,7 +131,7 @@
 								href="https://tailwindcss.com/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="transition hover:text-[var(--accent)] hover:underline"
+								class="transition hover:text-accent hover:underline"
 							>
 								Tailwind CSS
 							</a>. Server-Betrieb bei
@@ -139,7 +139,7 @@
 								href="https://www.hetzner.com/de/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="transition hover:text-[var(--accent)] hover:underline"
+								class="transition hover:text-accent hover:underline"
 							>
 								Hetzner
 							</a>
@@ -148,7 +148,7 @@
 								href="https://coolify.io/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="transition hover:text-[var(--accent)] hover:underline"
+								class="transition hover:text-accent hover:underline"
 							>
 								Coolify
 							</a>.
