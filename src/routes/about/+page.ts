@@ -69,19 +69,19 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						link: 'https://www.fhbwe.de'
 					},
 					{
-						title: 'Gesellschafterversammlung der Hafenbetriebesgesellschaft Braunschweig mbH',
-						company: 'Hafenbetriebesgesellschaft Braunschweig mbH',
+						title: 'Gesellschafterversammlung der Hafenbetriebsgesellschaft Braunschweig mbH',
+						company: 'Hafenbetriebsgesellschaft Braunschweig mbH',
 						start: '2026-11',
 						end: '',
 						description: [],
 						skills: [],
 						image: 'logo_stadt_braunschweig.png',
-						link: ''
+						link: 'https://www.braunschweig-hafen.de'
 					},
 					{
 						title:
-							'Mitgliederversammlung der Forschungsflughafen braunschweig e. V. (Stellvertretung)',
-						company: 'Forschungsflughafen braunschweig e. V.',
+							'Mitgliederversammlung der Forschungsflughafen Braunschweig e. V. (Stellvertretung)',
+						company: 'Forschungsflughafen Braunschweig e. V.',
 						start: '2026-11',
 						end: '',
 						description: [],
@@ -101,7 +101,7 @@ export const load: PageLoad = async ({ fetch, params }) => {
 					},
 					{
 						title: 'Beirat des Naturparks Elm-Lappwald',
-						company: 'Naturparks Elm-Lappwald',
+						company: 'Naturpark Elm-Lappwald',
 						start: '2026-11',
 						end: '',
 						description: [],
@@ -117,7 +117,7 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						description: [],
 						skills: [],
 						image: 'logo_stadt_braunschweig.png',
-						link: ''
+						link: 'https://wasserverband-mittlere-oker.de'
 					}
 				],
 				work_experience: [
