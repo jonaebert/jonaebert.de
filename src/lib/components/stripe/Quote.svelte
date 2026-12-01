@@ -5,9 +5,9 @@
 </script>
 
 <div class="prose max-w-none mb-6">
-	<figure class="max-w-3xl text-start bg-gray-200 dark:bg-gray-900 p-6 rounded-lg md:rounded-xl">
+	<figure class="card-muted max-w-3xl text-start p-6">
 		<svg
-			class="size-7.5 mb-3 text-secondary-700 dark:text-secondary-400"
+			class="size-7.5 mb-3 text-accent"
 			aria-hidden="true"
 			xmlns="http://www.w3.org/2000/svg"
 			fill="currentColor"
@@ -18,16 +18,18 @@
 			/>
 		</svg>
 		<blockquote>
-			<p class="text-2xl italic font-medium text-secondary-900 dark:text-gray-400">
+			<p class="text-2xl italic font-medium text-zinc-800 dark:text-zinc-200">
 				{body}
 			</p>
 		</blockquote>
 		{#if name}
-			<figcaption class="flex items-center justofy-center mt-6 space-x-3 rtl:space-x-reverse">
-				<div class="flex items-center divide-x rtl:divide-x-reverse divide-gray-600">
-					<cite class="pe-3 font-medium text-gray-800 dark:text-gray-300">{name}</cite>
+			<figcaption class="flex items-center justify-center mt-6 space-x-3 rtl:space-x-reverse">
+				<div
+					class="flex items-center divide-x rtl:divide-x-reverse divide-zinc-300 dark:divide-zinc-700"
+				>
+					<cite class="pe-3 font-medium text-zinc-900 dark:text-zinc-100">{name}</cite>
 					{#if position}
-						<cite class="ps-3 text-sm text-gray-700 dark:text-gray-200">{position}</cite>
+						<cite class="ps-3 text-sm text-zinc-600 dark:text-zinc-400">{position}</cite>
 					{/if}
 				</div>
 			</figcaption>
