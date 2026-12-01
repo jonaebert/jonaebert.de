@@ -43,7 +43,7 @@
 			rel="noopener noreferrer"
 			aria-label={label}
 			title={label}
-			class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent text-white dark:text-emerald-950 transition-all duration-300 hover:scale-110 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+			class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent text-white dark:text-zinc-950 transition-all duration-300 hover:scale-110 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
 		>
 			<Fa {icon} size="lg" />
 		</a>

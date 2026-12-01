@@ -31,7 +31,7 @@
 
 	<div class="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
 		<div
-			class="rounded-3xl border border-white/50 bg-white/55 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5 sm:p-6 lg:p-8"
+			class="rounded-2xl border border-white/50 bg-white/55 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5 sm:p-6 lg:p-8"
 		>
 			<div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
 				<div class="lg:col-span-5">
@@ -51,19 +51,9 @@
 					</div>
 
 					<div class="mt-6 flex flex-wrap gap-3">
-						<a
-							href="/about"
-							class="inline-flex w-full sm:w-auto items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white hover:scale-105 transition-transform duration-300"
-						>
-							Über mich
-						</a>
+						<a href="/about" class="btn btn-neutral w-full sm:w-auto"> Über mich </a>
 
-						<a
-							href="/contact"
-							class="inline-flex w-full sm:w-auto items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium ring-1 ring-inset ring-accent/40 text-accent hover:bg-zinc-50 dark:hover:bg-zinc-900/40 hover:scale-105 transition-transform duration-300"
-						>
-							Kontakt
-						</a>
+						<a href="/contact" class="btn btn-secondary w-full sm:w-auto"> Kontakt </a>
 					</div>
 				</div>
 

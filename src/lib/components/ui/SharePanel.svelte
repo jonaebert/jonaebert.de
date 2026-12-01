@@ -113,8 +113,7 @@
 			type="button"
 			on:click={copyToClipboard}
 			disabled={copyBusy}
-			class="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium
-			       bg-accent text-white hover:bg-accent-hover disabled:opacity-60 disabled:cursor-not-allowed hover:cursor-pointer hover:scale-105 transition-transform ease-in-out duration-300"
+			class="btn btn-primary px-3 py-2 text-xs"
 			title="Link in die Zwischenablage"
 		>
 			{#if copied}
@@ -142,7 +141,7 @@
 					aria-label={it.mode === 'share' ? `Teilen auf ${it.label}` : `${it.label} Profil öffnen`}
 					title={it.mode === 'share' ? `Teilen auf ${it.label}` : `${it.label} (öffnet Profil)`}
 					class="inline-flex h-11 w-11 items-center justify-center rounded-full
-					       bg-accent text-white dark:text-emerald-950 transition-all duration-300
+					       bg-accent text-white dark:text-zinc-950 transition-all duration-300
 					       hover:scale-110 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
 				>
 					<Fa icon={it.icon} size="lg" />

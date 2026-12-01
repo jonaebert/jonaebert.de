@@ -121,14 +121,14 @@
 					<div class="mt-4 flex flex-wrap gap-2">
 						<button
 							on:click={() => location.reload()}
-							class="inline-flex items-center rounded-lg border border-zinc-200/70 dark:border-zinc-800/70 px-3 py-1.5 text-xs font-medium text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70 transition duration-200 ease-in-out hover:cursor-pointer"
+							class="inline-flex items-center rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 px-3 py-1.5 text-xs font-medium text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/70 transition duration-200 ease-in-out hover:cursor-pointer"
 						>
 							Neu laden
 						</button>
 
 						<a
 							href="/contact"
-							class="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition duration-200 ease-in-out"
+							class="inline-flex items-center rounded-xl px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition duration-200 ease-in-out"
 						>
 							Problem melden
 						</a>

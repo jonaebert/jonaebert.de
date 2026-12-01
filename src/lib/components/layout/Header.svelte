@@ -78,20 +78,12 @@
 				</nav>
 
 				<!-- Mach's Grün -->
-				<a
-					href="/braunschweig2035"
-					class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-medium bg-magenta hover:scale-105 text-white transition-all ease-in-out duration-300"
-				>
+				<a href="/braunschweig2035" class="btn btn-campaign hidden md:inline-flex py-2">
 					Braunschweig 2035
 				</a>
 
 				<!-- Desktop contact -->
-				<a
-					href="/contact"
-					class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-medium bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white hover:scale-105 transition-all ease-in-out duration-300"
-				>
-					Kontakt
-				</a>
+				<a href="/contact" class="btn btn-neutral hidden md:inline-flex py-2"> Kontakt </a>
 
 				<!-- Mobile menu button -->
 				<button
@@ -156,21 +148,11 @@
 						</a>
 					{/each}
 
-					<a
-						href="/braunschweig2035"
-						on:click={closeMobile}
-						class="mt-1 inline-flex items-center justify-center px-4 py-3 rounded-xl text-sm font-semibold bg-magenta hover:scale-105 text-white"
-					>
+					<a href="/braunschweig2035" on:click={closeMobile} class="btn btn-campaign mt-1 py-3">
 						Braunschweig 2035
 					</a>
 
-					<a
-						href="/contact"
-						on:click={closeMobile}
-						class="mt-1 inline-flex items-center justify-center px-4 py-3 rounded-xl text-sm font-semibold bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white transition"
-					>
-						Kontakt
-					</a>
+					<a href="/contact" on:click={closeMobile} class="btn btn-neutral mt-1 py-3"> Kontakt </a>
 				</div>
 			</div>
 		</div>
