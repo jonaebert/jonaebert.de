@@ -38,6 +38,21 @@
 		<meta name="theme-color" content="#008939" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#003221" media="(prefers-color-scheme: dark)" />
 		<link rel="me" href="https://mastodon.social/@jonaebertbs" />
+		<!-- Theme vor dem ersten Rendern setzen, damit der Dunkelmodus nicht hell aufblitzt (Logik wie applyTheme in #lib/util/theme) -->
+		<script>
+			(function () {
+				try {
+					var theme = localStorage.getItem('theme') || 'system';
+					var dark =
+						theme === 'dark' ||
+						(theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+					var root = document.documentElement;
+					root.classList.toggle('dark', dark);
+					root.dataset.theme = theme;
+					root.style.colorScheme = dark ? 'dark' : 'light';
+				} catch (e) {}
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
