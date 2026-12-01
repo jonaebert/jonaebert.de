@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Wahlbereiche from '#lib/components/ui/Wahlbereiche.svelte';
 	import { onMount, onDestroy } from 'svelte';
 	import { je_cms_base_url, name, pronouns } from '#lib/store.js';
 	import Image from '#lib/components/ui/Image.svelte';
@@ -110,34 +111,7 @@
 				class="group relative bg-white/70 dark:bg-zinc-950/60 backdrop-blur rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-4 sm:p-6 overflow-hidden"
 			>
 				<div class="space-y-3">
-					<h3
-						class="text-lg sm:text-xl font-semibold leading-snug text-zinc-900 dark:text-zinc-100"
-					>
-						Für euch in Braunschweig
-					</h3>
-
-					<div class="text-zinc-600 dark:text-zinc-400 space-y-3">
-						<div
-							class="rounded-xl p-4 text-sm sm:text-md bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
-						>
-							<p class="font-bold">Rat der Stadt Braunschweig</p>
-							<div class="flex flex-nowrap gap-2 items-center">
-								<p>Wahlbereich 21 (Braunschweig Südost)</p>
-								<p>•</p>
-								<p class="font-bold">Platz 2</p>
-							</div>
-						</div>
-						<div
-							class="rounded-xl p-4 text-sm sm:text-md bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
-						>
-							<p class="font-bold">Stadtbezirksrat 322</p>
-							<div class="flex flex-nowrap gap-2 items-center">
-								<p>Nördliche Schunter-/Okeraue</p>
-								<p>•</p>
-								<p class="font-bold">Platz 1</p>
-							</div>
-						</div>
-					</div>
+					<Wahlbereiche />
 				</div>
 			</div>
 		</div>
