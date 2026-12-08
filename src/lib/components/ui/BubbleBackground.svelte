@@ -1,67 +1,97 @@
 <script lang="ts">
+	/*
+	  Eck-Kreise – das gemeinsame Markenzeichen von Website, Social Media und Print
+	  (Designregeln „Jona Ebert“, Stand 8. Dezember 2026):
+
+	  - Drei Kreise, jeder mittig auf einer Ecke seines Rahmens, zur Hälfte abgeschnitten.
+	    Oben rechts klein (bubble-highlight), unten rechts groß (bubble-accent),
+	    unten links mittel (bubble-dark, auf Tanne-Grund stattdessen klee). Oben links bleibt frei.
+	  - Durchmesser sind Anteile der kürzeren Rahmenseite (Container-Einheit cqmin):
+	    normaler Satz 12 / 64 / 38 %, großer Satz 12 / 88 / 52 %. Der kleine Kreis bleibt zwischen 24 und 120px.
+	  - Unter 240px kürzerer Seite bleibt nur der große Kreis, unter 160px keiner.
+	  - Deckkraft auf der Website immer 80 %. Nicht auf Fotos verwenden.
+
+	  Das Elternelement braucht `position: relative` und `overflow: hidden`.
+	*/
 	export type BubblePreset = 'hero' | 'section' | 'cta' | 'subtle';
 
+	/** Veraltet: hero = großer Satz, alle anderen = normaler Satz. Lieber `size` nutzen. */
 	export let preset: BubblePreset = 'section';
+	/** md = normaler Satz, lg = großer Satz (Startseiten-Hero, Plakate). */
+	export let size: 'md' | 'lg' | undefined = undefined;
+	/** tanne = auf Tanne-Grund: der Kreis unten links wird Klee. */
+	export let ground: 'default' | 'tanne' = 'default';
 	export let className = '';
 	export let ariaHidden = true;
 
-	const presets: Record<
-		BubblePreset,
-		{
-			topRight: string;
-			bottomRight: string;
-			bottomLeft: string;
-			opacity: string;
-		}
-	> = {
-		hero: {
-			topRight:
-				'h-[var(--bubble-size-sm)] w-[var(--bubble-size-sm)] -top-[calc(var(--bubble-size-sm)/2)] -right-[calc(var(--bubble-size-sm)/2)]',
-			bottomRight:
-				'h-[var(--bubble-size-lg)] w-[var(--bubble-size-lg)] md:h-[var(--bubble-size-xl)] md:w-[var(--bubble-size-xl)] -bottom-[calc(var(--bubble-size-lg)/2)] -right-[calc(var(--bubble-size-lg)/2)] md:-bottom-[calc(var(--bubble-size-xl)/2)] md:-right-[calc(var(--bubble-size-xl)/2)]',
-			bottomLeft:
-				'h-[var(--bubble-size-md)] w-[var(--bubble-size-md)] md:h-[var(--bubble-size-lg)] md:w-[var(--bubble-size-lg)] -bottom-[calc(var(--bubble-size-md)/2)] -left-[calc(var(--bubble-size-md)/2)] md:-bottom-[calc(var(--bubble-size-lg)/2)] md:-left-[calc(var(--bubble-size-lg)/2)]',
-			opacity: 'opacity-80'
-		},
-		section: {
-			topRight:
-				'h-[var(--bubble-size-sm)] w-[var(--bubble-size-sm)] -top-[calc(var(--bubble-size-sm)/2)] -right-[calc(var(--bubble-size-sm)/2)]',
-			bottomRight:
-				'h-[var(--bubble-size-lg)] w-[var(--bubble-size-lg)] -bottom-[calc(var(--bubble-size-lg)/2)] -right-[calc(var(--bubble-size-lg)/2)]',
-			bottomLeft:
-				'h-[var(--bubble-size-md)] w-[var(--bubble-size-md)] -bottom-[calc(var(--bubble-size-md)/2)] -left-[calc(var(--bubble-size-md)/2)]',
-			opacity: 'opacity-90'
-		},
-		cta: {
-			topRight:
-				'h-[var(--bubble-size-sm)] w-[var(--bubble-size-sm)] -top-[calc(var(--bubble-size-sm)/2)] -right-[calc(var(--bubble-size-sm)/2)]',
-			bottomRight:
-				'h-[var(--bubble-size-lg)] w-[var(--bubble-size-lg)] -bottom-[calc(var(--bubble-size-lg)/2)] -right-[calc(var(--bubble-size-lg)/2)]',
-			bottomLeft:
-				'h-[var(--bubble-size-md)] w-[var(--bubble-size-md)] -bottom-[calc(var(--bubble-size-md)/2)] -left-[calc(var(--bubble-size-md)/2)]',
-			opacity: 'opacity-100'
-		},
-		subtle: {
-			topRight:
-				'h-[var(--bubble-size-sm)] w-[var(--bubble-size-sm)] -top-[calc(var(--bubble-size-sm)/2)] -right-[calc(var(--bubble-size-sm)/2)]',
-			bottomRight:
-				'h-[var(--bubble-size-lg)] w-[var(--bubble-size-lg)] -bottom-[calc(var(--bubble-size-lg)/2)] -right-[calc(var(--bubble-size-lg)/2)]',
-			bottomLeft:
-				'h-[var(--bubble-size-md)] w-[var(--bubble-size-md)] -bottom-[calc(var(--bubble-size-md)/2)] -left-[calc(var(--bubble-size-md)/2)]',
-			opacity: 'opacity-60'
-		}
-	};
-
-	$: current = presets[preset];
+	$: large = size ? size === 'lg' : preset === 'hero';
 </script>
 
 <div
-	class={`pointer-events-none absolute inset-0 overflow-hidden ${current.opacity} ${className}`}
+	class={`bubbles pointer-events-none absolute inset-0 overflow-hidden opacity-80 ${className}`}
+	class:bubbles-lg={large}
+	class:bubbles-on-tanne={ground === 'tanne'}
 	aria-hidden={ariaHidden}
 >
-	<div class={`absolute rounded-full bg-(--bubble-highlight) ${current.topRight}`}></div>
-
-	<div class={`absolute rounded-full bg-(--bubble-accent) ${current.bottomRight}`}></div>
-
-	<div class={`absolute rounded-full bg-(--bubble-dark) ${current.bottomLeft}`}></div>
+	<div class="bubble bubble-highlight"></div>
+	<div class="bubble bubble-accent"></div>
+	<div class="bubble bubble-dark"></div>
 </div>
+
+<style>
+	.bubbles {
+		container-type: size;
+		--bubble-highlight-size: clamp(24px, 12cqmin, 120px);
+		--bubble-accent-size: 64cqmin;
+		--bubble-dark-size: 38cqmin;
+	}
+	.bubbles-lg {
+		--bubble-accent-size: 88cqmin;
+		--bubble-dark-size: 52cqmin;
+	}
+
+	.bubble {
+		position: absolute;
+		border-radius: 9999px;
+		translate: 50% -50%;
+	}
+	.bubble-highlight {
+		top: 0;
+		right: 0;
+		width: var(--bubble-highlight-size);
+		height: var(--bubble-highlight-size);
+		background: var(--bubble-highlight);
+	}
+	.bubble-accent {
+		bottom: 0;
+		right: 0;
+		translate: 50% 50%;
+		width: var(--bubble-accent-size);
+		height: var(--bubble-accent-size);
+		background: var(--bubble-accent);
+	}
+	.bubble-dark {
+		bottom: 0;
+		left: 0;
+		translate: -50% 50%;
+		width: var(--bubble-dark-size);
+		height: var(--bubble-dark-size);
+		background: var(--bubble-dark);
+	}
+	.bubbles-on-tanne .bubble-dark {
+		background: var(--klee);
+	}
+
+	/* Schmale Rahmen: unter 240px nur der große Kreis, unter 160px keiner */
+	@container (max-width: 239.98px) or (max-height: 239.98px) {
+		.bubble-highlight,
+		.bubble-dark {
+			display: none;
+		}
+	}
+	@container (max-width: 159.98px) or (max-height: 159.98px) {
+		.bubble-accent {
+			display: none;
+		}
+	}
+</style>

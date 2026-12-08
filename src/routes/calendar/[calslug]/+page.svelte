@@ -179,9 +179,9 @@
 				<div class="absolute inset-0 bg-zinc-950/45 dark:bg-zinc-950/55" aria-hidden="true"></div>
 			{:else}
 				<div class="absolute inset-0 bg-tanne dark:bg-zinc-900" aria-hidden="true"></div>
+				<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
+				<BubbleBackground ground="tanne" />
 			{/if}
-
-			<BubbleBackground preset="section" />
 
 			<div class="relative z-10 flex min-h-[18rem] flex-col p-6 sm:p-8 gap-6">
 				<div class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between">

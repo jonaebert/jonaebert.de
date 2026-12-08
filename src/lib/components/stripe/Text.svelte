@@ -92,7 +92,7 @@
 		{:else if item.type === 'image'}
 			<div class="my-4">
 				<div
-					class="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 shadow-sm backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
+					class="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
 				>
 					<svg
 						class="mt-0.5 h-5 w-5 shrink-0 text-amber-500 dark:text-amber-400"
@@ -122,7 +122,7 @@
 		{:else if item.type === 'quote'}
 			<div class="my-4">
 				<div
-					class="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 shadow-sm backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
+					class="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
 				>
 					<svg
 						class="mt-0.5 h-5 w-5 shrink-0 text-amber-500 dark:text-amber-400"
@@ -152,7 +152,7 @@
 		{:else}
 			<div class="my-4">
 				<div
-					class="flex items-start gap-3 rounded-2xl border border-rose-200/70 bg-rose-50/80 px-4 py-3 text-sm text-rose-900 shadow-sm backdrop-blur-sm dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
+					class="flex items-start gap-3 rounded-2xl border border-rose-200/70 bg-rose-50/80 px-4 py-3 text-sm text-rose-900 backdrop-blur-sm dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
 				>
 					<svg
 						class="mt-0.5 h-5 w-5 shrink-0 text-rose-500 dark:text-rose-400"

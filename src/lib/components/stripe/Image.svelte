@@ -14,7 +14,7 @@
 </script>
 
 <div class="prose max-w-none mb-6">
-	<div class="relative h-auto max-w-lg overflow-hidden rounded-xl shadow-xl">
+	<div class="relative h-auto max-w-lg overflow-hidden rounded-xl">
 		<Image
 			src={getMediaURL(file)}
 			alt={file?.alternativeText}

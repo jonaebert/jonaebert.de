@@ -10,7 +10,7 @@
 </script>
 
 <div
-	class="font-barlow bg-grashalm text-zinc-900 dark:text-white rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 overflow-hidden"
+	class="font-barlow bg-grashalm text-zinc-900 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 overflow-hidden"
 >
 	<!-- HERO SECTION -->
 	<Hero />
@@ -31,7 +31,7 @@
 
 			<div class="grid md:grid-cols-3 gap-8">
 				<!-- Thema 1 -->
-				<div class="card p-6 shadow-sm transition-shadow hover:shadow-lg">
+				<div class="card p-6">
 					<div
 						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
 					>
@@ -46,7 +46,7 @@
 				</div>
 
 				<!-- Thema 2 -->
-				<div class="card p-6 shadow-sm transition-shadow hover:shadow-lg">
+				<div class="card p-6">
 					<div
 						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
 					>
@@ -61,7 +61,7 @@
 				</div>
 
 				<!-- Thema 3 -->
-				<div class="card p-6 shadow-sm transition-shadow hover:shadow-lg">
+				<div class="card p-6">
 					<div
 						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
 					>
@@ -83,9 +83,7 @@
 		<div class="px-4 sm:px-6 lg:px-8">
 			<div class="flex justify-between items-center mb-12">
 				<div>
-					<h2
-						class="font-barlow-condensed uppercase text-3xl md:text-4xl text-zinc-900 dark:text-white"
-					>
+					<h2 class="font-barlow-condensed uppercase text-3xl md:text-4xl text-zinc-900">
 						Aktuelles <span class="text-tanne">aus Braunschweig</span>
 					</h2>
 					<p class="mt-2 text-lg text-zinc-600 dark:text-zinc-800">

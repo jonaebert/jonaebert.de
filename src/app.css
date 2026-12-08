@@ -15,13 +15,14 @@
 }
 
 :root {
-	/* Hauptfarben */
-	--accent: #105e40;
-	--accent-hover: #0b4630;
+	/* Hauptfarben – Akzent ist im Hellmodus Tanne (Designregeln 12/2026: drei Grüns, nicht mehr) */
+	--accent: var(--tanne);
+	--accent-hover: #00442c;
+	--on-accent: #ffffff;
 
-	/* Bubbles */
-	--bubble-dark: #005f3b;
-	--bubble-accent: #95c11f;
+	/* Eck-Kreise – verweisen auf die Mach's-Grün-Palette, nur das Gelb ist eigen */
+	--bubble-dark: var(--tanne);
+	--bubble-accent: var(--grashalm);
 	--bubble-highlight: #eadf6a;
 	--bubble-size-sm: 4rem;
 	--bubble-size-md: 12rem;
@@ -36,25 +37,28 @@
 	--magenta: #e61981;
 }
 .dark {
-	/* Hauptfarben */
+	/* Hauptfarben – Tanne ist auf Schwarz unlesbar, daher Mint */
 	--accent: #5ac896;
 	--accent-hover: #3caa78;
+	--on-accent: #09090b;
 
-	/* Bubbles */
-	--bubble-dark: #0b6b47;
-	--bubble-accent: #7fb61c;
+	/* Eck-Kreise */
+	--bubble-dark: var(--klee);
+	--bubble-accent: var(--grashalm);
 	--bubble-highlight: #d8c95e;
 }
 
 @theme {
 	/* Fonts */
-	--font-ubuntu: Ubuntu;
+	--font-sans: 'Ubuntu Sans', Ubuntu, system-ui, sans-serif;
+	--font-ubuntu: 'Ubuntu Sans', Ubuntu, system-ui, sans-serif;
 	--font-barlow: Barlow;
 	--font-barlow-condensed: Barlow Condensed;
 
 	/* Colors (als Tailwind-Farben registriert, damit auch Opazitäten wie bg-tanne/20 funktionieren) */
 	--color-accent: var(--accent);
 	--color-accent-hover: var(--accent-hover);
+	--color-on-accent: var(--on-accent);
 	--color-tanne: var(--tanne);
 	--color-klee: var(--klee);
 	--color-grashalm: var(--grashalm);
@@ -82,7 +86,7 @@
 
 /* Grundlegende Stile */
 body {
-	@apply font-ubuntu;
+	@apply font-sans;
 }
 
 /* Styles for Privacy */
@@ -108,6 +112,10 @@ body {
 	}
 	.subsection-title {
 		@apply text-lg font-semibold tracking-tight text-zinc-950 sm:text-xl dark:text-zinc-50;
+	}
+	/* Titel von Blog- und Terminkarten */
+	.card-title {
+		@apply text-lg font-semibold tracking-tight;
 	}
 	/* Überschrift kleiner Kästen (Sidebar, Infoboxen) */
 	.box-title {
@@ -151,7 +159,7 @@ body {
 		@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-[transform,background-color] duration-300 ease-in-out hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 motion-reduce:hover:scale-100;
 	}
 	.btn-primary {
-		@apply bg-accent text-white hover:bg-accent-hover dark:text-zinc-950;
+		@apply bg-accent text-on-accent hover:bg-accent-hover;
 	}
 	.btn-secondary {
 		@apply text-accent ring-1 ring-accent/40 ring-inset hover:bg-zinc-50 dark:hover:bg-zinc-900/40;

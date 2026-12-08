@@ -46,7 +46,7 @@
 </script>
 
 <div
-	class="font-barlow bg-grashalm text-zinc-900 dark:text-white rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 overflow-hidden"
+	class="font-barlow bg-grashalm text-zinc-900 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 overflow-hidden"
 >
 	<!-- HERO SECTION -->
 	<Hero {slogan} />
