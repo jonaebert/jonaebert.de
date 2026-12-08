@@ -99,7 +99,7 @@
 				<Image
 					src={`${je_cms_base_url}/uploads/Jona_Hoch_29e9ec7fc4.avif`}
 					alt="Portrait {name}"
-					classNames="relative w-full max-w-md max-h-[25vh] rounded-2xl shadow-2xl"
+					classNames="relative w-full max-w-md max-h-[25vh] rounded-2xl"
 				/>
 				<div
 					class="-mt-7 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-4 py-2 rounded-xl text-center"

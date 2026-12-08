@@ -33,7 +33,7 @@
 			<!-- Text -->
 			<div class="p-5 sm:p-7 lg:p-10 flex flex-col justify-center">
 				<div
-					class="w-full rounded-2xl p-4 sm:p-5 bg-white/70 border border-zinc-200/60 shadow-sm dark:bg-transparent dark:border-transparent dark:shadow-none"
+					class="w-full rounded-2xl p-4 sm:p-5 bg-white/70 border border-zinc-200/60 dark:bg-transparent dark:border-transparent"
 				>
 					<p class="text-sm font-medium text-zinc-600 dark:text-zinc-400">Status</p>
 

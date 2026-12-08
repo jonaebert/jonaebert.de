@@ -10,7 +10,7 @@
 	{:else}
 		<div class="my-4">
 			<div
-				class="group relative flex items-start gap-3 rounded-2xl border border-rose-200/60 bg-rose-50/80 px-4 py-3 text-sm text-rose-900 shadow-sm backdrop-blur-sm
+				class="group relative flex items-start gap-3 rounded-2xl border border-rose-200/60 bg-rose-50/80 px-4 py-3 text-sm text-rose-900 backdrop-blur-sm
 			dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
 			>
 				<!-- Icon -->

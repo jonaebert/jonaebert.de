@@ -36,7 +36,7 @@
 		class="fade text-accent font-medium"
 		class:fade-in={!isTransitioning}
 		class:fade-out={isTransitioning}>{currentWord}</span
-	><span class="font-bold">.</span>
+	><span class="text-accent font-bold">.</span>
 </h2>
 
 <style lang="postcss">
