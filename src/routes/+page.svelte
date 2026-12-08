@@ -43,8 +43,8 @@
 			<!-- Glass Box -->
 			<div
 				class="w-full max-w-none rounded-2xl p-4 sm:p-5 lg:p-6
-				bg-white/60 backdrop-blur-md border border-white/50 shadow-sm
-				dark:bg-zinc-950/20 dark:backdrop-blur-sm dark:border-white/10 dark:shadow-none"
+				bg-white/60 backdrop-blur-md border border-white/50
+				dark:bg-zinc-950/20 dark:backdrop-blur-sm dark:border-white/10"
 			>
 				<div class="eyebrow">
 					<span class="eyebrow-dot"></span>

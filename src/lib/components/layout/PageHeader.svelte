@@ -19,9 +19,9 @@
 		<div class="absolute inset-0 bg-zinc-950/45 dark:bg-zinc-950/55" aria-hidden="true"></div>
 	{:else}
 		<div class="absolute inset-0 bg-tanne dark:bg-zinc-900" aria-hidden="true"></div>
+		<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
+		<BubbleBackground ground="tanne" />
 	{/if}
-
-	<BubbleBackground preset="section" />
 
 	<div class="relative p-6 sm:p-10">
 		{#if eyebrow}

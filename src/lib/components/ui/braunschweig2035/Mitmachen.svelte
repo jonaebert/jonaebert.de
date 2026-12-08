@@ -19,7 +19,7 @@
 
 		<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 			<!-- Unterstützung 1 -->
-			<div class="card p-6 shadow-sm transition-shadow hover:shadow-lg">
+			<div class="card p-6">
 				<div
 					class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
 				>
@@ -38,7 +38,7 @@
 			</div>
 
 			<!-- Unterstützung 2 -->
-			<div class="card p-6 shadow-sm transition-shadow hover:shadow-lg">
+			<div class="card p-6">
 				<div
 					class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
 				>
@@ -63,7 +63,7 @@
 			</div>
 
 			<!-- Unterstützung 3 -->
-			<div class="card p-6 shadow-sm transition-shadow hover:shadow-lg">
+			<div class="card p-6">
 				<div
 					class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
 				>

@@ -27,11 +27,11 @@
 <footer
 	class="relative overflow-hidden border-t border-zinc-200/70 bg-zinc-50 dark:border-zinc-800/70 dark:bg-zinc-950"
 >
-	<BubbleBackground preset="cta" className="z-0 opacity-90" />
+	<BubbleBackground className="z-0" />
 
 	<div class="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
 		<div
-			class="rounded-2xl border border-white/50 bg-white/55 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5 sm:p-6 lg:p-8"
+			class="rounded-2xl border border-white/50 bg-white/55 p-5 backdrop-blur-md dark:border-white/10 dark:bg-white/5 sm:p-6 lg:p-8"
 		>
 			<div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
 				<div class="lg:col-span-5">

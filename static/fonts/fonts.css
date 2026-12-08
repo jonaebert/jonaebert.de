@@ -1,14 +1,16 @@
-/* Ubuntu */
+/* Ubuntu Sans – Basisschrift der ganzen Marke (Website, Social Media, Print) */
 /* Variable */
 @font-face {
-	font-family: Ubuntu;
+	font-family: 'Ubuntu Sans';
+	font-weight: 100 900;
 	src: url(/fonts/ubuntu/UbuntuSans-VariableFont.ttf) format('truetype');
 	font-style: normal;
 	font-display: swap;
 }
 /* Variable italic */
 @font-face {
-	font-family: Ubuntu;
+	font-family: 'Ubuntu Sans';
+	font-weight: 100 900;
 	src: url(/fonts/ubuntu/UbuntuSans-Italic-VariableFont.ttf) format('truetype');
 	font-style: italic;
 	font-display: swap;
@@ -33,14 +35,14 @@
 @font-face {
 	font-family: Barlow;
 	src: url(/fonts/barlow/Barlow-Medium.ttf) format('truetype');
-	font-weight: 400, 500;
+	font-weight: 500;
 	font-display: swap;
 }
 /* Regular */
 @font-face {
 	font-family: Barlow;
 	src: url(/fonts/barlow/Barlow-Regular.ttf) format('truetype');
-	font-weight: 400, 500;
+	font-weight: 400;
 	font-display: swap;
 }
 /* Condensed ExtraBold */
