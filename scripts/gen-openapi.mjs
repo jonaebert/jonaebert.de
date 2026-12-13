@@ -2,10 +2,10 @@ import 'dotenv/config';
 import { execSync } from 'node:child_process';
 
 // Determine the base URL for the API from environment variables
-const base = process.env.VITE_JE_API_BASE_URL ?? '';
+const base = process.env.JE_API_BASE_URL ?? process.env.VITE_JE_API_BASE_URL ?? '';
 
 if (!base) {
-	console.error('Missing VITE_JE_API_BASE_URL in .env');
+	console.error('Missing JE_API_BASE_URL in .env');
 	process.exit(1);
 }
 

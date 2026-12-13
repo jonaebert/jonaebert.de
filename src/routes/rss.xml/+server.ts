@@ -1,12 +1,13 @@
 import type { RequestHandler } from './$types';
-import { name, pronouns, je_api_base_url } from '#lib/store.js';
+import { name, pronouns } from '#lib/store.js';
+import { apiBaseUrl } from '#lib/server/env.js';
 
 async function fetchPosts() {
 	// Fetch posts
 	let posts = [];
 
 	try {
-		const postsRes = await fetch(`${je_api_base_url}blog/posts/?limit=24`);
+		const postsRes = await fetch(`${apiBaseUrl()}/blog/posts/?limit=24`);
 
 		if (postsRes.ok) {
 			const postsData = await postsRes.json();

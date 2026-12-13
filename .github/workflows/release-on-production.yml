@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
 
 # Bewusst keine concurrency-Gruppe: GitHub verwirft dort wartende Läufe, wenn
 # ein weiterer dazukommt. Jeder Lauf behandelt nur seine eigene Version, und
@@ -90,3 +91,11 @@ jobs:
     uses: ./.github/workflows/updatelatestbranch.yml
     with:
       tag: ${{ needs.release.outputs.version }}
+
+  docker-image:
+    needs: [release, update-latest]
+    if: needs.release.outputs.update_latest == 'true'
+    uses: ./.github/workflows/docker-image.yml
+    with:
+      tag: ${{ needs.release.outputs.version }}
+    secrets: inherit
