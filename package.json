@@ -6,7 +6,7 @@
 		"node": ">=22.17 || >=24 || >=25"
 	},
 	"scripts": {
-		"build": "npm run gen:api && vite build",
+		"build": "vite build",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"dev": "npm run gen:api && vite dev --host",
