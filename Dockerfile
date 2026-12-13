@@ -1,28 +1,17 @@
 # syntax=docker/dockerfile:1
 # Production-Image für jonaebert.de (SvelteKit + adapter-node).
-# Wird von GitHub Actions gebaut (.github/workflows/docker-image.yml) und von Coolify nur noch gepullt.
+# Enthält bewusst keine Variablenwerte. Wird von GitHub Actions gebaut (.github/workflows/docker-image.yml) und von Coolify nur noch gepullt.
 
 FROM node:24-alpine AS build
 WORKDIR /app
 
-# VITE_* Variablen werden beim Build in das Bundle eingebettet; gen:api lädt
-# außerdem openapi.json von VITE_JE_API_BASE_URL.
-ARG VITE_JE_API_BASE_URL
-ARG VITE_JE_CMS_BASE_URL
-ARG VITE_JE_N8N_CONTACT_URL
-ARG VITE_JE_PUBLIC_TURNSTILE_SITE_KEY
-ARG VITE_JE_CMS_API_TOKEN
-
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --ignore-scripts
 COPY . .
-RUN npx svelte-kit sync \
-    && VITE_JE_API_BASE_URL="$VITE_JE_API_BASE_URL" \
-       VITE_JE_CMS_BASE_URL="$VITE_JE_CMS_BASE_URL" \
-       VITE_JE_N8N_CONTACT_URL="$VITE_JE_N8N_CONTACT_URL" \
-       VITE_JE_PUBLIC_TURNSTILE_SITE_KEY="$VITE_JE_PUBLIC_TURNSTILE_SITE_KEY" \
-       VITE_JE_CMS_API_TOKEN="$VITE_JE_CMS_API_TOKEN" \
-       npm run build
+# Keine Konfigurationswerte im Build: API-, CMS-, n8n-URL und Turnstile-Key werden
+# zur Laufzeit aus der Container-Umgebung gelesen. gen:api entfällt, da openapi.ts
+# nur Typen enthält, die beim Build entfernt werden.
+RUN npx svelte-kit sync && npx vite build
 
 FROM node:24-alpine AS deps
 WORKDIR /app

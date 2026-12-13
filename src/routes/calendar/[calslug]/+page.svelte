@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { pageTitle } from '#lib/util/title.js';
-	import { je_cms_base_url, je_api_base_url, uri, img_alte_waage } from '#lib/store.js';
+	import { je_cms_base_url, uri, img_alte_waage } from '#lib/store.js';
 	import { goto } from '$app/navigation';
 	import { FormatDate } from '#lib/util/date.js';
 	import { Icon, type IconName } from '#lib/components/icons/index.js';
@@ -117,7 +117,7 @@
 	   ICS Download
 	----------------------------- */
 	async function downloadICS() {
-		const response = await fetch(`${je_api_base_url}/calendar/event/${event.documentId}/ics`);
+		const response = await fetch(`/calendar/${encodeURIComponent(event.documentId)}/ics`);
 		if (!response.ok) return;
 
 		const blob = await response.blob();

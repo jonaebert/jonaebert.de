@@ -1,5 +1,5 @@
 // Imports
-import { je_api_base_url } from '#lib/store.js';
+import { apiBaseUrl } from '#lib/server/env.js';
 
 const site = 'https://jonaebert.de';
 
@@ -14,24 +14,23 @@ const pages_08 = [
 	'legal/privacy'
 ];
 
-// Fetch posts
-let posts: string[] = [];
-
-try {
-	const postsRes = await fetch(`${je_api_base_url}blog/posts/?limit=8`);
-
-	if (postsRes.ok) {
-		const postsData = await postsRes.json();
-		posts = postsData;
-	} else {
-		console.error('Error fetching posts:', postsRes.statusText);
-	}
-} catch (error) {
-	console.error('Error fetching posts:', error);
-}
-
 // Building sitemap
-export async function GET({ url }) {
+export async function GET() {
+	// Posts bei jeder Anfrage laden (die URL kommt erst zur Laufzeit aus der Umgebung)
+	let posts: any[] = [];
+
+	try {
+		const postsRes = await fetch(`${apiBaseUrl()}/blog/posts/?limit=8`);
+
+		if (postsRes.ok) {
+			posts = await postsRes.json();
+		} else {
+			console.error('Error fetching posts:', postsRes.statusText);
+		}
+	} catch (error) {
+		console.error('Error fetching posts:', error);
+	}
+
 	const body = sitemap(pages_10, pages_08, posts);
 	const response = new Response(body);
 	response.headers.set('Cache-Control', 'max-age=0, s-maxage=3600');
@@ -41,7 +40,7 @@ export async function GET({ url }) {
 const sitemap = (
 	pages_10: string[],
 	pages_08: string[],
-	posts: string[]
+	posts: any[]
 ) => `<?xml version="1.0" encoding="UTF-8" ?>
 <urlset
     xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"
