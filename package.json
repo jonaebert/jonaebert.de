@@ -1,6 +1,6 @@
 {
 	"name": "jonaebert.de",
-	"version": "26.12.4",
+	"version": "26.12.5",
 	"private": true,
 	"engines": {
 		"node": ">=22.17 || >=24 || >=25"
@@ -22,7 +22,7 @@
 		"@eslint/js": "^10.0.1",
 		"@fortawesome/free-brands-svg-icons": "^7.3.1",
 		"@fortawesome/free-solid-svg-icons": "^7.3.1",
-		"@sveltejs/adapter-node": "^6.0.1",
+		"@sveltejs/adapter-node": "^6.0.6",
 		"@sveltejs/kit": "^3.1.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.3",
@@ -38,12 +38,12 @@
 		"globals": "^17.12.0",
 		"openapi-typescript": "^7.13.0",
 		"prettier": "^3.9.10",
-		"prettier-plugin-svelte": "^4.1.1",
+		"prettier-plugin-svelte": "^4.2.0",
 		"svelte": "^5.57.3",
-		"svelte-check": "^4.7.6",
+		"svelte-check": "^4.7.9",
 		"svelte-routing": "^2.13.0",
 		"tailwindcss": "^4.3.5",
-		"tslib": "^2.8.1",
+		"tslib": "^2.9.1",
 		"typescript": "^6.0.3",
 		"vite": "^8.4.0"
 	},
