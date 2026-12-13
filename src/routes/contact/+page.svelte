@@ -1,17 +1,11 @@
 <script lang="ts">
-	import {
-		address,
-		contact,
-		name,
-		uri,
-		n8n_contact_url,
-		je_cms_base_url,
-		cf_public_turnstile_site_key
-	} from '#lib/store.js';
+	import { address, contact, name, uri, je_cms_base_url } from '#lib/store.js';
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import { page } from '$app/state';
 	import Turnstile from '#lib/components/security/Turnstile.svelte';
 	import { onDestroy } from 'svelte';
+
+	export let data;
 
 	let turnstileToken: string = '';
 	let turnstileRef: Turnstile | null = null;
@@ -67,7 +61,7 @@
 				turnstileToken
 			};
 
-			const contactRes = await fetch(n8n_contact_url, {
+			const contactRes = await fetch('/contact/send', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify(payload)
@@ -277,9 +271,9 @@
 								{disabled}
 								class="h-5 w-5 shrink-0 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 accent-accent focus:outline-none focus:ring-2 ring-accent/40"
 							/>
-							<span class="text-sm text-zinc-800 dark:text-zinc-200"
-								>Ich möchte eine Barriere melden.</span
-							>
+							<span class="text-sm text-zinc-800 dark:text-zinc-200">
+								Ich möchte eine Barriere melden.
+							</span>
 						</label>
 
 						<label class="inline-flex items-center gap-3 select-none">
@@ -325,7 +319,7 @@
 							<div class="space-y-2">
 								<Turnstile
 									bind:this={turnstileRef}
-									siteKey={cf_public_turnstile_site_key}
+									siteKey={data.turnstileSiteKey}
 									theme="auto"
 									compact
 									on:token={(e) => (turnstileToken = e.detail)}
@@ -391,8 +385,10 @@
 											<button
 												type="button"
 												class="inline-flex w-full sm:w-auto items-center justify-center px-5 py-3 rounded-xl text-sm font-medium border border-zinc-200/70 dark:border-zinc-800/70 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition"
-												on:click={() => (submitting = 0)}>Zurück</button
+												on:click={() => (submitting = 0)}
 											>
+												Zurück
+											</button>
 										</div>
 									</div>
 								{/if}

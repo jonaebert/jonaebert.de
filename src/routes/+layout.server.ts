@@ -1,1 +1,2 @@
-export const prerender = 'auto';
+// Keine Vorab-Generierung: Konfiguration und API-URLs gibt es erst zur Laufzeit.
+export const prerender = false;
