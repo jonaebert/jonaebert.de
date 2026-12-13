@@ -27,43 +27,33 @@
 <footer
 	class="relative overflow-hidden border-t border-zinc-200/70 bg-zinc-50 dark:border-zinc-800/70 dark:bg-zinc-950"
 >
-	<BubbleBackground preset="cta" className="z-0 opacity-90" />
+	<BubbleBackground className="z-0" />
 
 	<div class="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
 		<div
-			class="rounded-3xl border border-white/50 bg-white/55 p-5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5 sm:p-6 lg:p-8"
+			class="rounded-2xl border border-white/50 bg-white/55 p-5 backdrop-blur-md dark:border-white/10 dark:bg-white/5 sm:p-6 lg:p-8"
 		>
 			<div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
 				<div class="lg:col-span-5">
 					<div
 						class="inline-flex scale-105 items-center gap-2 rounded-full border border-[var(--accent)]/15 bg-white/70 px-3 py-1 text-xs backdrop-blur-sm dark:border-[var(--accent)]/20 dark:bg-zinc-900/70"
 					>
-						<span class="text-[var(--accent)]"><Slogan /></span>
+						<span class="text-accent"><Slogan /></span>
 					</div>
 
 					<div class="mt-4">
 						<h2
 							class="mt-4 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-3xl"
 						>
-							<span class="font-bold text-[var(--accent)]">{name}</span>
+							<span class="font-bold text-accent">{name}</span>
 							<span class="ml-2 text-zinc-500 dark:text-zinc-400">({pronouns})</span>
 						</h2>
 					</div>
 
 					<div class="mt-6 flex flex-wrap gap-3">
-						<a
-							href="/about"
-							class="inline-flex w-full sm:w-auto items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white hover:scale-105 transition-transform duration-300"
-						>
-							Über mich
-						</a>
+						<a href="/about" class="btn btn-neutral w-full sm:w-auto"> Über mich </a>
 
-						<a
-							href="/contact"
-							class="inline-flex w-full sm:w-auto items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium ring-1 ring-inset ring-accent/40 text-accent hover:bg-zinc-50 dark:hover:bg-zinc-900/40 hover:scale-105 transition-transform duration-300"
-						>
-							Kontakt
-						</a>
+						<a href="/contact" class="btn btn-secondary w-full sm:w-auto"> Kontakt </a>
 					</div>
 				</div>
 
@@ -75,7 +65,7 @@
 							<div
 								class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100"
 							>
-								<Icon name="scale" classes="h-4 w-4 text-[var(--accent)]" />
+								<Icon name="scale" classes="h-4 w-4 text-accent" />
 								<span>Rechtliches</span>
 							</div>
 
@@ -97,14 +87,14 @@
 							<div
 								class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100"
 							>
-								<Icon name="compass" classes="h-4 w-4 text-[var(--accent)]" />
+								<Icon name="compass" classes="h-4 w-4 text-accent" />
 								<span>Empfehlungen</span>
 							</div>
 
 							<nav class="mt-4 flex flex-col gap-3">
 								{#each recLinks as item}
 									<a
-										class="text-sm text-zinc-600 transition hover:text-[var(--accent)] hover:underline underline-offset-4 dark:text-zinc-400 dark:hover:text-[var(--accent)]"
+										class="text-sm text-zinc-600 transition hover:text-accent hover:underline underline-offset-4 dark:text-zinc-400 dark:hover:text-[var(--accent)]"
 										href={item.href}
 										target="_blank"
 										rel="noopener noreferrer"
@@ -132,7 +122,7 @@
 								href="https://kit.svelte.dev/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="transition hover:text-[var(--accent)] hover:underline"
+								class="transition hover:text-accent hover:underline"
 							>
 								SvelteKit
 							</a>
@@ -141,7 +131,7 @@
 								href="https://tailwindcss.com/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="transition hover:text-[var(--accent)] hover:underline"
+								class="transition hover:text-accent hover:underline"
 							>
 								Tailwind CSS
 							</a>. Server-Betrieb bei
@@ -149,7 +139,7 @@
 								href="https://www.hetzner.com/de/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="transition hover:text-[var(--accent)] hover:underline"
+								class="transition hover:text-accent hover:underline"
 							>
 								Hetzner
 							</a>
@@ -158,7 +148,7 @@
 								href="https://coolify.io/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="transition hover:text-[var(--accent)] hover:underline"
+								class="transition hover:text-accent hover:underline"
 							>
 								Coolify
 							</a>.

@@ -26,7 +26,7 @@
 					<!-- Datum Badge (w-16 h-16, zentriert wie im echten Layout) -->
 					<div
 						class="rounded-2xl w-16 h-16 border border-zinc-200/70 dark:border-zinc-800/70
-					           bg-zinc-50 dark:bg-zinc-900/30 grid place-items-center px-2"
+					           bg-zinc-50 dark:bg-zinc-900/40 grid place-items-center px-2"
 					>
 						<div class="w-full grid place-items-center gap-1">
 							<SkeletonBlock className="h-6 w-7 rounded-lg" />

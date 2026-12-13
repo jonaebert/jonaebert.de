@@ -220,7 +220,7 @@
 			<button
 				bind:this={triggerEl}
 				type="button"
-				class={`grid place-items-center ${sizeCls} rounded-full bg-white/95 text-black shadow border border-zinc-200/70 cursor-pointer hover:bg-white
+				class={`grid place-items-center ${sizeCls} rounded-full bg-white/95 text-black border border-zinc-200/70 cursor-pointer hover:bg-white
 				        focus:outline-none focus:ring-2 focus:ring-accent/40 leading-none`}
 				aria-haspopup="dialog"
 				aria-expanded={open}
@@ -265,7 +265,7 @@
 				<div
 					class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70
 					       bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100
-					       shadow-lg px-3 py-2 text-xs leading-snug
+					       px-3 py-2 text-xs leading-snug
 					       w-fit max-w-[min(22rem,calc(100vw-2rem))]"
 				>
 					<div class="font-medium">Copyright</div>
@@ -275,7 +275,7 @@
 								href={copyrightItem?.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="text-accent underline-offset-2 hover:underline cursor-pointer"
+								class="link cursor-pointer"
 								on:click|stopPropagation
 							>
 								© {copyrightItem?.name}

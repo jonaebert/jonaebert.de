@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { pageTitle } from '#lib/util/title.js';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { name, pronouns, je_cms_base_url, uri } from '#lib/store.js';
+	import { je_cms_base_url, uri } from '#lib/store.js';
 	import { FormatDate } from '#lib/util/date.js';
 	import Image from '#lib/components/ui/Image.svelte';
 	import Copyright from '#lib/components/ui/Copyright.svelte';
@@ -87,7 +88,7 @@
 </script>
 
 <svelte:head>
-	<title>{post?.title} – {name} ({pronouns})</title>
+	<title>{pageTitle(post?.title)}</title>
 	<link rel="canonical" href={uri.url.href} />
 	<meta property="og:title" content={post?.title} />
 	{#if post?.cover}
@@ -95,8 +96,8 @@
 	{/if}
 </svelte:head>
 
-<section class="container py-10 sm:py-14">
-	<div class="max-w-5xl mx-auto space-y-6">
+<section>
+	<div class="space-y-6">
 		<!-- HEADER / HERO -->
 		<div
 			class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
@@ -123,12 +124,10 @@
 				</div>
 				<div class="absolute inset-0 bg-zinc-950/45 dark:bg-zinc-950/55" aria-hidden="true"></div>
 			{:else}
-				<div
-					class="absolute inset-0 bg-linear-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-950"
-				></div>
+				<div class="absolute inset-0 bg-tanne dark:bg-zinc-900" aria-hidden="true"></div>
+				<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
+				<BubbleBackground ground="tanne" />
 			{/if}
-
-			<BubbleBackground preset="section" />
 
 			<div class="relative flex min-h-[18rem] flex-col p-6 sm:p-8 gap-6">
 				<!-- TOP ROW -->
@@ -181,7 +180,7 @@
 
 				<!-- BOTTOM CONTENT -->
 				<div class="mt-auto max-w-3xl">
-					<h1 class="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white">
+					<h1 class="page-title text-white">
 						{post?.title}
 					</h1>
 
@@ -218,10 +217,8 @@
 					/>
 
 					<!-- Infos -->
-					<div
-						class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-4"
-					>
-						<h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Infos</h2>
+					<div class="box">
+						<h2 class="box-title">Infos</h2>
 
 						<dl class="mt-3 space-y-3 text-sm">
 							{#if post?.updatedAt}

@@ -41,18 +41,18 @@
 
 	function getHeadingClass(level: number): string {
 		const classes: any = {
-			1: 'text-4xl font-bold text-secondary-900 dark:text-secondary-400',
-			2: 'text-3xl md:text-4xl font-bold text-secondary-900 dark:text-secondary-400',
-			3: 'text-2xl md:text-3xl font-semibold text-black dark:text-gray-400',
-			4: 'text-xl md:text-2xl font-semibold text-black dark:text-gray-300',
-			5: 'text-md md:text-xl font-semibold text-black dark:text-gray-200',
-			6: 'text-md md:text-xl font-medium text-black dark:text-gray-100'
+			1: 'text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
+			2: 'text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
+			3: 'text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
+			4: 'text-lg font-semibold text-zinc-900 dark:text-zinc-100',
+			5: 'text-base font-semibold text-zinc-900 dark:text-zinc-100',
+			6: 'text-base font-medium text-zinc-900 dark:text-zinc-100'
 		};
 		return classes[level] || '';
 	}
 </script>
 
-<div class="prose max-w-none mb-6 text-black dark:text-gray-300">
+<div class="prose max-w-none mb-6 text-zinc-800 dark:text-zinc-300">
 	{#each body as item}
 		{#if item.type === 'paragraph'}
 			{@html (() => {
@@ -81,16 +81,18 @@
 				{/each}
 			</svelte:element>
 		{:else if item.type === 'code'}
-			<div class="my-3 relative bg-secondary-700 rounded-lg p-4 h-auto max-w-4xl overflow-auto">
+			<div
+				class="my-3 relative bg-zinc-100 dark:bg-zinc-900 rounded-xl p-4 h-auto max-w-4xl overflow-auto"
+			>
 				<pre>{@html (() => {
 						const html = childrenToHtml(item, true);
-						return `<code class="leading-relaxed text-sm text-primary-200 whitespace-pre">${html}</code>`;
+						return `<code class="leading-relaxed text-sm text-zinc-800 dark:text-zinc-200 whitespace-pre">${html}</code>`;
 					})()}</pre>
 			</div>
 		{:else if item.type === 'image'}
 			<div class="my-4">
 				<div
-					class="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 shadow-sm backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
+					class="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
 				>
 					<svg
 						class="mt-0.5 h-5 w-5 shrink-0 text-amber-500 dark:text-amber-400"
@@ -120,7 +122,7 @@
 		{:else if item.type === 'quote'}
 			<div class="my-4">
 				<div
-					class="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 shadow-sm backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
+					class="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
 				>
 					<svg
 						class="mt-0.5 h-5 w-5 shrink-0 text-amber-500 dark:text-amber-400"
@@ -150,7 +152,7 @@
 		{:else}
 			<div class="my-4">
 				<div
-					class="flex items-start gap-3 rounded-2xl border border-rose-200/70 bg-rose-50/80 px-4 py-3 text-sm text-rose-900 shadow-sm backdrop-blur-sm dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
+					class="flex items-start gap-3 rounded-2xl border border-rose-200/70 bg-rose-50/80 px-4 py-3 text-sm text-rose-900 backdrop-blur-sm dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
 				>
 					<svg
 						class="mt-0.5 h-5 w-5 shrink-0 text-rose-500 dark:text-rose-400"

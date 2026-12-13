@@ -55,6 +55,17 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						skills: [],
 						image: 'logo_gruene.svg',
 						link: 'https://braunschweig.de'
+					},
+					{
+						title:
+							'Bürger:inmitglied im Umwelt- und Grünflächenausschuss des Rates der Stadt Braunschweig',
+						company: 'Stadt Braunschweig',
+						start: '2025-04',
+						end: '2026-11',
+						description: [],
+						skills: [],
+						image: 'logo_stadt_braunschweig.png',
+						link: 'https://braunschweig.de'
 					}
 				],
 				supervisory_board: [
@@ -65,28 +76,28 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						end: '',
 						description: [],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_flughafen_bs_wob.webp',
 						link: 'https://www.fhbwe.de'
 					},
 					{
-						title: 'Gesellschafterversammlung der Hafenbetriebesgesellschaft Braunschweig mbH',
-						company: 'Hafenbetriebesgesellschaft Braunschweig mbH',
+						title: 'Gesellschafterversammlung der Hafenbetriebsgesellschaft Braunschweig mbH',
+						company: 'Hafenbetriebsgesellschaft Braunschweig mbH',
 						start: '2026-11',
 						end: '',
 						description: [],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
-						link: ''
+						image: 'logo_hafen_braunschweig.webp',
+						link: 'https://www.braunschweig-hafen.de'
 					},
 					{
 						title:
-							'Mitgliederversammlung der Forschungsflughafen braunschweig e. V. (Stellvertretung)',
-						company: 'Forschungsflughafen braunschweig e. V.',
+							'Mitgliederversammlung der Forschungsflughafen Braunschweig e. V. (Stellvertretung)',
+						company: 'Forschungsflughafen Braunschweig e. V.',
 						start: '2026-11',
 						end: '',
 						description: [],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_forschungsflughafen.webp',
 						link: ''
 					},
 					{
@@ -101,7 +112,7 @@ export const load: PageLoad = async ({ fetch, params }) => {
 					},
 					{
 						title: 'Beirat des Naturparks Elm-Lappwald',
-						company: 'Naturparks Elm-Lappwald',
+						company: 'Naturpark Elm-Lappwald',
 						start: '2026-11',
 						end: '',
 						description: [],
@@ -239,17 +250,6 @@ export const load: PageLoad = async ({ fetch, params }) => {
 						skills: [],
 						image: 'logo_gruene.svg',
 						link: 'https://gruene-braunschweig.de'
-					},
-					{
-						title:
-							'Bürger:inmitglied im Umwelt- und Grünflächenausschuss des Rates der Stadt Braunschweig',
-						company: 'Stadt Braunschweig',
-						start: '2025-04',
-						end: '2026-11',
-						description: [],
-						skills: [],
-						image: 'logo_stadt_braunschweig.png',
-						link: 'https://braunschweig.de'
 					},
 					{
 						title: 'Plakatiermanager:in im Wahlkampfteam Bundestagswahl 2025',

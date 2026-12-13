@@ -12,7 +12,6 @@
 	import { page } from '$app/state';
 	import Turnstile from '#lib/components/security/Turnstile.svelte';
 	import { onDestroy } from 'svelte';
-	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 
 	let turnstileToken: string = '';
 	let turnstileRef: Turnstile | null = null;
@@ -103,7 +102,7 @@
 	<link rel="canonical" href={uri.url.href} />
 </svelte:head>
 
-<section class="container py-10 sm:py-14">
+<section>
 	<div
 		class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
 		bg-zinc-950/5 dark:bg-zinc-950"
@@ -115,20 +114,15 @@
 		></div>
 		<div class="absolute inset-0 bg-zinc-950/45 dark:bg-zinc-950/55" aria-hidden="true"></div>
 
-		<BubbleBackground preset="section" />
-
 		<div
 			class="absolute -top-24 -right-24 h-80 w-80 rounded-full blur-3xl opacity-25 bg-accent"
 			aria-hidden="true"
 		></div>
 
 		<div class="relative p-6 sm:p-10">
-			<div
-				class="inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-xs
-				bg-white/10 border border-white/20 text-white backdrop-blur"
-			>
-				<span class="h-2 w-2 rounded-full bg-accent"></span>
-				<span class="text-white/90">Kontakt</span>
+			<div class="eyebrow-on-image">
+				<span class="eyebrow-dot"></span>
+				<span>Kontakt</span>
 
 				{#if barrierChecked}
 					<span
@@ -141,9 +135,7 @@
 
 			<div class="mt-4 grid gap-6 lg:grid-cols-12 lg:items-end">
 				<div class="lg:col-span-8">
-					<h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-						Schreib mir — kurz oder ausführlich.
-					</h1>
+					<h1 class="page-title text-white">Schreib mir — kurz oder ausführlich.</h1>
 
 					<p class="mt-3 max-w-2xl leading-relaxed text-white/85">
 						Ob Termin, Feedback oder ein Hinweis (auch zu Barrieren): Ich lese alles und melde mich
@@ -179,11 +171,7 @@
 		<!-- FORM -->
 		<div class="lg:col-span-8">
 			<div class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-6 sm:p-8">
-				<h2
-					class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-				>
-					Kontaktformular
-				</h2>
+				<h2 class="section-title">Kontaktformular</h2>
 
 				<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
 					Ich antworte in der Regel zeitnah — je klarer dein Anliegen, desto schneller geht’s.
@@ -306,13 +294,7 @@
 							/>
 							<span class="text-sm text-zinc-800 dark:text-zinc-200">
 								Ich bin mit der
-								<a
-									class="text-accent hover:underline underline-offset-4"
-									href="/legal/privacy"
-									target="_blank"
-								>
-									Datenschutzerklärung
-								</a>
+								<a class="link" href="/legal/privacy" target="_blank"> Datenschutzerklärung </a>
 								einverstanden.
 							</span>
 						</label>
@@ -363,7 +345,7 @@
 									<button
 										type="submit"
 										disabled={!turnstileToken}
-										class="inline-flex w-full sm:w-auto sm:min-w-40 items-center justify-center px-6 py-3 rounded-xl text-sm font-medium bg-accent text-white hover:bg-accent-hover transition disabled:opacity-50 disabled:cursor-not-allowed sm:h-full"
+										class="btn btn-primary btn-lg w-full sm:w-auto sm:min-w-40 sm:h-full"
 									>
 										Senden
 									</button>
@@ -371,7 +353,7 @@
 									<button
 										type="button"
 										disabled
-										class="inline-flex w-full sm:w-auto sm:min-w-40 items-center justify-center px-6 py-3 rounded-xl text-sm font-medium bg-accent/20 text-accent border border-accent/30 cursor-not-allowed sm:h-full"
+										class="btn btn-lg w-full sm:w-auto sm:min-w-40 sm:h-full bg-accent/20 text-accent ring-1 ring-inset ring-accent/30 cursor-not-allowed hover:scale-100"
 									>
 										<span
 											class="h-4 w-4 rounded-full border-2 border-current border-t-transparent animate-spin mr-3"
@@ -400,7 +382,7 @@
 											<button
 												type="button"
 												disabled={!turnstileToken}
-												class="inline-flex w-full sm:w-auto items-center justify-center px-5 py-3 rounded-xl text-sm font-medium bg-accent text-white hover:bg-accent-hover transition"
+												class="btn btn-primary btn-lg w-full sm:w-auto"
 												on:click={() => formEl?.requestSubmit()}
 											>
 												Erneut senden
@@ -426,7 +408,7 @@
 			<div class="lg:sticky lg:top-24 space-y-6">
 				{#if barrierChecked}
 					<div class="rounded-2xl border border-accent/30 bg-accent/10 p-6">
-						<h3 class="text-base font-semibold text-accent">Barriere melden</h3>
+						<h3 class="box-title text-accent">Barriere melden</h3>
 						<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
 							Wenn du magst, nenne kurz Seite/Ort, was genau nicht funktioniert und welches
 							Gerät/Browser du nutzt.
@@ -434,17 +416,14 @@
 					</div>
 				{/if}
 				<div class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-6">
-					<h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">Kontaktwege</h3>
+					<h3 class="box-title">Kontaktwege</h3>
 
 					<div class="mt-4 space-y-3">
 						<div
 							class="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
 							<div class="text-sm font-medium text-zinc-900 dark:text-zinc-100">E-Mail</div>
-							<a
-								class="mt-1 block break-all text-accent hover:underline underline-offset-4 text-sm"
-								href="mailto:{contact.mail}"
-							>
+							<a class="link mt-1 block break-all text-sm" href="mailto:{contact.mail}">
 								{contact.mail}
 							</a>
 						</div>
