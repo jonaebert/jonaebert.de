@@ -1,8 +1,8 @@
-import type { PageLoad } from './$types';
+import type { PageServerLoad } from './$types';
 import { api } from '#lib/api/index.js';
 import { getCopyright } from '#lib/util/copyright.js';
 
-export const load: PageLoad = async ({ fetch }) => {
+export const load: PageServerLoad = async ({ fetch }) => {
 	const client: any = api(fetch);
 
 	// Alle Posts laden

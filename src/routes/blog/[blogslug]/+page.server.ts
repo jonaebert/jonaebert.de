@@ -1,4 +1,4 @@
-import type { PageLoad } from './$types';
+import type { PageServerLoad } from './$types';
 import { api } from '#lib/api/index.js';
 import { getCopyright } from '#lib/util/copyright.js';
 
@@ -8,7 +8,7 @@ function toTs(v: unknown): number {
 	return Number.isFinite(t) ? t : 0;
 }
 
-export const load: PageLoad = async ({ fetch, params }) => {
+export const load: PageServerLoad = async ({ fetch, params }) => {
 	const client: any = api(fetch);
 
 	// 1) aktuellen Post laden
