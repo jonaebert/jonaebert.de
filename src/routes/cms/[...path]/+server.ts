@@ -21,20 +21,33 @@ export const GET: RequestHandler = async ({ params, request, url }) => {
 		error(404, 'Not found');
 	}
 
+	// Kanonischen Ziel-Pfad prüfen: doppelt kodierte Segmente (z. B. %252e%252e)
+	// würden sonst beim Parsen der URL zu ".." aufgelöst.
+	const base = new URL(`${cmsBaseUrl()}/`);
+	const target = new URL(path + url.search, base);
+	if (target.origin !== base.origin || !target.pathname.startsWith(`${base.pathname}uploads/`)) {
+		error(404, 'Not found');
+	}
+
 	const headers = new Headers();
 	for (const h of PASS_REQUEST) {
 		const v = request.headers.get(h);
 		if (v) headers.set(h, v);
 	}
 
-	const upstream = await fetch(`${cmsBaseUrl()}/${path}${url.search}`, { headers });
+	const upstream = await fetch(target, { headers });
 
 	const out = new Headers();
 	for (const h of PASS_RESPONSE) {
 		const v = upstream.headers.get(h);
 		if (v) out.set(h, v);
 	}
-	if (!out.has('cache-control')) out.set('cache-control', 'public, max-age=3600');
+	// fetch dekodiert komprimierte Antworten; die Länge der kodierten Fassung passt dann nicht mehr.
+	if (upstream.headers.has('content-encoding')) out.delete('content-length');
+	// Standard-Cache nur für erfolgreiche Antworten, Fehler nie zwischenspeichern.
+	if (!out.has('cache-control')) {
+		out.set('cache-control', upstream.ok ? 'public, max-age=3600' : 'no-store');
+	}
 
 	return new Response(upstream.body, { status: upstream.status, headers: out });
 };
