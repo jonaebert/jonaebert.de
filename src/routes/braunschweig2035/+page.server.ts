@@ -5,21 +5,23 @@ import { getCopyright } from '#lib/util/copyright.js';
 export const load: PageServerLoad = async ({ fetch }) => {
 	const client: any = api(fetch);
 
-	// Alle Posts laden
-	const postsSource: any[] = await client.get('/blog/posts/', {
-		query: { limit: 8, categories: 'braunschweig-2035' }
-	});
+	// Posts samt Copyright laden. Wird gestreamt (nicht awaited), damit die Seite
+	// sofort rendert und boneyard bis zur Ankunft der Daten Skeletons zeigt.
+	const posts = (async () => {
+		const postsSource: any[] = await client.get('/blog/posts/', {
+			query: { limit: 8, categories: 'braunschweig-2035' }
+		});
 
-	// Copyright für alle Posts laden (wenn cover vorhanden)
-	const posts = await Promise.all(
-		postsSource.map(async (post: any) => {
-			const copyright = post?.cover?.documentId
-				? await getCopyright(post.cover.documentId, fetch).catch(() => null)
-				: null;
+		return Promise.all(
+			postsSource.map(async (post: any) => {
+				const copyright = post?.cover?.documentId
+					? await getCopyright(post.cover.documentId, fetch).catch(() => null)
+					: null;
 
-			return { ...post, copyright };
-		})
-	);
+				return { ...post, copyright };
+			})
+		);
+	})().catch((): any[] => []);
 
 	return {
 		posts
