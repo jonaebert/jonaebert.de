@@ -12,4 +12,3 @@ updates:
       day: 'saturday' # am Wochenende statt unter der Woche
       time: '06:00'
       timezone: 'Europe/Berlin'
-    target-branch: 'preview'

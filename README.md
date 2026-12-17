@@ -68,8 +68,8 @@ docker run --rm -p 3000:3000 \
 
 ## 🔄 Branches und Releases
 
-- `preview` ist der Entwicklungszweig (Test-Deployment, PR-Previews). Dependabot arbeitet dagegen, samstags um 06:00 Uhr (Europe/Berlin).
-- `production` ist der Release-Zweig. Ein Release entsteht durch einen PR `preview` → `production` mit angehobener Version in `package.json` (Schema `YY.MM.N`).
+- `production` ist der einzige Hauptzweig, alle PRs gehen direkt dorthin (PR-Previews unter `pr-<n>.test.jonaebert.de`). Dependabot arbeitet dagegen, samstags um 06:00 Uhr (Europe/Berlin).
+- Ein Release entsteht, wenn ein PR mit angehobener Version in `package.json` (Schema `YY.MM.N`) nach `production` gemergt wird. Ohne neue Version entsteht kein Tag und kein neues Image.
 - Bei jedem Push auf `production` legt der Workflow [`release-on-production.yml`](.github/workflows/release-on-production.yml) Tag und GitHub-Release an (falls die Version neu ist) und zieht den Zweig `latest` nach.
 - Der Workflow [`docker-image.yml`](.github/workflows/docker-image.yml) baut dabei das Image und pusht es nach `ghcr.io/jonaebert/jonaebert.de` (Tags: Version und `latest`).
 - Coolify deployt derzeit noch per Git-Build (Railpack) vom Zweig `latest`. Die Umstellung auf das GHCR-Image ist vorbereitet.
