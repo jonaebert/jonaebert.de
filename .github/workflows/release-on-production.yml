@@ -10,8 +10,9 @@ name: Release on production
 # Auto-Bump: Zeigt der Tag zur Version in package.json bereits auf einen anderen
 # Commit (z. B. Dependabot-Merge ohne Versionsanhebung), hebt der Workflow die
 # Version selbst auf die nächste freie `YY.MM.N` an, committet das auf
-# `production` und released diesen Commit. Der Push mit GITHUB_TOKEN löst
-# keinen weiteren Lauf aus, es gibt also keine Schleife.
+# `production`. Der Push erfolgt per Deploy Key (Secret RELEASE_DEPLOY_KEY, in
+# der Ruleset-Bypass-Liste), löst deshalb einen neuen Lauf aus, und dieser
+# released den Bump-Commit (Tag ist dort neu, also keine Schleife).
 
 on:
   push:
@@ -32,16 +33,18 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/production'
     outputs:
-      version: ${{ steps.bump.outputs.version || steps.version.outputs.version }}
+      version: ${{ steps.version.outputs.version }}
       # true, wenn der Tag neu ist oder bereits auf diesen Commit zeigt
       # (z. B. bei "Re-run all jobs" nach einem fehlgeschlagenen latest-Update).
-      update_latest: ${{ steps.tag.outputs.exists == 'false' || steps.tag.outputs.points_here == 'true' || steps.bump.outcome == 'success' }}
+      update_latest: ${{ steps.tag.outputs.exists == 'false' || steps.tag.outputs.points_here == 'true' }}
 
     steps:
       - name: Checkout repo
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          # Deploy Key mit Bypass-Recht im production-Ruleset (nur für den Auto-Bump nötig).
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
 
       - name: Read version from package.json
         id: version
@@ -99,18 +102,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "bump version to $NEW"
           git push origin HEAD:production
-          echo "version=$NEW" >> "$GITHUB_OUTPUT"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "Bump-Commit gepusht, der dadurch ausgelöste Lauf erstellt das Release."
 
       - name: Create tag and release
-        if: steps.tag.outputs.exists == 'false' || steps.bump.outcome == 'success'
+        if: steps.tag.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.bump.outputs.version || steps.version.outputs.version }}
-          TARGET: ${{ steps.bump.outputs.sha || github.sha }}
+          VERSION: ${{ steps.version.outputs.version }}
           PRERELEASE: ${{ steps.version.outputs.prerelease }}
         run: |
-          args=(--target "$TARGET" --title "$VERSION" --generate-notes)
+          args=(--target "$GITHUB_SHA" --title "$VERSION" --generate-notes)
           if [ "$PRERELEASE" = "true" ]; then
             args+=(--prerelease)
           fi
