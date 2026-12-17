@@ -1,58 +1,58 @@
 {
-	"name": "jonaebert.de",
-	"version": "26.12.9",
-	"private": true,
-	"engines": {
-		"node": ">=22.17 || >=24 || >=25"
-	},
-	"scripts": {
-		"build": "vite build",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"dev": "npm run gen:api && vite dev --host",
-		"dev:local": "npm run gen:api && vite dev",
-		"format": "prettier --write .",
-		"gen:api": "node scripts/gen-openapi.mjs",
-		"lint": "prettier --check . && eslint .",
-		"prepare": "svelte-kit sync",
-		"preview": "npm run gen:api && vite preview"
-	},
-	"devDependencies": {
-		"@eslint/eslintrc": "^3.3.7",
-		"@eslint/js": "^10.0.1",
-		"@fortawesome/free-brands-svg-icons": "^7.3.1",
-		"@fortawesome/free-solid-svg-icons": "^7.3.1",
-		"@sveltejs/adapter-node": "^6.0.7",
-		"@sveltejs/kit": "^3.5.2",
-		"@sveltejs/vite-plugin-svelte": "^7.3.3",
-		"@tailwindcss/vite": "^4.3.3",
-		"@types/sanitize-html": "^2.16.2",
-		"@typescript-eslint/eslint-plugin": "^8.75.0",
-		"@typescript-eslint/parser": "^8.75.0",
-		"boneyard-js": "^1.10.0",
-		"dotenv": "^18.0.10",
-		"eslint": "^10.16.0",
-		"eslint-config-prettier": "^10.2.0",
-		"eslint-plugin-svelte": "^3.23.1",
-		"globals": "^17.12.0",
-		"openapi-typescript": "^7.13.0",
-		"prettier": "^3.9.10",
-		"prettier-plugin-svelte": "^4.2.0",
-		"svelte": "^5.57.3",
-		"svelte-check": "^4.7.9",
-		"tailwindcss": "^4.3.5",
-		"tslib": "^2.9.1",
-		"typescript": "^6.0.3",
-		"vite": "^8.4.0"
-	},
-	"dependencies": {
-		"sanitize-html": "^2.18.2",
-		"svelte-fa": "^4.0.4"
-	},
-	"type": "module",
-	"imports": {
-		"#lib": "./src/lib/index.js",
-		"#lib/*": "./src/lib/*"
-	},
-	"license": "GPL-3.0-or-later"
+  "name": "jonaebert.de",
+  "version": "26.12.10",
+  "private": true,
+  "engines": {
+    "node": ">=22.17 || >=24 || >=25"
+  },
+  "scripts": {
+    "build": "vite build",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "dev": "npm run gen:api && vite dev --host",
+    "dev:local": "npm run gen:api && vite dev",
+    "format": "prettier --write .",
+    "gen:api": "node scripts/gen-openapi.mjs",
+    "lint": "prettier --check . && eslint .",
+    "prepare": "svelte-kit sync",
+    "preview": "npm run gen:api && vite preview"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^10.0.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@sveltejs/adapter-node": "^6.0.7",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/sanitize-html": "^2.16.2",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "boneyard-js": "^1.10.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-svelte": "^3.23.1",
+    "globals": "^17.12.0",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.57.3",
+    "svelte-check": "^4.7.9",
+    "tailwindcss": "^4.3.5",
+    "tslib": "^2.9.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "sanitize-html": "^2.18.2",
+    "svelte-fa": "^4.0.4"
+  },
+  "type": "module",
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
+  "license": "GPL-3.0-or-later"
 }
