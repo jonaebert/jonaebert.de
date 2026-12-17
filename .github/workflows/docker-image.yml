@@ -2,7 +2,7 @@ name: Build and push Docker image
 
 # Baut das Production-Image und pusht es nach ghcr.io/<owner>/<repo>.
 # Wird nach jedem neuen Release von "Release on production" aufgerufen
-# (nur Production; Preview und PR-Previews bleiben bei Coolify/Git-Build).
+# (nur Production; PR-Previews bleiben bei Coolify/Git-Build).
 # Danach wird optional ein Coolify-Redeploy angestoßen.
 
 on:
