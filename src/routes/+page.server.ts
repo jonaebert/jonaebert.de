@@ -2,59 +2,46 @@ import type { PageServerLoad } from './$types';
 import { api } from '#lib/api/index.js';
 import { getCopyright } from '#lib/util/copyright.js';
 
+type Fetch = typeof globalThis.fetch;
+
+// Reichert Einträge um das Copyright des Covers an (null, wenn kein Cover oder kein Copyright vorhanden).
+async function withCopyright(source: any[], fetch: Fetch) {
+	const copyrights = await Promise.all(
+		source.map(async (item: any) => {
+			if (item?.cover?.documentId) {
+				try {
+					return await getCopyright(item.cover.documentId, fetch);
+				} catch (error) {}
+			}
+			return null;
+		})
+	);
+
+	return source.map((item, index) => ({ ...item, copyright: copyrights[index] }));
+}
+
+async function loadEvents(client: any, fetch: Fetch) {
+	const source: any[] = await client.get('/calendar/events/', { query: { limit: 8 } });
+	return withCopyright(source, fetch);
+}
+
+async function loadPosts(client: any, fetch: Fetch) {
+	const source: any[] = await client.get('/blog/posts/', {
+		query: { limit: 8, categories: 'allgemein' }
+	});
+	return withCopyright(source, fetch);
+}
+
 export const load: PageServerLoad = async ({ fetch }) => {
 	const client: any = api(fetch);
 
-	// 1) Alle Events laden
-	const eventsSource: any[] = await client.get('/calendar/events/', {
-		query: { limit: 8 }
-	});
+	// Beide Listen werden gestreamt (nicht awaited): Die Seite rendert sofort,
+	// boneyard zeigt bis zur Ankunft der Daten Skeletons. Fehler führen zu leeren
+	// Listen, statt die ganze Startseite abzubrechen.
+	const events = loadEvents(client, fetch).catch((): any[] => []);
+	const posts = loadPosts(client, fetch).catch((): any[] => []);
 
-	// 1.1) Copyright für alle Events laden (wenn cover vorhanden)
-	const copyrightEventsPromises = eventsSource.map(async (event: any) => {
-		if (event?.cover?.documentId) {
-			try {
-				return await getCopyright(event?.cover?.documentId, fetch);
-			} catch (error) {}
-		}
-		return null;
-	});
-
-	const eventsCopyright = await Promise.all(copyrightEventsPromises);
-
-	// 1.2) Events mit Copyright anreichern (eventsCopyright ist null, wenn kein cover oder kein Copyright vorhanden)
-	const events = eventsSource.map((event, index) => ({
-		...event,
-		copyright: eventsCopyright[index]
-	}));
-
-	// 2) Alle Posts laden
-	const postsSource: any[] = await client.get('/blog/posts/', {
-		query: { limit: 8, categories: 'allgemein' }
-	});
-
-	// 2.1) Copyright für alle Posts laden (wenn cover vorhanden)
-	const copyrightPostsPromises = postsSource.map(async (post: any) => {
-		if (post?.cover?.documentId) {
-			try {
-				return await getCopyright(post?.cover?.documentId, fetch);
-			} catch (error) {}
-		}
-		return null;
-	});
-
-	const postsCopyright = await Promise.all(copyrightPostsPromises);
-
-	// 2.2) Posts mit Copyright anreichern (postsCopyright ist null, wenn kein cover oder kein Copyright vorhanden)
-	const posts = postsSource.map((post, index) => ({
-		...post,
-		copyright: postsCopyright[index]
-	}));
-
-	return {
-		posts,
-		events
-	};
+	return { posts, events };
 };
 
 // Läuft zur Laufzeit; die API-URL steht erst dann zur Verfügung.

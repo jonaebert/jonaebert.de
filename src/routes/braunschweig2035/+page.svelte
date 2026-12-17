@@ -92,13 +92,14 @@
 				</div>
 			</div>
 
-			{#if posts.length === 0}
-				<p class="text-zinc-600 dark:text-zinc-800 text-center">
-					Aktuell keine Beiträge gefunden. <br /> Bitte schauen Sie später noch einmal vorbei.
-				</p>
-			{:else}
-				<Blog {posts} limit={4} />
-			{/if}
+			{#await posts then loadedPosts}
+				{#if loadedPosts.length === 0}
+					<p class="text-zinc-600 dark:text-zinc-800 text-center">
+						Aktuell keine Beiträge gefunden. <br /> Bitte schauen Sie später noch einmal vorbei.
+					</p>
+				{/if}
+			{/await}
+			<Blog {posts} limit={4} />
 
 			<div class="text-center mt-12">
 				<a href="/#posts" class="btn btn-lg btn-secondary"> Alle Beiträge anzeigen </a>

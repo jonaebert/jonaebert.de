@@ -29,14 +29,16 @@
 </script>
 
 <h2 class="text-nowrap text-zinc-600 dark:text-zinc-400">
-	Grün<span class="text-accent font-bold">.</span> Gemeinsam<span class="text-accent font-bold"
-		>.</span
-	>
+	Grün<span class="text-accent font-bold">.</span> Gemeinsam<span class="text-accent font-bold">
+		.
+	</span>
 	<span
 		class="fade text-accent font-medium"
 		class:fade-in={!isTransitioning}
-		class:fade-out={isTransitioning}>{currentWord}</span
-	><span class="text-accent font-bold">.</span>
+		class:fade-out={isTransitioning}
+	>
+		{currentWord}
+	</span><span class="text-accent font-bold">.</span>
 </h2>
 
 <style lang="postcss">
