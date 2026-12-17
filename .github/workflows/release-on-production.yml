@@ -6,6 +6,12 @@ name: Release on production
 # Workflow "Update latest branch on stable tag" nachgezogen (workflow_call),
 # weil ein mit GITHUB_TOKEN erstellter Tag ihn nicht über `push: tags` auslöst.
 # So gibt es nur eine Stelle, die `latest` setzt.
+#
+# Auto-Bump: Zeigt der Tag zur Version in package.json bereits auf einen anderen
+# Commit (z. B. Dependabot-Merge ohne Versionsanhebung), hebt der Workflow die
+# Version selbst auf die nächste freie `YY.MM.N` an, committet das auf
+# `production` und released diesen Commit. Der Push mit GITHUB_TOKEN löst
+# keinen weiteren Lauf aus, es gibt also keine Schleife.
 
 on:
   push:
@@ -26,10 +32,10 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/production'
     outputs:
-      version: ${{ steps.version.outputs.version }}
+      version: ${{ steps.bump.outputs.version || steps.version.outputs.version }}
       # true, wenn der Tag neu ist oder bereits auf diesen Commit zeigt
       # (z. B. bei "Re-run all jobs" nach einem fehlgeschlagenen latest-Update).
-      update_latest: ${{ steps.tag.outputs.exists == 'false' || steps.tag.outputs.points_here == 'true' }}
+      update_latest: ${{ steps.tag.outputs.exists == 'false' || steps.tag.outputs.points_here == 'true' || steps.bump.outcome == 'success' }}
 
     steps:
       - name: Checkout repo
@@ -72,14 +78,39 @@ jobs:
             echo "points_here=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Bump version automatically
+        id: bump
+        if: steps.tag.outputs.exists == 'true' && steps.tag.outputs.points_here == 'false'
+        run: |
+          git fetch origin production
+          if [ "$(git rev-parse origin/production)" != "$GITHUB_SHA" ]; then
+            echo "::error::production ist weitergezogen, ein neuerer Lauf übernimmt den Bump."
+            exit 1
+          fi
+          PREFIX=$(date -u +%y.%m)
+          LAST=$(git tag --list "$PREFIX.*" | sed "s/^$PREFIX\.//" | grep -E '^[0-9]+$' | sort -n | tail -1)
+          NEW="$PREFIX.$(( ${LAST:--1} + 1 ))"
+          echo "Bump auf $NEW"
+          jq --arg v "$NEW" '.version = $v' package.json > package.json.tmp && mv package.json.tmp package.json
+          if [ -f package-lock.json ]; then
+            jq --arg v "$NEW" '.version = $v | if .packages[""] then .packages[""].version = $v else . end' package-lock.json > lock.tmp && mv lock.tmp package-lock.json
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "bump version to $NEW"
+          git push origin HEAD:production
+          echo "version=$NEW" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       - name: Create tag and release
-        if: steps.tag.outputs.exists == 'false'
+        if: steps.tag.outputs.exists == 'false' || steps.bump.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.version.outputs.version }}
+          VERSION: ${{ steps.bump.outputs.version || steps.version.outputs.version }}
+          TARGET: ${{ steps.bump.outputs.sha || github.sha }}
           PRERELEASE: ${{ steps.version.outputs.prerelease }}
         run: |
-          args=(--target "$GITHUB_SHA" --title "$VERSION" --generate-notes)
+          args=(--target "$TARGET" --title "$VERSION" --generate-notes)
           if [ "$PRERELEASE" = "true" ]; then
             args+=(--prerelease)
           fi
