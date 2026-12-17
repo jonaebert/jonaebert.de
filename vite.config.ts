@@ -2,11 +2,18 @@ import adapter from '@sveltejs/adapter-node';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import { boneyardPlugin } from 'boneyard-js/vite';
 
+// Version des gebauten Commits (package.json); das Release-Image wird aus dem passenden Tag gebaut.
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+
 export default defineConfig(() => {
 	return {
+		define: {
+			__APP_VERSION__: JSON.stringify(version)
+		},
 		plugins: [
 			sveltekit({
 				// Consult https://kit.svelte.dev/docs/integrations#preprocessors

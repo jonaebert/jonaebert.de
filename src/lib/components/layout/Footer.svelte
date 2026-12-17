@@ -22,6 +22,7 @@
 
 	const yearFrom = 2023;
 	const currentYear = new Date().getFullYear();
+	const version = __APP_VERSION__;
 </script>
 
 <footer
@@ -153,6 +154,8 @@
 								Coolify
 							</a>.
 						</p>
+
+						<p class="text-xs text-zinc-500 dark:text-zinc-500">Version {version}</p>
 					</div>
 
 					<div class="w-fit">
