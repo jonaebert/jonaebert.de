@@ -1,5 +1,4 @@
 <script lang="ts">
-	import BlogCardSkeleton from '#lib/components/skeleton/BlogCardSkeleton.svelte';
 	import Image from '#lib/components/ui/Image.svelte';
 	import Icon from '#lib/components/icons/Icon.svelte';
 	import SocialIcons from './SocialIcons.svelte';
@@ -37,13 +36,6 @@
 </script>
 
 <Skeleton name="blog-grid" {loading}>
-	{#snippet fallback()}
-		<div class="grid gap-5 sm:grid-cols-2">
-			<div class="sm:col-span-2">
-				<BlogCardSkeleton items={limit} />
-			</div>
-		</div>
-	{/snippet}
 	<section class="grid gap-5 sm:grid-cols-2">
 		{#await posts}
 			<div class="sm:col-span-2 min-h-64"></div>

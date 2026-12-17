@@ -33,8 +33,10 @@
 				<a
 					href="https://gruene-braunschweig.gruenes-cms.de/startseite-1"
 					target="_blank"
-					class="link font-medium">Mehr erfahren</a
+					class="link font-medium"
 				>
+					Mehr erfahren
+				</a>
 			</div>
 
 			<!-- Unterstützung 2 -->
@@ -57,9 +59,9 @@
 						GRÜNEN Braunschweig zu spenden.
 					</p>
 				</div>
-				<a href="https://gruene-braunschweig.de" target="_blank" class="link font-medium"
-					>Jetzt spenden</a
-				>
+				<a href="https://gruene-braunschweig.de" target="_blank" class="link font-medium">
+					Jetzt spenden
+				</a>
 			</div>
 
 			<!-- Unterstützung 3 -->

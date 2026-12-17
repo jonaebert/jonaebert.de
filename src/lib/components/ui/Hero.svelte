@@ -93,14 +93,6 @@
 		<div class="mt-5 space-y-3">
 			<!-- Neuester Beitrag -->
 			<Skeleton name="hero-posts" loading={isLoadingPosts}>
-				{#snippet fallback()}
-					<div
-						class="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
-					>
-						<div class="text-sm font-medium">Neuester Beitrag</div>
-						<div class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Lädt…</div>
-					</div>
-				{/snippet}
 				{#await posts}
 					<div
 						class="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
@@ -169,14 +161,6 @@
 
 			<!-- Nächster / aktueller Termin -->
 			<Skeleton name="hero-events" loading={isLoadingEvents}>
-				{#snippet fallback()}
-					<div
-						class="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
-					>
-						<div class="text-sm font-medium">Nächster Termin</div>
-						<div class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Lädt…</div>
-					</div>
-				{/snippet}
 				{#await events}
 					<div
 						class="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
