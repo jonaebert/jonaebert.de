@@ -5,7 +5,9 @@ import sharp from 'sharp';
 const CONVERTIBLE = /\.(avif|png|jpe?g|gif|tiff?)$/i;
 
 const MAX_SOURCE_BYTES = 50 * 1024 * 1024;
-const FETCH_TIMEOUT_MS = 30 * 1000;
+const FETCH_TIMEOUT_MS = 10 * 1000;
+// So lange wartet ein Abruf höchstens auf die Umwandlung, danach kommt das Original.
+const MAX_WAIT_MS = 15 * 1000;
 const MAX_CACHE_BYTES = 100 * 1024 * 1024;
 // Danach wird das Original neu geladen; umgewandelt wird nur, wenn es sich geändert hat.
 const FRESH_MS = 5 * 60 * 1000;
@@ -113,10 +115,10 @@ export async function getWebp(target: URL): Promise<WebpImage | null> {
 	const key = source.href;
 
 	const hit = cache.get(key);
-	if (hit && hit.freshUntil > Date.now()) {
+	if (hit) {
 		cache.delete(key);
 		cache.set(key, hit);
-		return hit;
+		if (hit.freshUntil > Date.now()) return hit;
 	}
 
 	let job = pending.get(key);
@@ -131,5 +133,12 @@ export async function getWebp(target: URL): Promise<WebpImage | null> {
 		queue = job;
 		pending.set(key, job);
 	}
-	return job;
+	// Abgelaufene Fassung sofort ausliefern, die Prüfung läuft im Hintergrund weiter.
+	if (hit) return hit;
+
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const timeout = new Promise<null>((resolve) => {
+		timer = setTimeout(() => resolve(null), MAX_WAIT_MS);
+	});
+	return Promise.race([job, timeout]).finally(() => clearTimeout(timer));
 }

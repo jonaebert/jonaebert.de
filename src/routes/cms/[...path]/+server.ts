@@ -76,6 +76,8 @@ export const GET: RequestHandler = async ({ params, request, url }) => {
 	if (!out.has('cache-control')) {
 		out.set('cache-control', upstream.ok ? 'public, max-age=3600' : 'no-store');
 	}
+	// Original statt WebP nur kurz zwischenspeichern, beim nächsten Abruf klappt es meist.
+	if (upstream.ok && isConvertible(target.pathname)) out.set('cache-control', 'public, max-age=60');
 
 	out.set('x-content-type-options', 'nosniff');
 	// PDFs ausgenommen: Browser zeigen sie in einer Sandbox nicht an, und Skripte darin
