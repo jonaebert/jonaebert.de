@@ -10,8 +10,24 @@
 			.replace(/'/g, '&#039;');
 	}
 
-	function childrenToHtml(item: any, escape: boolean = false): string {
-		return item.children
+	// Nur unkritische Link-Ziele zulassen. Schema-Prüfung über den URL-Parser, damit Tricks
+	// wie eingestreute Steuerzeichen oder Großschreibung ("JaVaScript:") nicht durchkommen.
+	const ALLOWED_PROTOCOLS = ['https:', 'http:', 'mailto:', 'tel:'];
+
+	function safeUrl(url: unknown): string | null {
+		if (typeof url !== 'string' || !url.trim()) return null;
+		try {
+			// Die Basis dient nur dazu, relative Links (/kontakt, #anker) parsen zu können.
+			const { protocol } = new URL(url, 'https://jonaebert.de');
+			return ALLOWED_PROTOCOLS.includes(protocol) ? url.trim() : null;
+		} catch {
+			return null;
+		}
+	}
+
+	// Alle Werte aus dem CMS werden maskiert, das Ergebnis geht in {@html}.
+	function childrenToHtml(item: any): string {
+		return (item.children ?? [])
 			.map((child: any) => {
 				// Formatierungen anwenden
 				const classes: string[] = [];
@@ -22,19 +38,24 @@
 
 				if (child.type === 'text') {
 					// Zeilenumbrüche (\n) in <br> umwandeln
-					const lines = child.text.split('\n');
-					const escapedLines = lines.map((line: string) => (escape ? escapeHtml(line) : line));
-					let raw = escapedLines.join('<br>');
+					const text = String(child.text ?? '')
+						.split('\n')
+						.map(escapeHtml)
+						.join('<br>');
 
-					return `<span class="${classes.join(' ')}">${raw}</span>`;
+					return `<span class="${classes.join(' ')}">${text}</span>`;
 				} else if (child.type === 'link') {
-					const innerHtml = childrenToHtml(child, escape);
-					const classAttr = classes.length ? ` class="${classes.join(' ')}"` : '';
+					const innerHtml = childrenToHtml(child);
+					const href = safeUrl(child.url);
+					if (!href) return innerHtml;
 
-					return `<a target=${child.target ? child.target : '_blank'} href="${child.url}"${classAttr}>${innerHtml} 🔗</a>`;
-				} else {
-					return child.raw ?? '';
+					const classAttr = classes.length ? ` class="${classes.join(' ')}"` : '';
+					const target = child.target === '_self' ? '_self' : '_blank';
+
+					return `<a target="${target}" rel="noopener noreferrer" href="${escapeHtml(href)}"${classAttr}>${innerHtml} 🔗</a>`;
 				}
+
+				return '';
 			})
 			.join('');
 	}
@@ -85,7 +106,7 @@
 				class="my-3 relative bg-zinc-100 dark:bg-zinc-900 rounded-xl p-4 h-auto max-w-4xl overflow-auto"
 			>
 				<pre>{@html (() => {
-						const html = childrenToHtml(item, true);
+						const html = childrenToHtml(item);
 						return `<code class="leading-relaxed text-sm text-zinc-800 dark:text-zinc-200 whitespace-pre">${html}</code>`;
 					})()}</pre>
 			</div>
