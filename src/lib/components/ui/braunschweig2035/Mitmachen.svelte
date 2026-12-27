@@ -3,12 +3,10 @@
 	import Icon from '#lib/components/icons/Icon.svelte';
 </script>
 
-<section id="mitmachen" class="py-20 bg-zinc-50 dark:bg-zinc-900">
+<section id="mitmachen" class="card scroll-mt-24 py-12">
 	<div class="px-4 sm:px-6 lg:px-8">
 		<div class="text-center mb-12">
-			<h2
-				class="font-barlow-condensed uppercase text-3xl md:text-4xl text-zinc-900 dark:text-white"
-			>
+			<h2 class="section-title">
 				Machen Sie <span class="text-accent">mit!</span>
 			</h2>
 			<p class="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">

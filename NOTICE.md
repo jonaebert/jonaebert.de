@@ -20,4 +20,3 @@ angegeben.
 ## Schriften
 
 - Ubuntu Sans: SIL Open Font License 1.1
-- Barlow / Barlow Condensed: SIL Open Font License 1.1

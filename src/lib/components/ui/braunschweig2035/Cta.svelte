@@ -1,24 +1,22 @@
 <!--
-  Gemeinsamer Abschluss-CTA „Mach's Grün“ der Braunschweig-2035-Seiten.
-  Gestaltet wie die Social-Media-Motive: Grund Tanne, Text Sand, ein Grashalm-Slogan.
-  In beiden Farbmodi gleich, damit die Kontraste stimmen.
+  Gemeinsamer Abschluss der Braunschweig-2035-Seiten.
+  Grund Tanne, Text Sand, ein Grashalm-Slogan; in beiden Farbmodi gleich, damit die Kontraste stimmen.
 -->
-<section class="py-20 bg-tanne text-sand">
-	<div class="px-4 sm:px-6 lg:px-8 text-center">
-		<h2 class="text-4xl md:text-5xl font-barlow-condensed uppercase text-grashalm mb-6">
-			Mach's Grün
-		</h2>
-		<p class="text-lg text-sand max-w-2xl mx-auto mb-8">
-			Danke für Ihre Stimme bei der Kommunalwahl 2026! Lassen Sie uns jetzt gemeinsam Braunschweig
-			zukunftsfähig gestalten.
+<section class="rounded-2xl bg-tanne px-4 py-16 text-sand sm:px-6 lg:px-8">
+	<div class="text-center">
+		<h2 class="mb-6 text-4xl font-bold md:text-5xl text-grashalm">Mach's Grün</h2>
+		<p class="mx-auto mb-8 max-w-2xl text-lg text-sand">
+			Lassen Sie uns gemeinsam Braunschweig zukunftsfähig gestalten – sozial, klimagerecht und
+			lebenswert für alle.
 		</p>
 		<div class="flex flex-wrap justify-center gap-4">
 			<a
-				href="https://gruene-braunschweig.gruenes-cms.de/kommunalwahl-2026-1"
+				href="https://gruene-braunschweig.de/"
 				target="_blank"
+				rel="noopener noreferrer"
 				class="btn btn-lg bg-sand text-tanne hover:bg-white"
 			>
-				Unser GRÜNES Wahlprogramm
+				GRÜNE Braunschweig
 			</a>
 			<a
 				href="/#events"

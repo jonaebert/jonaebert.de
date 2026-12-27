@@ -9,19 +9,15 @@
 	const { posts } = data;
 </script>
 
-<div
-	class="font-barlow bg-grashalm text-zinc-900 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 overflow-hidden"
->
+<div class="space-y-5">
 	<!-- HERO SECTION -->
 	<Hero />
 
 	<!-- THEMEN SECTION -->
-	<section id="themen" class="py-20 bg-zinc-50 dark:bg-zinc-900">
+	<section id="themen" class="card scroll-mt-24 py-12">
 		<div class="px-4 sm:px-6 lg:px-8">
 			<div class="text-center mb-12">
-				<h2
-					class="font-barlow-condensed uppercase text-3xl md:text-4xl font-bold text-zinc-900 dark:text-white"
-				>
+				<h2 class="section-title">
 					Wofür ich mich <span class="text-accent">einsetze</span>
 				</h2>
 				<p class="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
@@ -79,14 +75,14 @@
 	</section>
 
 	<!-- AKTUELLES SECTION -->
-	<section class="py-20">
+	<section class="py-8">
 		<div class="px-4 sm:px-6 lg:px-8">
 			<div class="flex justify-between items-center mb-12">
 				<div>
-					<h2 class="font-barlow-condensed uppercase text-3xl md:text-4xl text-zinc-900">
-						Aktuelles <span class="text-tanne">aus Braunschweig</span>
+					<h2 class="section-title">
+						Aktuelles <span class="text-accent">aus Braunschweig</span>
 					</h2>
-					<p class="mt-2 text-lg text-zinc-600 dark:text-zinc-800">
+					<p class="mt-2 text-lg text-zinc-600 dark:text-zinc-400">
 						Neuigkeiten, Veranstaltungen und meine Positionen zu aktuellen Themen
 					</p>
 				</div>
@@ -94,7 +90,7 @@
 
 			{#await posts then loadedPosts}
 				{#if loadedPosts.length === 0}
-					<p class="text-zinc-600 dark:text-zinc-800 text-center">
+					<p class="text-zinc-600 dark:text-zinc-400 text-center">
 						Aktuell keine Beiträge gefunden. <br /> Bitte schauen Sie später noch einmal vorbei.
 					</p>
 				{/if}

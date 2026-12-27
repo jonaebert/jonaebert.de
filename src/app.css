@@ -34,7 +34,6 @@
 	--klee: #008939;
 	--grashalm: #8abd24;
 	--sand: #f5f1e9;
-	--magenta: #e61981;
 }
 .dark {
 	/* Hauptfarben – Tanne ist auf Schwarz unlesbar, daher Mint */
@@ -52,8 +51,6 @@
 	/* Fonts */
 	--font-sans: 'Ubuntu Sans', Ubuntu, system-ui, sans-serif;
 	--font-ubuntu: 'Ubuntu Sans', Ubuntu, system-ui, sans-serif;
-	--font-barlow: Barlow;
-	--font-barlow-condensed: Barlow Condensed;
 
 	/* Colors (als Tailwind-Farben registriert, damit auch Opazitäten wie bg-tanne/20 funktionieren) */
 	--color-accent: var(--accent);
@@ -63,7 +60,6 @@
 	--color-klee: var(--klee);
 	--color-grashalm: var(--grashalm);
 	--color-sand: var(--sand);
-	--color-magenta: var(--magenta);
 }
 
 /*
@@ -166,9 +162,6 @@ body {
 	}
 	.btn-neutral {
 		@apply bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white;
-	}
-	.btn-campaign {
-		@apply bg-magenta text-white hover:bg-magenta/90;
 	}
 	.btn-lg {
 		@apply px-6 py-3;
