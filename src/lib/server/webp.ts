@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 
 // Wandelt Bilder aus dem CMS in WebP um. Grund: AVIF wird nicht überall angezeigt,
@@ -62,11 +61,12 @@ async function load(key: string, target: URL): Promise<WebpImage | null> {
 	}
 
 	const source = new Uint8Array(await upstream.arrayBuffer());
-	const sourceHash = createHash('sha256').update(source).digest('hex').slice(0, 32);
+	const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', source));
+	const sourceHash = Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('');
 	const freshUntil = Date.now() + FRESH_MS;
 
 	const known = cache.get(key);
-	if (known?.sourceHash === sourceHash) {
+	if (known && known.sourceHash === sourceHash) {
 		store(key, { ...known, freshUntil });
 		return known;
 	}
