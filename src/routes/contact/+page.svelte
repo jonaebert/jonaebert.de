@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import Turnstile from '#lib/components/security/Turnstile.svelte';
 	import { onDestroy } from 'svelte';
+	import { CONTACT_LIMITS } from '#lib/util/contact.js';
 
 	export let data;
 
@@ -18,7 +19,7 @@
 	let response: any;
 	let submitting = 0; // 0 idle, 1 sending, 2 sent, 3 error
 	$: disabled = submitting === 1 || submitting === 2;
-	$: messageMax = barrierChecked ? 1000 : 600;
+	$: messageMax = barrierChecked ? CONTACT_LIMITS.messageBarrier : CONTACT_LIMITS.message;
 	let messageText: string = '';
 
 	let formError: any = 'Keine Fehlermeldung vorhanden!';
@@ -181,6 +182,7 @@
 								type="text"
 								name="name"
 								id="name"
+								maxlength={CONTACT_LIMITS.name}
 								required
 								{disabled}
 								placeholder="Dein Name"
@@ -199,6 +201,7 @@
 								type="text"
 								name="pronouns"
 								id="pronouns"
+								maxlength={CONTACT_LIMITS.pronouns}
 								{disabled}
 								placeholder="z. B. sie/ihr, they/them …"
 								class="w-full rounded-xl border border-zinc-200/70 dark:border-zinc-800/70
@@ -217,6 +220,7 @@
 							type="email"
 							name="email"
 							id="email"
+							maxlength={CONTACT_LIMITS.email}
 							required
 							{disabled}
 							placeholder="name@domain.de"

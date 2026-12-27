@@ -15,6 +15,11 @@ const PASS_RESPONSE = [
 	'cache-control'
 ];
 
+// Uploads laufen über den Proxy unter der Domain der Website. Direkt aufgerufene
+// HTML- oder SVG-Dateien dürfen dort keine Skripte ausführen und keine Formulare senden.
+const UPLOAD_CSP =
+	"default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; sandbox";
+
 export const GET: RequestHandler = async ({ params, request, url }) => {
 	const path = params.path;
 	if (!path.startsWith('uploads/') || path.split('/').includes('..')) {
@@ -48,6 +53,14 @@ export const GET: RequestHandler = async ({ params, request, url }) => {
 	if (!out.has('cache-control')) {
 		out.set('cache-control', upstream.ok ? 'public, max-age=3600' : 'no-store');
 	}
+
+	out.set('x-content-type-options', 'nosniff');
+	// PDFs ausgenommen: Browser zeigen sie in einer Sandbox nicht an, und Skripte darin
+	// haben keinen Zugriff auf die Website.
+	const mime = (out.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+	// 304-Antworten kommen oft ohne Content-Type, dann entscheidet die Dateiendung.
+	const isPdf = mime ? mime === 'application/pdf' : target.pathname.toLowerCase().endsWith('.pdf');
+	if (!isPdf) out.set('content-security-policy', UPLOAD_CSP);
 
 	return new Response(upstream.body, { status: upstream.status, headers: out });
 };
