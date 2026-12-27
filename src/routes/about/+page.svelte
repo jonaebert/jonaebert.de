@@ -145,7 +145,7 @@
 					</p>
 
 					<div class="mt-5 grid grid-cols-1 sm:flex sm:flex-wrap gap-3">
-						<a href="/braunschweig2035" class="btn btn-campaign w-full sm:w-auto">
+						<a href="/braunschweig2035" class="btn btn-secondary w-full sm:w-auto">
 							Braunschweig 2035
 						</a>
 						<a href="/contact" class="btn btn-secondary w-full sm:w-auto"> Kontakt </a>

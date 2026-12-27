@@ -1,5 +1,5 @@
 <script lang="ts">
-	// „Für euch in Braunschweig“ – Gremien und Wahlbereiche (Start-, Über-mich- und Kampagnen-Hero)
+	// „Für euch in Braunschweig“ – Gremien und Wahlbereiche (Start-, Über-mich- und Braunschweig-2035-Seite)
 	const gremien = [
 		{
 			titel: 'Rat der Stadt Braunschweig',

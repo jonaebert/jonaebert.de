@@ -255,7 +255,7 @@
 	>
 		<div class="space-y-3">
 			<p class="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-				Kommunalwahl • September 2026
+				Kommunalpolitik
 			</p>
 
 			<Wahlbereiche />

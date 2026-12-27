@@ -102,7 +102,7 @@
 					<div class="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:gap-3">
 						<a href="/about" class="btn btn-neutral w-full sm:w-auto"> Über mich </a>
 
-						<a href="/braunschweig2035" class="btn btn-campaign w-full sm:w-auto">
+						<a href="/braunschweig2035" class="btn btn-secondary w-full sm:w-auto">
 							Braunschweig 2035
 						</a>
 

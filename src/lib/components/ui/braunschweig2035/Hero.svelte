@@ -1,120 +1,48 @@
 <script lang="ts">
-	import Wahlbereiche from '#lib/components/ui/Wahlbereiche.svelte';
-	import { onMount, onDestroy } from 'svelte';
+	// Seitenkopf der Braunschweig-2035-Seiten im Standarddesign (Ubuntu Sans, Tanne/Klee/Grashalm)
 	import { je_cms_base_url, name, pronouns } from '#lib/store.js';
 	import Image from '#lib/components/ui/Image.svelte';
 
-	// Slogan for the hero section
+	// Überschrift der Seite; Standard ist der Seitentitel der Übersicht
 	export let slogan: string = '';
-
-	// Countdown zur Wahl
-	const wahlDatum = new Date('2026-09-13T00:00:00');
-	let now = new Date();
-
-	// Berechne die Anzahl der Tage bis zur Wahl
-	let interval: number;
-
-	onMount(() => {
-		interval = setInterval(() => {
-			now = new Date();
-		}, 60000);
-	});
-
-	onDestroy(() => {
-		clearInterval(interval);
-	});
-
-	$: tageBisWahl = Math.ceil((wahlDatum.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
 </script>
 
-<section class="relative min-h-[60vh] pb-10 flex items-center">
-	<!-- Background Image -->
-	<div class="absolute inset-0 z-0">
-		<img
-			src={`${je_cms_base_url}/uploads/Braunschweig_Skyline_f04103fc88.avif`}
-			alt="Braunschweiger Dom bei Nacht"
-			class="w-full h-full object-cover opacity-80"
-		/>
-		<div class="absolute inset-0 bg-black/30"></div>
-	</div>
+<section class="card relative overflow-hidden p-4 sm:p-6 lg:p-8">
+	<div class="grid items-center gap-8 lg:grid-cols-2">
+		<div class="space-y-5">
+			<p class="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+				Braunschweig 2035
+			</p>
 
-	<!-- MAGENTA STREIFEN (12° Winkel) -->
-	<div class="absolute -top-60 -left-30 w-full h-full pointer-events-none z-10">
-		<div class="absolute w-[200%] h-[40%] bg-magenta transform -rotate-12"></div>
-	</div>
-
-	<div class="px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-8 items-center pt-32 z-20">
-		<!-- Left Content -->
-		<div class="text-white space-y-6">
-			<div class="inline-block bg-grashalm text-tanne px-4 py-2 rounded-full text-sm font-bold">
-				{#if tageBisWahl < 0}
-					Kommunalwahl 2026 – vielen Dank für euer Vertrauen!
-				{:else if tageBisWahl === 0}
-					Kommunalwahl 2026 – heute ist die Wahl!
-				{:else if tageBisWahl === 1}
-					Kommunalwahl 2026 – nur noch 1 Tag bis zur Wahl
-				{:else}
-					Kommunalwahl 2026 – {tageBisWahl} Tage bis zur Wahl
-				{/if}
-			</div>
-
-			<h1 class="font-barlow-condensed text-4xl md:text-6xl flex flex-col justify-between">
-				{#if slogan === null || slogan === undefined || slogan.trim() === ''}
+			<h1 class="section-title">
+				{#if slogan.trim() === ''}
 					Braunschweig <span class="text-accent">zukunftsfähig</span> gestalten
 				{:else}
-					{#each slogan.split(' ') as word, index}
-						{#if index === 1}
-							<span class="text-accent">{word}</span>
-						{:else}
-							{word}
-						{/if}
-						{#if index < 2}
-							{' '}
-						{/if}
-					{/each}
+					{slogan}
 				{/if}
 			</h1>
 
-			<p class="text-xl md:text-2xl text-white/90 max-w-lg">
-				Seit der Kommunalwahl 2026 bin ich im Rat der Stadt und im Stadtbezirksrat und setze mich
-				dort für Klimaschutz, soziale Gerechtigkeit und eine klimaresiliente Stadt ein, in der alle
-				gut leben können.
+			<p class="max-w-xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
+				Ich bin im Rat der Stadt und im Stadtbezirksrat und setze mich dort für Klimaschutz, soziale
+				Gerechtigkeit und eine klimaresiliente Stadt ein, in der alle gut leben können.
 			</p>
 
-			<div class="flex flex-wrap gap-4 pt-4">
-				<a href="/braunschweig2035#themen" class="btn btn-primary btn-lg"> Meine Themen </a>
-				<a
-					href="/braunschweig2035#mitmachen"
-					class="btn btn-lg border border-white/30 bg-white/10 text-white hover:bg-white/20"
-				>
-					Mitmachen
-				</a>
+			<div class="flex flex-wrap gap-3 pt-2">
+				<a href="/braunschweig2035#themen" class="btn btn-primary btn-lg">Meine Themen</a>
+				<a href="/braunschweig2035#mitmachen" class="btn btn-secondary btn-lg">Mitmachen</a>
 			</div>
 		</div>
 
-		<!-- Right Content - Portrait -->
-		<div class="flex flex-col space-y-3 items-center justify-center relative z-30">
-			<div class="absolute -top-10 w-80 h-80 bg-accent/20 rounded-full blur-3xl"></div>
-			<div class="flex flex-col items-center justify-center relative">
-				<Image
-					src={`${je_cms_base_url}/uploads/Jona_Hoch_29e9ec7fc4.avif`}
-					alt="Portrait {name}"
-					classNames="relative w-full max-w-md max-h-[25vh] rounded-2xl"
-				/>
-				<div
-					class="-mt-7 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm px-4 py-2 rounded-xl text-center"
-				>
-					<span class="font-bold text-accent">{name}</span>
-					<span class="text-sm text-zinc-600 dark:text-zinc-400"> ({pronouns})</span>
-				</div>
-			</div>
-			<div
-				class="group relative bg-white/70 dark:bg-zinc-950/60 backdrop-blur rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-4 sm:p-6 overflow-hidden"
-			>
-				<div class="space-y-3">
-					<Wahlbereiche />
-				</div>
-			</div>
+		<div class="flex flex-col items-center gap-3">
+			<Image
+				src={`${je_cms_base_url}/uploads/Jona_Hoch_29e9ec7fc4.avif`}
+				alt="Portrait {name}"
+				classNames="w-full max-w-sm max-h-[40vh] rounded-2xl object-cover"
+			/>
+			<p class="text-center">
+				<span class="font-bold text-accent">{name}</span>
+				<span class="text-sm text-zinc-600 dark:text-zinc-400"> ({pronouns})</span>
+			</p>
 		</div>
 	</div>
 </section>

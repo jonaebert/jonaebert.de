@@ -45,9 +45,7 @@
 	];
 </script>
 
-<div
-	class="font-barlow bg-grashalm text-zinc-900 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 overflow-hidden"
->
+<div class="space-y-5">
 	<!-- HERO SECTION -->
 	<Hero {slogan} />
 

@@ -47,9 +47,9 @@
 				<div class="min-w-0 leading-tight">
 					<div class="font-semibold tracking-tight text-[15px] sm:text-base">
 						{name}
-						<span class="hidden sm:inline text-zinc-500 dark:text-zinc-400 font-medium"
-							>({pronouns})</span
-						>
+						<span class="hidden sm:inline text-zinc-500 dark:text-zinc-400 font-medium">
+							({pronouns})
+						</span>
 					</div>
 					<!-- Auf sehr kleinen Screens optional ausblenden -->
 					<div class="hidden sm:block text-xs text-zinc-500 dark:text-zinc-400 truncate">
@@ -78,7 +78,7 @@
 				</nav>
 
 				<!-- Mach's Grün -->
-				<a href="/braunschweig2035" class="btn btn-campaign hidden md:inline-flex py-2">
+				<a href="/braunschweig2035" class="btn btn-secondary hidden md:inline-flex py-2">
 					Braunschweig 2035
 				</a>
 
@@ -148,7 +148,7 @@
 						</a>
 					{/each}
 
-					<a href="/braunschweig2035" on:click={closeMobile} class="btn btn-campaign mt-1 py-3">
+					<a href="/braunschweig2035" on:click={closeMobile} class="btn btn-secondary mt-1 py-3">
 						Braunschweig 2035
 					</a>
 
