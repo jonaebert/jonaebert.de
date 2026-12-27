@@ -60,6 +60,9 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 		return json({ error: 'Message could not be sent' }, { status: 502 });
 	}
 
+	// Ungelesene Antwort verwerfen, damit die Verbindung wieder frei wird.
+	await res.body?.cancel().catch(() => {});
+
 	// Antworten von n8n nicht durchreichen, sie können interne Fehlerdetails enthalten.
 	if (res.ok) return json({ message: 'OK' });
 	if (res.status === 403) return json({ error: 'Verification failed' }, { status: 403 });

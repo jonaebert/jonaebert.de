@@ -58,7 +58,9 @@ export const GET: RequestHandler = async ({ params, request, url }) => {
 	// PDFs ausgenommen: Browser zeigen sie in einer Sandbox nicht an, und Skripte darin
 	// haben keinen Zugriff auf die Website.
 	const mime = (out.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
-	if (mime !== 'application/pdf') out.set('content-security-policy', UPLOAD_CSP);
+	// 304-Antworten kommen oft ohne Content-Type, dann entscheidet die Dateiendung.
+	const isPdf = mime ? mime === 'application/pdf' : target.pathname.toLowerCase().endsWith('.pdf');
+	if (!isPdf) out.set('content-security-policy', UPLOAD_CSP);
 
 	return new Response(upstream.body, { status: upstream.status, headers: out });
 };

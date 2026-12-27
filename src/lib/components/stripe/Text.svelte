@@ -15,11 +15,13 @@
 	const ALLOWED_PROTOCOLS = ['https:', 'http:', 'mailto:', 'tel:'];
 
 	function safeUrl(url: unknown): string | null {
-		if (typeof url !== 'string' || !url.trim()) return null;
+		// Erst trimmen, dann prüfen: Geprüft werden muss genau der Wert, der ausgegeben wird.
+		const href = typeof url === 'string' ? url.trim() : '';
+		if (!href) return null;
 		try {
 			// Die Basis dient nur dazu, relative Links (/kontakt, #anker) parsen zu können.
-			const { protocol } = new URL(url, 'https://jonaebert.de');
-			return ALLOWED_PROTOCOLS.includes(protocol) ? url.trim() : null;
+			const { protocol } = new URL(href, 'https://jonaebert.de');
+			return ALLOWED_PROTOCOLS.includes(protocol) ? href : null;
 		} catch {
 			return null;
 		}
