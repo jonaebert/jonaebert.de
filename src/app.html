@@ -39,7 +39,7 @@
 		<meta name="theme-color" content="#003221" media="(prefers-color-scheme: dark)" />
 		<link rel="me" href="https://mastodon.social/@jonaebertbs" />
 		<!-- Theme vor dem ersten Rendern setzen, damit der Dunkelmodus nicht hell aufblitzt (Logik wie applyTheme in #lib/util/theme) -->
-		<script>
+		<script nonce="%sveltekit.nonce%">
 			(function () {
 				// Standard: Systemeinstellung. Gespeicherte Wahl nur übernehmen, wenn lesbar und gültig
 				// (localStorage kann je nach Browser-Richtlinie eine SecurityError werfen).

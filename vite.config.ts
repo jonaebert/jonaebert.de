@@ -25,6 +25,32 @@ export default defineConfig(() => {
 				// See https://kit.svelte.dev/docs/adapters for more information about adapters.
 				adapter: adapter(),
 
+				// Content-Security-Policy. SvelteKit ergänzt je Anfrage eine Nonce für die eigenen
+				// Skripte (und über %sveltekit.nonce% für das Theme-Skript in app.html).
+				// Die übrigen Sicherheits-Header setzt src/hooks.server.ts.
+				csp: {
+					mode: 'auto',
+					directives: {
+						'default-src': ['self'],
+						'script-src': [
+							'self',
+							'https://challenges.cloudflare.com', // Turnstile
+							// Svelte gibt an <img> serverseitig onload/onerror="this.__e=event" aus.
+							// Der Hash erlaubt genau diesen Handler, keine anderen.
+							'unsafe-hashes',
+							'sha256-7dQwUgLau1NFCCGjfn9FsYptB6ZtWxJin6VohGIu20I='
+						],
+						// style-Attribute werden an vielen Stellen genutzt, auch von Svelte selbst
+						'style-src': ['self', 'unsafe-inline'],
+						'img-src': ['self', 'data:'],
+						'frame-src': ['https://challenges.cloudflare.com'], // Turnstile
+						'object-src': ['none'],
+						'base-uri': ['self'],
+						'form-action': ['self'],
+						'frame-ancestors': ['none']
+					}
+				},
+
 				prerender: {
 					handleMissingId(id, path) {
 						console.warn(`Missing ID: ${id} on path: ${path}`);
