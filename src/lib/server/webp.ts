@@ -98,8 +98,14 @@ async function load(key: string, target: URL): Promise<WebpImage | null> {
 		return known;
 	}
 
+	const data = await encode(source).catch((e) => {
+		// Das Original wurde ersetzt, die alte Fassung stimmt also nicht mehr. Ist nur das
+		// CMS nicht erreichbar, schlägt schon fetch fehl und die alte Fassung bleibt.
+		remove(key);
+		throw e;
+	});
 	const entry = {
-		data: await encode(source),
+		data,
 		etag: `"${sourceHash}-webp"`,
 		sourceHash,
 		freshUntil
