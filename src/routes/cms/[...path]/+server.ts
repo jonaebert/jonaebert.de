@@ -47,7 +47,8 @@ export const GET: RequestHandler = async ({ params, request, url }) => {
 				'content-security-policy': UPLOAD_CSP
 			};
 			// Proxys wie Cloudflare können aus dem ETag einen schwachen machen (W/"...").
-			if (request.headers.get('if-none-match')?.includes(image.etag)) {
+			const known = request.headers.get('if-none-match');
+			if (known?.trim() === '*' || known?.includes(image.etag)) {
 				return new Response(null, { status: 304, headers });
 			}
 			return new Response(image.data, {

@@ -5,6 +5,7 @@ import sharp from 'sharp';
 const CONVERTIBLE = /\.(avif|png|jpe?g|gif|tiff?)$/i;
 
 const MAX_SOURCE_BYTES = 50 * 1024 * 1024;
+const FETCH_TIMEOUT_MS = 30 * 1000;
 const MAX_CACHE_BYTES = 100 * 1024 * 1024;
 // Danach wird das Original neu geladen; umgewandelt wird nur, wenn es sich geändert hat.
 const FRESH_MS = 5 * 60 * 1000;
@@ -18,7 +19,8 @@ const cache = new Map<string, Entry>();
 const pending = new Map<string, Promise<WebpImage | null>>();
 let cacheBytes = 0;
 
-// Umwandlungen nacheinander, damit viele gleichzeitige Abrufe den Server nicht auslasten.
+// Laden und Umwandeln laufen nacheinander. So liegt immer nur ein Original im
+// Arbeitsspeicher, auch wenn viele Bilder gleichzeitig abgerufen werden.
 let queue: Promise<unknown> = Promise.resolve();
 
 export const isConvertible = (pathname: string) => CONVERTIBLE.test(pathname);
@@ -52,15 +54,38 @@ async function encode(source: Uint8Array): Promise<Uint8Array<ArrayBuffer>> {
 	return new Uint8Array(out);
 }
 
+// Bricht ab, sobald das Limit überschritten ist, auch ohne Content-Length.
+async function readLimited(response: Response): Promise<Uint8Array<ArrayBuffer> | null> {
+	const reader = response.body?.getReader();
+	if (!reader || Number(response.headers.get('content-length')) > MAX_SOURCE_BYTES) {
+		await reader?.cancel();
+		return null;
+	}
+
+	const chunks: Uint8Array<ArrayBuffer>[] = [];
+	let size = 0;
+	for (;;) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		size += value.byteLength;
+		if (size > MAX_SOURCE_BYTES) {
+			await reader.cancel();
+			return null;
+		}
+		chunks.push(value);
+	}
+	return new Uint8Array(await new Blob(chunks).arrayBuffer());
+}
+
 async function load(key: string, target: URL): Promise<WebpImage | null> {
-	const upstream = await fetch(target);
-	if (!upstream.ok || Number(upstream.headers.get('content-length')) > MAX_SOURCE_BYTES) {
-		await upstream.body?.cancel();
+	const upstream = await fetch(target, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+	if (!upstream.ok) await upstream.body?.cancel();
+	const source = upstream.ok ? await readLimited(upstream) : null;
+	if (!source) {
 		remove(key);
 		return null;
 	}
 
-	const source = new Uint8Array(await upstream.arrayBuffer());
 	const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', source));
 	const sourceHash = Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('');
 	const freshUntil = Date.now() + FRESH_MS;
@@ -71,9 +96,12 @@ async function load(key: string, target: URL): Promise<WebpImage | null> {
 		return known;
 	}
 
-	const job = queue.then(() => encode(source));
-	queue = job.catch(() => undefined);
-	const entry = { data: await job, etag: `"${sourceHash}-webp"`, sourceHash, freshUntil };
+	const entry = {
+		data: await encode(source),
+		etag: `"${sourceHash}-webp"`,
+		sourceHash,
+		freshUntil
+	};
 	store(key, entry);
 	return entry;
 }
@@ -93,12 +121,14 @@ export async function getWebp(target: URL): Promise<WebpImage | null> {
 
 	let job = pending.get(key);
 	if (!job) {
-		job = load(key, source)
+		job = queue
+			.then(() => load(key, source))
 			.catch((e) => {
 				console.warn(`WebP-Umwandlung fehlgeschlagen: ${source.pathname}`, e);
 				return null;
 			})
 			.finally(() => pending.delete(key));
+		queue = job;
 		pending.set(key, job);
 	}
 	return job;
