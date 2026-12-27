@@ -47,6 +47,7 @@
   },
   "dependencies": {
     "sanitize-html": "^2.18.2",
+    "sharp": "^0.35.6",
     "svelte-fa": "^4.0.4"
   },
   "type": "module",

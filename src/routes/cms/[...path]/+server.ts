@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { cmsBaseUrl } from '#lib/server/env.js';
+import { getWebp, isConvertible } from '#lib/server/webp.js';
 
 // Reverse-Proxy für Medien aus dem CMS (nur /uploads/). So bleibt die CMS-URL
 // im Browser unsichtbar und muss nicht ins Image/Bundle eingebaut werden.
@@ -32,6 +33,27 @@ export const GET: RequestHandler = async ({ params, request, url }) => {
 	const target = new URL(path + url.search, base);
 	if (target.origin !== base.origin || !target.pathname.startsWith(`${base.pathname}uploads/`)) {
 		error(404, 'Not found');
+	}
+
+	// Bilder als WebP ausliefern. Klappt das nicht, geht es unten mit dem Original weiter.
+	if (isConvertible(target.pathname)) {
+		const image = await getWebp(target);
+		if (image) {
+			const headers = {
+				'content-type': 'image/webp',
+				'cache-control': 'public, max-age=3600',
+				etag: image.etag,
+				'x-content-type-options': 'nosniff',
+				'content-security-policy': UPLOAD_CSP
+			};
+			// Proxys wie Cloudflare können aus dem ETag einen schwachen machen (W/"...").
+			if (request.headers.get('if-none-match')?.includes(image.etag)) {
+				return new Response(null, { status: 304, headers });
+			}
+			return new Response(image.data, {
+				headers: { ...headers, 'content-length': String(image.data.byteLength) }
+			});
+		}
 	}
 
 	const headers = new Headers();
