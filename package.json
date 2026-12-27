@@ -1,6 +1,6 @@
 {
   "name": "jonaebert.de",
-  "version": "26.12.16",
+  "version": "26.12.17",
   "private": true,
   "engines": {
     "node": ">=22.17 || >=24 || >=25"
