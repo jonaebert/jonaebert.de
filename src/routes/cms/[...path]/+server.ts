@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { cmsBaseUrl } from '#lib/server/env.js';
+import { getWebp, isConvertible } from '#lib/server/webp.js';
 
 // Reverse-Proxy für Medien aus dem CMS (nur /uploads/). So bleibt die CMS-URL
 // im Browser unsichtbar und muss nicht ins Image/Bundle eingebaut werden.
@@ -34,6 +35,28 @@ export const GET: RequestHandler = async ({ params, request, url }) => {
 		error(404, 'Not found');
 	}
 
+	// Bilder als WebP ausliefern. Klappt das nicht, geht es unten mit dem Original weiter.
+	if (isConvertible(target.pathname)) {
+		const image = await getWebp(target);
+		if (image) {
+			const headers = {
+				'content-type': 'image/webp',
+				'cache-control': 'public, max-age=3600',
+				etag: image.etag,
+				'x-content-type-options': 'nosniff',
+				'content-security-policy': UPLOAD_CSP
+			};
+			// Proxys wie Cloudflare können aus dem ETag einen schwachen machen (W/"...").
+			const known = request.headers.get('if-none-match');
+			if (known?.trim() === '*' || known?.includes(image.etag)) {
+				return new Response(null, { status: 304, headers });
+			}
+			return new Response(image.data, {
+				headers: { ...headers, 'content-length': String(image.data.byteLength) }
+			});
+		}
+	}
+
 	const headers = new Headers();
 	for (const h of PASS_REQUEST) {
 		const v = request.headers.get(h);
@@ -53,6 +76,8 @@ export const GET: RequestHandler = async ({ params, request, url }) => {
 	if (!out.has('cache-control')) {
 		out.set('cache-control', upstream.ok ? 'public, max-age=3600' : 'no-store');
 	}
+	// Original statt WebP nur kurz zwischenspeichern, beim nächsten Abruf klappt es meist.
+	if (upstream.ok && isConvertible(target.pathname)) out.set('cache-control', 'public, max-age=60');
 
 	out.set('x-content-type-options', 'nosniff');
 	// PDFs ausgenommen: Browser zeigen sie in einer Sandbox nicht an, und Skripte darin

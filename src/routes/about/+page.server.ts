@@ -32,7 +32,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 							'Ausschuss für Feuerwehr, Katastrophenschutz und Ordnung'
 						],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_stadt_braunschweig.webp',
 						link: 'https://braunschweig.de'
 					},
 					{
@@ -42,7 +42,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						end: '',
 						description: ['Stadtbezirke: Wenden, Veltenhof, Thune, Rühme & Harxbüttel'],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_stadt_braunschweig.webp',
 						link: 'https://braunschweig.de'
 					},
 					{
@@ -64,7 +64,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						end: '2026-11',
 						description: [],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_stadt_braunschweig.webp',
 						link: 'https://braunschweig.de'
 					}
 				],
@@ -107,7 +107,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						end: '',
 						description: [],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_stadt_braunschweig.webp',
 						link: ''
 					},
 					{
@@ -117,7 +117,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						end: '',
 						description: [],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_stadt_braunschweig.webp',
 						link: ''
 					},
 					{
@@ -127,7 +127,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						end: '',
 						description: [],
 						skills: [],
-						image: 'logo_stadt_braunschweig.png',
+						image: 'logo_stadt_braunschweig.webp',
 						link: ''
 					}
 				],
