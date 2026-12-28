@@ -28,13 +28,7 @@
 					Machen Sie mit bei Aktionen, an Infoständen oder in unseren Arbeitsgruppen – jede Hilfe
 					zählt!
 				</p>
-				<a
-					href="https://gruenebs.de"
-					target="_blank"
-					class="link font-medium"
-				>
-					Mehr erfahren
-				</a>
+				<a href="https://gruenebs.de" target="_blank" class="link font-medium"> Mehr erfahren </a>
 			</div>
 
 			<!-- Unterstützung 2 -->
@@ -57,9 +51,7 @@
 						GRÜNEN Braunschweig zu spenden.
 					</p>
 				</div>
-				<a href="https://gruenebs.de" target="_blank" class="link font-medium">
-					Jetzt spenden
-				</a>
+				<a href="https://gruenebs.de" target="_blank" class="link font-medium"> Jetzt spenden </a>
 			</div>
 
 			<!-- Unterstützung 3 -->
