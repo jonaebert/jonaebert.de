@@ -53,7 +53,7 @@
 						Entsiegelung vorantreiben, Grünflächen erhalten und lebendige Nachbarschaften für alle
 						Generationen fördern. Für eine klimaresiliente Stadt, in der alle gut leben können!
 					</p>
-					<!--<a href="/wohnraum" class="link font-medium">Mehr erfahren</a>-->
+					<a href="/braunschweig2035/quartiere" class="link font-medium">Mehr erfahren</a>
 				</div>
 
 				<!-- Thema 3 -->
@@ -65,10 +65,10 @@
 					</div>
 					<h3 class="subsection-title mb-3">Moderne Mobilität</h3>
 					<p class="text-zinc-600 dark:text-zinc-400 mb-4">
-						Sichere Radwege, ein attraktiver ÖPNV und autofreie Zonen sind wichtig, damit sich alle
-						gut und sicher in der Stadt fortbewegen können.
+						Sichere Rad- und Fußwege, ein attraktiver ÖPNV und mehr Verkehrsberuhigung sind wichtig,
+						damit sich alle gut und sicher in der Stadt fortbewegen können.
 					</p>
-					<!--<a href="/mobilitaet" class="link font-medium">Mehr erfahren</a>-->
+					<a href="/braunschweig2035/mobilitaet" class="link font-medium">Mehr erfahren</a>
 				</div>
 			</div>
 		</div>

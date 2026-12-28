@@ -11,7 +11,7 @@
 		</p>
 		<div class="flex flex-wrap justify-center gap-4">
 			<a
-				href="https://gruene-braunschweig.de/"
+				href="https://gruenebs.de/"
 				target="_blank"
 				rel="noopener noreferrer"
 				class="btn btn-lg bg-sand text-tanne hover:bg-white"

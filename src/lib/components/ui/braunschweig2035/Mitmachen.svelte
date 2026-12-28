@@ -29,7 +29,7 @@
 					zählt!
 				</p>
 				<a
-					href="https://gruene-braunschweig.gruenes-cms.de/startseite-1"
+					href="https://gruenebs.de"
 					target="_blank"
 					class="link font-medium"
 				>
@@ -57,7 +57,7 @@
 						GRÜNEN Braunschweig zu spenden.
 					</p>
 				</div>
-				<a href="https://gruene-braunschweig.de" target="_blank" class="link font-medium">
+				<a href="https://gruenebs.de" target="_blank" class="link font-medium">
 					Jetzt spenden
 				</a>
 			</div>

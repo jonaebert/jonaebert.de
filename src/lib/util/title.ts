@@ -16,6 +16,8 @@ export const routeTitles: Record<string, string> = {
 	'/contact': 'Kontakt',
 	'/braunschweig2035': 'Braunschweig 2035',
 	'/braunschweig2035/climate': 'Klimaneutrales Braunschweig – Braunschweig 2035',
+	'/braunschweig2035/quartiere': 'Lebenswerte Quartiere – Braunschweig 2035',
+	'/braunschweig2035/mobilitaet': 'Moderne Mobilität – Braunschweig 2035',
 	'/legal/imprint': 'Impressum',
 	'/legal/privacy': 'Datenschutzerklärung'
 };

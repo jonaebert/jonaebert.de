@@ -6,7 +6,7 @@
 	import Image from '#lib/components/ui/Image.svelte';
 
 	// Hier könntest du dynamische Daten laden, z. B. aus Strapi
-	const slogan = 'Klimaneutrales Braunschweig - Jetzt handeln!';
+	const slogan = 'Klimaneutrales Braunschweig – Jetzt handeln!';
 
 	// Themenbereiche (könnten später aus Strapi geladen werden)
 	const themenbereiche = [
@@ -21,7 +21,7 @@
 		{
 			titel: 'Ausbau erneuerbarer Energien',
 			beschreibung:
-				'Ich möchte, dass Braunschweig Vorreiter bei der Nutzung von Solar-, Wind- und Geothermie wird. Die Stadt soll Bürgerenergiegenossenschaften unterstützen. Ich setze mich außerdem für mehr Photovoltaikanlagen auf öffentlichen & Dächern ein. Die Akzeptanzabgabe soll zu einem großen Teil den Stadtbezirken zugutekommen, um die Akzeptanz zu erhöhen.',
+				'Ich möchte, dass Braunschweig Vorreiter bei der Nutzung von Solar-, Wind- und Geothermie wird. Die Stadt soll Bürgerenergiegenossenschaften unterstützen. Ich setze mich außerdem für mehr Photovoltaikanlagen auf öffentlichen Dächern ein. Die Akzeptanzabgabe soll zu einem großen Teil den Stadtbezirken zugutekommen, um die Akzeptanz zu erhöhen.',
 			bild: 'Ausbau_erneuerbare_Energien_63cd48ea06.png',
 			alt: 'Solarpanels auf einer Wiese',
 			zustaendigkeit: 'rat'
@@ -29,7 +29,7 @@
 		{
 			titel: 'Nachhaltige Mobilität',
 			beschreibung:
-				'Ich möchte den Ausbau von Radwegen, den öffentlichen Nahverkehr und von Sharing-Angebote vorantreiben. Ziel ist es, den Autoverkehr zu reduzieren, einen komfortablen und emissionsfreien Verkehr für alle zu ermöglichen. Velorouten sollen die Stadtteile miteinander verbinden und den Umstieg auf das Fahrrad erleichtern. Die vorhandenen Radwege sollen nach dem Braunschweiger Standard saniert und ausgebaut werden, um die Sicherheit zu erhöhen.',
+				'Ich möchte den Ausbau von Radwegen, den öffentlichen Nahverkehr und von Sharing-Angeboten vorantreiben. Ziel ist es, den Autoverkehr zu reduzieren und einen komfortablen und emissionsfreien Verkehr für alle zu ermöglichen. Velorouten sollen die Stadtteile miteinander verbinden und den Umstieg auf das Fahrrad erleichtern. Die vorhandenen Radwege sollen nach dem Braunschweiger Standard saniert und ausgebaut werden, um die Sicherheit zu erhöhen.',
 			bild: 'Nachhaltige_Mobilitaet_3541876c82.png',
 			alt: 'Fahrradweg in der Stadt',
 			zustaendigkeit: 'beides'
@@ -37,7 +37,7 @@
 		{
 			titel: 'Grüne Infrastruktur',
 			beschreibung:
-				'Mehr Parks, begrünte Dächer und Fassaden sowie urbane Gärten verbessern das Mikroklima und die Lebensqualität. Ich setze mich für eine grüne Stadt ein, die Hitzeinseln reduziert und die Biodiversität fördert. Anhand der guten Umsetzung des Pockets Parks Kannengießerstraße soll die Umsetzung weiterer Pockets Parks in Braunschweig geprüft werden.',
+				'Mehr Parks, begrünte Dächer und Fassaden sowie urbane Gärten verbessern das Mikroklima und die Lebensqualität. Ich setze mich für eine grüne Stadt ein, die Hitzeinseln reduziert und die Biodiversität fördert. Anhand der guten Umsetzung des Pocket-Parks Kannengießerstraße soll die Umsetzung weiterer Pocket-Parks in Braunschweig geprüft werden.',
 			bild: 'Parkanlage_c7a3e96c2d.png',
 			alt: 'Park mit Bäumen, Wiese und einer Bank',
 			zustaendigkeit: 'beides'
