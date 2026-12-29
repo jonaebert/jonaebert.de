@@ -1,10 +1,4 @@
-<script lang="ts">
-	/**
-	 * Reusable inline SVG icon component
-	 * - consistent look across platforms (no emoji font differences)
-	 * - no network request (inline paths)
-	 */
-
+<script lang="ts" module>
 	export type IconName =
 		| 'arrow-left'
 		| 'arrow-right'
@@ -28,6 +22,14 @@
 		| 'star'
 		| 'sun'
 		| 'x';
+</script>
+
+<script lang="ts">
+	/**
+	 * Reusable inline SVG icon component
+	 * - consistent look across platforms (no emoji font differences)
+	 * - no network request (inline paths)
+	 */
 
 	export let name: IconName;
 

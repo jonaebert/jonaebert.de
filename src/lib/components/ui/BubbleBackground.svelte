@@ -1,3 +1,7 @@
+<script lang="ts" module>
+	export type BubblePreset = 'hero' | 'section' | 'cta' | 'subtle';
+</script>
+
 <script lang="ts">
 	/*
 	  Eck-Kreise – das gemeinsame Markenzeichen von Website, Social Media und Print
@@ -13,8 +17,6 @@
 
 	  Das Elternelement braucht `position: relative` und `overflow: hidden`.
 	*/
-	export type BubblePreset = 'hero' | 'section' | 'cta' | 'subtle';
-
 	/** Veraltet: hero = großer Satz, alle anderen = normaler Satz. Lieber `size` nutzen. */
 	export let preset: BubblePreset = 'section';
 	/** md = normaler Satz, lg = großer Satz (Startseiten-Hero, Plakate). */

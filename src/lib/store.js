@@ -36,8 +36,9 @@ export const logo_small_clear = `${je_cms_base_url}/uploads/Logo_500x500_Clear_e
 export const img_alte_waage = `${je_cms_base_url}/uploads/Braunschweig_Alte_Waage_da98b0abaa.avif`;
 
 // Block image copy and context menu
+/** @param {HTMLElement} node */
 export function contextMenuAction(node) {
-	node.oncontextmenu = (event) => {
+	node.oncontextmenu = (/** @type {Event} */ event) => {
 		event.preventDefault();
 	};
 	node.draggable = false;
