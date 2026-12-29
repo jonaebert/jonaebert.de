@@ -32,6 +32,21 @@ async function loadPosts(client: any, fetch: Fetch) {
 	return withCopyright(source, fetch);
 }
 
+// Bildnachweis des Portraits im Kopfbereich (wird in Strapi am Bild gepflegt, Zuordnung über den Dateinamen).
+const PORTRAIT_FILE = 'Jona_Hoch_29e9ec7fc4';
+
+async function loadPortraitCopyright(
+	client: any
+): Promise<{ label: string; url: string | null } | null> {
+	try {
+		const all: any[] = await client.get('/copyright/');
+		const hit = all.find((c) => c?.media?.some((m: any) => m?.url?.includes(PORTRAIT_FILE)));
+		return hit ? { label: hit.label, url: hit.url ?? null } : null;
+	} catch {
+		return null;
+	}
+}
+
 export const load: PageServerLoad = async ({ fetch }) => {
 	const client: any = api(fetch);
 
@@ -41,7 +56,9 @@ export const load: PageServerLoad = async ({ fetch }) => {
 	const events = loadEvents(client, fetch).catch((): any[] => []);
 	const posts = loadPosts(client, fetch).catch((): any[] => []);
 
-	return { posts, events };
+	const portraitCopyright = loadPortraitCopyright(client);
+
+	return { posts, events, portraitCopyright };
 };
 
 // Läuft zur Laufzeit; die API-URL steht erst dann zur Verfügung.
