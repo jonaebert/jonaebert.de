@@ -52,6 +52,8 @@
 		selected = selected === num ? null : num;
 	}
 	function onKey(e: KeyboardEvent, num: string) {
+		// Tastaturbedienung: Fokusrahmen anzeigen, auch wenn der Fokus vorher per Maus gesetzt wurde.
+		focused = num;
 		if (e.key === 'Enter' || e.key === ' ') {
 			e.preventDefault();
 			choose(num);
@@ -84,6 +86,7 @@
 						style="--i: {stadtbezirke.length + 2}"
 						on:click={() => choose(b.num)}
 						on:keydown={(e) => onKey(e, b.num)}
+						on:pointerdown={() => (focused = null)}
 						on:mouseenter={() => (hovered = b.num)}
 						on:mouseleave={() => (hovered = null)}
 						on:focus={(e) => (focused = e.currentTarget.matches(':focus-visible') ? b.num : null)}
