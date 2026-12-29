@@ -10,7 +10,7 @@
 
 	const props = data?.cv;
 	const headings = props?.headings;
-	const items = props?.items;
+	const items = props?.items as Record<string, any[]> | undefined;
 	const now = new Date();
 	const nowYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 

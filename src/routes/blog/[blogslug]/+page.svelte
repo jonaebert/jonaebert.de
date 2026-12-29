@@ -157,7 +157,7 @@
 							>
 								{#if authorAvatarUrl(post.author)}
 									<Image
-										src={authorAvatarUrl(post.author)}
+										src={authorAvatarUrl(post.author) ?? ''}
 										alt={post.author.name}
 										classNames="h-5 w-5 shrink-0 rounded-full object-cover"
 										loading="lazy"

@@ -9,15 +9,15 @@ type GetPaths = {
 }[keyof paths];
 
 type Query<P extends keyof paths, M extends keyof paths[P]> = paths[P][M] extends {
-	parameters: { query: infer Q };
+	parameters: { query?: infer Q };
 }
-	? Q
+	? NonNullable<Q>
 	: never;
 
 type PathParams<P extends keyof paths, M extends keyof paths[P]> = paths[P][M] extends {
-	parameters: { path: infer PP };
+	parameters: { path?: infer PP };
 }
-	? PP
+	? NonNullable<PP>
 	: never;
 
 type Response<P extends keyof paths, M extends keyof paths[P]> = paths[P][M] extends {
