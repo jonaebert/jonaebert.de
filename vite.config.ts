@@ -52,10 +52,8 @@ export default defineConfig(() => {
 				},
 
 				prerender: {
-					handleMissingId(id, path) {
+					handleMissingId({ id, path }) {
 						console.warn(`Missing ID: ${id} on path: ${path}`);
-
-						return true;
 					},
 
 					handleHttpError(path) {

@@ -99,7 +99,7 @@
 				{#each files as img}
 					<div class="shrink-0 w-full h-full overflow-hidden">
 						<Image
-							src={getMediaURL(img)}
+							src={getMediaURL(img) ?? ''}
 							alt={img?.alternativeText}
 							classNames="h-full w-full object-cover"
 							copyright={[{ enabled: false, name: '', url: '', size: '' }]}

@@ -1,6 +1,6 @@
 {
   "name": "jonaebert.de",
-  "version": "26.12.22",
+  "version": "26.12.23",
   "private": true,
   "engines": {
     "node": ">=22.17 || >=24 || >=25"
@@ -26,6 +26,7 @@
     "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
     "@types/sanitize-html": "^2.16.2",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",

@@ -15,16 +15,6 @@
 	let el: HTMLDivElement | null = null;
 	let widgetId: string | null = null;
 
-	declare global {
-		interface Window {
-			turnstile?: {
-				render: (container: Element | string, params: any) => string;
-				reset: (widgetId?: string) => void;
-				remove: (widgetId: string) => void;
-			};
-		}
-	}
-
 	function loadScript(): Promise<void> {
 		return new Promise((resolve, reject) => {
 			if (window.turnstile) return resolve();
@@ -53,26 +43,32 @@
 		dispatch('token', '');
 	}
 
-	onMount(async () => {
-		if (!el) return;
-		try {
-			await loadScript();
-		} catch (err) {
-			console.error('Turnstile failed to load:', err);
-			dispatch('token', '');
-			return;
-		}
+	onMount(() => {
+		let destroyed = false;
 
-		widgetId =
-			window.turnstile?.render(el, {
-				sitekey: siteKey,
-				theme,
-				callback: (token: string) => dispatch('token', token),
-				'expired-callback': () => dispatch('token', ''),
-				'error-callback': () => dispatch('token', '')
-			}) ?? null;
+		(async () => {
+			if (!el) return;
+			try {
+				await loadScript();
+			} catch (err) {
+				console.error('Turnstile failed to load:', err);
+				dispatch('token', '');
+				return;
+			}
+			if (destroyed) return;
+
+			widgetId =
+				window.turnstile?.render(el, {
+					sitekey: siteKey,
+					theme,
+					callback: (token: string) => dispatch('token', token),
+					'expired-callback': () => dispatch('token', ''),
+					'error-callback': () => dispatch('token', '')
+				}) ?? null;
+		})();
 
 		return () => {
+			destroyed = true;
 			if (widgetId != null && window.turnstile) {
 				window.turnstile.remove(widgetId);
 			}
