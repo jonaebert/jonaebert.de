@@ -34,7 +34,7 @@
 	<BubbleBackground ground="tanne" />
 
 	<div
-		class="relative flex flex-col gap-6 p-6 pb-40 sm:p-10 sm:pb-40 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-10 lg:pb-14"
+		class="relative flex flex-col gap-6 p-6 pb-40 sm:p-10 sm:pb-40 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-10 lg:pb-24"
 	>
 		<a
 			href="/about"
