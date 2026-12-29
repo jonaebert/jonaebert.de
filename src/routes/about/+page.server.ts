@@ -2,7 +2,7 @@ import type { PageServerLoad } from './$types';
 import { api } from '#lib/api/index.js';
 
 export const load: PageServerLoad = async ({ fetch, params }) => {
-	const client = api(fetch);
+	const client: any = api(fetch);
 
 	return {
 		posts: client.get('/blog/posts/', { query: { limit: 1 } }),
