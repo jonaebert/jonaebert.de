@@ -5,11 +5,11 @@
 	import Wahlbereiche from '#lib/components/ui/Wahlbereiche.svelte';
 
 	export let data;
-	const { posts, events } = data;
+	const { posts, events, portraitCopyright } = data;
 </script>
 
 <div class="grid gap-12">
-	<HomeHero />
+	<HomeHero {portraitCopyright} />
 
 	<LatestPosts {posts} />
 

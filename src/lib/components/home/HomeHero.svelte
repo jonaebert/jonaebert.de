@@ -6,6 +6,8 @@
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import Image from '#lib/components/ui/Image.svelte';
+
+	export let portraitCopyright: Promise<{ label: string; url: string | null } | null> | null = null;
 </script>
 
 <section
@@ -36,19 +38,31 @@
 	<div
 		class="relative flex flex-col gap-6 p-6 pb-40 sm:p-10 sm:pb-40 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-10 lg:pb-24"
 	>
-		<a
-			href="/about"
-			class="block size-28 shrink-0 overflow-hidden rounded-full bg-sand ring-4 ring-sand/90 transition-transform duration-500 hover:scale-105 motion-reduce:transition-none sm:size-36 lg:mr-6 lg:size-60"
-			aria-label="Über {name}"
-		>
-			<Image
-				src={`${je_cms_base_url}/uploads/Portrait_1000x1000_Cutout_4c9c36776e.avif`}
-				alt="Portrait von {name}"
-				classNames="size-full object-cover"
-				loading="eager"
-				fetchpriority="high"
-			/>
-		</a>
+		<div class="flex shrink-0 flex-col items-start gap-2 lg:mr-6 lg:items-center">
+			<a
+				href="/about"
+				class="block size-28 shrink-0 overflow-hidden rounded-full bg-sand ring-4 ring-sand/90 transition-transform duration-500 hover:scale-105 motion-reduce:transition-none sm:size-36 lg:size-60"
+				aria-label="Über {name}"
+			>
+				<Image
+					src={`${je_cms_base_url}/uploads/Jona_Hoch_29e9ec7fc4.avif`}
+					alt="Portrait von {name}"
+					classNames="size-full object-cover object-[50%_15%]"
+					loading="eager"
+					fetchpriority="high"
+				/>
+			</a>
+			{#await portraitCopyright then c}
+				{#if c}
+					<p class="text-xs text-white/70">
+						Foto:
+						{#if c.url}<a href={c.url} class="underline underline-offset-2">
+								{c.label}
+							</a>{:else}{c.label}{/if}
+					</p>
+				{/if}
+			{/await}
+		</div>
 
 		<div class="min-w-0 lg:max-w-2xl">
 			<div class="eyebrow-on-image">
