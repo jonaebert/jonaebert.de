@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { je_cms_base_url, name, pronouns } from '#lib/store.js';
+	import { je_cms_base_url, name, pronouns, tagline } from '#lib/store.js';
 	import Calendar from '#lib/components/ui/Calendar.svelte';
 	import Blog from '#lib/components/ui/Blog.svelte';
-	import Slogan from '#lib/components/ui/Slogan.svelte';
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import Hero from '#lib/components/ui/Hero.svelte';
@@ -48,7 +47,7 @@
 			>
 				<div class="eyebrow">
 					<span class="eyebrow-dot"></span>
-					<span><Slogan /></span>
+					<span>{tagline}</span>
 				</div>
 				<div>
 					<h1 class="page-title mt-4 text-zinc-950 dark:text-zinc-50">

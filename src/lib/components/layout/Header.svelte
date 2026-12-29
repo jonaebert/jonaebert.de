@@ -2,7 +2,6 @@
 	import ThemeToggle from '#lib/components/theme/ThemeToggle.svelte';
 	import Image from '#lib/components/ui/Image.svelte';
 	import { logo_small_clear, name, pronouns } from '#lib/store.js';
-	import Slogan from '#lib/components/ui/Slogan.svelte';
 	import { onMount } from 'svelte';
 
 	const navItems = [
@@ -50,10 +49,6 @@
 						<span class="hidden sm:inline text-zinc-500 dark:text-zinc-400 font-medium">
 							({pronouns})
 						</span>
-					</div>
-					<!-- Auf sehr kleinen Screens optional ausblenden -->
-					<div class="hidden sm:block text-xs text-zinc-500 dark:text-zinc-400 truncate">
-						<Slogan />
 					</div>
 				</div>
 			</a>
@@ -132,11 +127,6 @@
 				{mobileOpen ? 'max-h-96 opacity-100 pb-4' : 'max-h-0 opacity-0 pb-0'}"
 		>
 			<div class="pt-2">
-				<!-- Slogan auf mobile sichtbar (unter Menü) -->
-				<div class="sm:hidden text-xs text-zinc-500 dark:text-zinc-400 px-2 pb-3">
-					<Slogan />
-				</div>
-
 				<div class="grid gap-1">
 					{#each navItems as item}
 						<a
