@@ -9,6 +9,8 @@ const pages_08 = [
 	'about',
 	'braunschweig2035',
 	'braunschweig2035/climate',
+	'braunschweig2035/mobilitaet',
+	'braunschweig2035/quartiere',
 	'contact',
 	'legal/imprint',
 	'legal/privacy'

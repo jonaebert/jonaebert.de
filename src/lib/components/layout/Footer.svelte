@@ -12,7 +12,7 @@
 	];
 
 	const recLinks = [
-		{ href: 'https://gruene-braunschweig.de/', label: 'GRÜNE Braunschweig' },
+		{ href: 'https://gruenebs.de/', label: 'GRÜNE Braunschweig' },
 		{
 			href: 'https://gruene-braunschweig-ratsfraktion.de/',
 			label: 'GRÜNE Ratsfraktion Braunschweig'

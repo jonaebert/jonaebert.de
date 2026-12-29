@@ -249,7 +249,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						description: [],
 						skills: [],
 						image: 'logo_gruene.svg',
-						link: 'https://gruene-braunschweig.de'
+						link: 'https://gruenebs.de'
 					},
 					{
 						title: 'Plakatiermanager:in im Wahlkampfteam Bundestagswahl 2025',
@@ -259,7 +259,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						description: [],
 						skills: [],
 						image: 'logo_gruene.svg',
-						link: 'https://gruene-braunschweig.de'
+						link: 'https://gruenebs.de'
 					},
 					{
 						title: 'Co-Koordination AG Digitales',
@@ -269,7 +269,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						description: [],
 						skills: [],
 						image: 'logo_gruene.svg',
-						link: 'https://gruene-braunschweig.de'
+						link: 'https://gruenebs.de'
 					},
 					{
 						title: 'Co-Koordination Aktionsgruppe',
@@ -279,7 +279,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						description: [],
 						skills: [],
 						image: 'logo_gruene.svg',
-						link: 'https://gruene-braunschweig.de'
+						link: 'https://gruenebs.de'
 					}
 				],
 				fellowships: [
