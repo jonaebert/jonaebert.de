@@ -174,6 +174,11 @@
 	:global(.dark) .bezirk-mine.selected {
 		stroke: white;
 	}
+	/* Tastaturfokus: gestrichelt und dicker, damit er sich vom gewählten Bezirk (durchgezogen) unterscheidet */
+	.bezirk-mine:focus-visible {
+		stroke-width: 4.5;
+		stroke-dasharray: 6 4;
+	}
 	/* Aufbau: erst die übrigen Bezirke, die eigenen zuletzt */
 	.bezirk.pre {
 		opacity: 0;
