@@ -15,6 +15,17 @@
 	);
 
 	let selected: string | null = null;
+	let hovered: string | null = null;
+	let focused: string | null = null;
+	// Der Rahmen von Auswahl, Hover und Fokus wird in eigenen Pfaden über allen Bezirken gezeichnet,
+	// damit ihn ein später gezeichneter Nachbarbezirk (z. B. 212 bei 211) nicht überdeckt.
+	$: rings = [...new Set([selected, hovered, focused].filter((n): n is string => n !== null))].map(
+		(num) => ({
+			num,
+			d: stadtbezirke.find((b) => b.num === num)?.d ?? '',
+			focus: num === focused
+		})
+	);
 	$: info = selected ? meine.get(selected) : null;
 
 	// Sanfter Aufbau beim Erscheinen. Ohne JavaScript oder mit „Bewegung reduzieren“ ist alles sofort da.
@@ -73,6 +84,10 @@
 						style="--i: {stadtbezirke.length + 2}"
 						on:click={() => choose(b.num)}
 						on:keydown={(e) => onKey(e, b.num)}
+						on:mouseenter={() => (hovered = b.num)}
+						on:mouseleave={() => (hovered = null)}
+						on:focus={(e) => (focused = e.currentTarget.matches(':focus-visible') ? b.num : null)}
+						on:blur={() => (focused = null)}
 					/>
 				{:else}
 					<path
@@ -83,6 +98,9 @@
 						style="--i: {i}"
 					/>
 				{/if}
+			{/each}
+			{#each rings as r (r.num)}
+				<path d={r.d} class="ring" class:ring-focus={r.focus} fill="none" aria-hidden="true" />
 			{/each}
 			{#each stadtbezirke as b (b.num)}
 				<text
@@ -163,19 +181,17 @@
 		cursor: pointer;
 		outline: none;
 	}
-	.bezirk-mine:hover,
-	.bezirk-mine:focus-visible,
-	.bezirk-mine.selected {
+	.ring {
 		stroke: var(--tanne);
 		stroke-width: 3;
+		stroke-linejoin: round;
+		pointer-events: none;
 	}
-	:global(.dark) .bezirk-mine:hover,
-	:global(.dark) .bezirk-mine:focus-visible,
-	:global(.dark) .bezirk-mine.selected {
+	:global(.dark) .ring {
 		stroke: white;
 	}
 	/* Tastaturfokus: gestrichelt und dicker, damit er sich vom gewählten Bezirk (durchgezogen) unterscheidet */
-	.bezirk-mine:focus-visible {
+	.ring.ring-focus {
 		stroke-width: 4.5;
 		stroke-dasharray: 6 4;
 	}
