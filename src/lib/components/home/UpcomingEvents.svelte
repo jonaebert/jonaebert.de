@@ -2,6 +2,7 @@
 	// „Termine“ auf der Startseite: die nächsten drei Termine mit Datum im Kreis, auf Wunsch weitere.
 	import Skeleton from 'boneyard-js/svelte';
 	import '#lib/bones/index.js';
+	import { onDestroy, onMount } from 'svelte';
 	import { FormatDate } from '#lib/util/date.js';
 	import { isThenable } from '#lib/util/pending.js';
 
@@ -9,6 +10,12 @@
 
 	let loading = isThenable(events);
 	let showAll = false;
+
+	// Gemeinsame Uhrzeit für Auswahl und „jetzt“-Anzeige; wird jede Minute aktualisiert.
+	let now = new Date();
+	let timer: ReturnType<typeof setInterval> | undefined;
+	onMount(() => (timer = setInterval(() => (now = new Date()), 60_000)));
+	onDestroy(() => clearInterval(timer));
 	$: track(events);
 
 	function track(value: unknown) {
@@ -24,8 +31,7 @@
 		e.end ? new Date(e.end) : new Date(new Date(e.start).getTime() + 90 * 60 * 1000);
 
 	// Kommende Termine zuerst (aufsteigend); gibt es keine, die jüngsten vergangenen.
-	function pick(list: any[]) {
-		const now = new Date();
+	function pick(list: any[], now: Date) {
 		const valid = list.filter(
 			(e) => e?.start && e.state !== 'cancelled' && e.state !== 'tentative'
 		);
@@ -39,7 +45,7 @@
 		};
 	}
 
-	const live = (e: any) => new Date(e.start) <= new Date() && new Date() <= endOf(e);
+	const live = (e: any, now: Date) => new Date(e.start) <= now && now <= endOf(e);
 	const circle = [
 		'bg-grashalm text-tanne',
 		'bg-klee text-white',
@@ -55,7 +61,7 @@
 			{#await events}
 				<div class="min-h-48"></div>
 			{:then es}
-				{@const sel = pick(es)}
+				{@const sel = pick(es, now)}
 				{#if sel.items.length === 0}
 					<p class="card-muted p-5 text-sm text-zinc-600 dark:text-zinc-400">Keine Termine.</p>
 				{/if}
@@ -83,7 +89,7 @@
 										· {e.location}{/if}
 								</span>
 							</span>
-							{#if live(e)}
+							{#if live(e, now)}
 								<span
 									class="inline-flex shrink-0 items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs text-accent"
 								>
