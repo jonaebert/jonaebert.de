@@ -1,13 +1,13 @@
-import { name, pronouns, slogan } from '#lib/store.js';
+import { name, pronouns, tagline } from '#lib/store.js';
 
 /**
  * Einheitliches Format für Seitentitel:
- * - Startseite:  "Jona Ebert (they/them) – Grün. Gemeinsam. Sozial."
+ * - Startseite:  "Jona Ebert (they/them) – Grüne Politik vor Ort."
  * - Unterseiten: "<Seite> – Jona Ebert (they/them)"
  */
 export function pageTitle(title?: string | null): string {
 	const base = `${name} (${pronouns})`;
-	return title ? `${title} – ${base}` : `${base} – ${slogan}`;
+	return title ? `${title} – ${base}` : `${base} – ${tagline}`;
 }
 
 /** Titel der statischen Seiten (Pfad → Seitenname) */

@@ -5,7 +5,7 @@ import { page } from '$app/state'; // Values: https://developer.mozilla.org/en-U
 export const name = 'Jona Ebert';
 export const pronouns = 'they/them';
 export const job = 'Systemadministrator:in';
-export const slogan = 'Grün. Gemeinsam. Sozial.';
+export const tagline = 'Grüne Politik vor Ort.';
 export const address = {
 	street: 'Postfach 5835',
 	zipcode: '38049',

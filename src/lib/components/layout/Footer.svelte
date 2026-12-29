@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { name, pronouns } from '#lib/store.js';
-	import Slogan from '#lib/components/ui/Slogan.svelte';
+	import { name, pronouns, tagline } from '#lib/store.js';
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import Icon from '#lib/components/icons/Icon.svelte';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
@@ -39,7 +38,7 @@
 					<div
 						class="inline-flex scale-105 items-center gap-2 rounded-full border border-[var(--accent)]/15 bg-white/70 px-3 py-1 text-xs backdrop-blur-sm dark:border-[var(--accent)]/20 dark:bg-zinc-900/70"
 					>
-						<span class="text-accent"><Slogan /></span>
+						<span class="text-accent">{tagline}</span>
 					</div>
 
 					<div class="mt-4">
