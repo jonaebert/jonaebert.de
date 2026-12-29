@@ -134,7 +134,13 @@
 		</ul>
 
 		<p class="text-xs text-zinc-500 dark:text-zinc-400">
-			Datenquelle: Stadt Braunschweig – Open GeoData, 2021, Lizenz:
+			Datenquelle:
+			<a
+				class="link"
+				href="https://www2.braunschweig.de/opendata/geofachdaten/stadtbezirke2021.zip"
+			>
+				Stadt Braunschweig – Open GeoData, Stadtbezirke 2021
+			</a>, Lizenz:
 			<a class="link" href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>. Daten geändert
 			(vereinfacht und eingefärbt).
 		</p>
