@@ -128,7 +128,7 @@
 	<div
 		class="mt-3 rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-3"
 	>
-		<div class="text-[11px] text-zinc-500 dark:text-zinc-400">Soziale Netzwerke</div>
+		<div class="text-[11px] text-zinc-600 dark:text-zinc-400">Soziale Netzwerke</div>
 
 		<div class="mt-2 grid grid-cols-4 gap-2">
 			{#each items() as it}

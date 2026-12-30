@@ -7,7 +7,30 @@
 
 	export let data;
 	const { posts, events, portraitCopyright } = data;
+
+	// Strukturierte Daten (Schema.org Person), damit Suchmaschinen Name, Rolle und Profile erkennen
+	const personLd = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'Person',
+		name: 'Jona Ebert',
+		jobTitle: 'Ratsmitglied und Stadtbezirksratsmitglied in Braunschweig',
+		url: 'https://jonaebert.de/',
+		sameAs: [
+			'https://www.instagram.com/jonaebertbs',
+			'https://www.threads.net/@jonaebertbs',
+			'https://mastodon.social/@jonaebertbs',
+			'https://bsky.app/profile/jonaebertbs.bsky.social',
+			'https://www.youtube.com/@jonaebertbs',
+			'https://www.tiktok.com/@jonaebertbs',
+			'https://www.linkedin.com/in/jonaebert',
+			'https://github.com/jonaebert'
+		]
+	}).replace(/</g, '\\u003c');
 </script>
+
+<svelte:head>
+	{@html `<script type="application/ld+json">${personLd}</${'script'}>`}
+</svelte:head>
 
 <div class="grid gap-12">
 	<HomeHero {portraitCopyright} />

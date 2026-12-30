@@ -46,7 +46,7 @@
 				<div class="min-w-0 leading-tight">
 					<div class="font-semibold tracking-tight text-[15px] sm:text-base">
 						{name}
-						<span class="hidden sm:inline text-zinc-500 dark:text-zinc-400 font-medium">
+						<span class="hidden sm:inline text-zinc-600 dark:text-zinc-400 font-medium">
 							({pronouns})
 						</span>
 					</div>
