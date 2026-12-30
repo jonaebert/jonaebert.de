@@ -3,11 +3,19 @@
 export const COVER_WIDTHS = [320, 480, 800, 1200];
 const CONVERTIBLE = /\.(avif|png|jpe?g|gif|tiff?)$/i;
 
-/** srcset für ein Bild unter /cms/uploads/, sonst undefined (SVG, WebP, fremde Adressen). */
+// Von Strapi schon verkleinerte Fassungen (thumbnail_, small_, medium_, large_). Dort
+// würde ?w=… nur dieselbe Größe liefern (Bilder werden nie vergrößert), die Breitenangabe
+// im srcset wäre falsch.
+const RESIZED_BY_CMS = /^(thumbnail|small|medium|large)_/;
+
+/**
+ * srcset für ein Originalbild unter /cms/uploads/, sonst undefined (SVG, WebP, fremde
+ * Adressen und vom CMS schon verkleinerte Fassungen).
+ */
 export function coverSrcset(src: string | null | undefined): string | undefined {
-	if (!src || !src.includes('/cms/uploads/') || !CONVERTIBLE.test(src.split('?')[0])) {
-		return undefined;
-	}
+	if (!src || !src.includes('/cms/uploads/')) return undefined;
+	const path = src.split('?')[0];
+	if (!CONVERTIBLE.test(path) || RESIZED_BY_CMS.test(path.split('/').pop() ?? '')) return undefined;
 	return COVER_WIDTHS.map((w) => `${src}?w=${w} ${w}w`).join(', ');
 }
 
