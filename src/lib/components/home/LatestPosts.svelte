@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	// „Neueste Beiträge“ auf der Startseite: ein großer aktueller Beitrag, zwei kleinere,
 	// auf Wunsch weitere. Die Beiträge kommen gestreamt (Promise); boneyard zeigt bis dahin Bones.
 	import Skeleton from 'boneyard-js/svelte';
@@ -48,7 +49,7 @@
 				{#each sorted as post, i (post.id ?? post.documentId)}
 					{#if i === 0}
 						<a
-							href={`/blog/${post.documentId}`}
+							href={resolve('/blog/[blogslug]', { blogslug: post.documentId })}
 							class="group relative block overflow-hidden rounded-2xl bg-tanne p-6 text-white sm:col-span-2 sm:p-8"
 						>
 							<span
@@ -74,7 +75,7 @@
 						</a>
 					{:else if i < 3 || showAll}
 						<a
-							href={`/blog/${post.documentId}`}
+							href={resolve('/blog/[blogslug]', { blogslug: post.documentId })}
 							class="card group block p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
 						>
 							<div class="text-xs text-zinc-600 dark:text-zinc-400">

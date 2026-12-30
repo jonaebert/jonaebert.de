@@ -21,7 +21,9 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 	if (eventSource?.cover?.documentId) {
 		try {
 			eventCopyright = await getCopyright(eventSource?.cover?.documentId, fetch);
-		} catch (error) {}
+		} catch {
+			// Copyright ist optional; ohne bleibt es null
+		}
 	}
 
 	// 1.2) Event mit Copyright anreichern (eventCopyright ist null, wenn kein cover oder kein Copyright vorhanden)
@@ -54,26 +56,28 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 	const nextEventSource = idx >= 0 && idx < sorted.length - 1 ? sorted[idx + 1] : null;
 
 	// 5) prev/next mit Copyright anreichern (wenn cover vorhanden)
-	let previousEvent: any = null;
 	let previousEventCopyright: any = null;
 	if (previousEventSource?.id !== undefined && previousEventSource?.cover?.documentId) {
 		try {
 			previousEventCopyright = await getCopyright(previousEventSource?.cover?.documentId, fetch);
-		} catch (error) {}
+		} catch {
+			// Copyright ist optional; ohne bleibt es null
+		}
 	}
-	previousEvent = {
+	const previousEvent: any = {
 		...previousEventSource,
 		copyright: previousEventCopyright
 	};
 
-	let nextEvent: any = null;
 	let nextEventCopyright: any = null;
 	if (nextEventSource?.id !== undefined && nextEventSource?.cover?.documentId) {
 		try {
 			nextEventCopyright = await getCopyright(nextEventSource?.cover?.documentId, fetch);
-		} catch (error) {}
+		} catch {
+			// Copyright ist optional; ohne bleibt es null
+		}
 	}
-	nextEvent = {
+	const nextEvent: any = {
 		...nextEventSource,
 		copyright: nextEventCopyright
 	};

@@ -131,11 +131,11 @@
 		<div class="text-[11px] text-zinc-600 dark:text-zinc-400">Soziale Netzwerke</div>
 
 		<div class="mt-2 grid grid-cols-4 gap-2">
-			{#each items() as it}
+			{#each items() as it, idx (idx)}
 				<a
 					href={it.href}
 					target="_blank"
-					rel="noopener noreferrer"
+					rel="noopener noreferrer external"
 					aria-label={it.mode === 'share' ? `Teilen auf ${it.label}` : `${it.label} Profil öffnen`}
 					title={it.mode === 'share' ? `Teilen auf ${it.label}` : `${it.label} (öffnet Profil)`}
 					class="inline-flex h-11 w-11 items-center justify-center rounded-full

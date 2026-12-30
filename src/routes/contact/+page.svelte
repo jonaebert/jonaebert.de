@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { address, contact, name, uri, je_cms_base_url } from '#lib/store.js';
+	import { resolve } from '$app/paths';
+	import { address, contact, name, uri } from '#lib/store.js';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import { page } from '$app/state';
@@ -15,8 +16,8 @@
 	let spamCheckEnabled = false;
 	let turnstileRef: Turnstile | null = null;
 
-	$: barrierParam = page.url.searchParams.get('barrier');
-	$: barrierChecked = barrierParam === 'true';
+	const barrierParam = page.url.searchParams.get('barrier');
+	let barrierChecked = barrierParam === 'true';
 
 	let formEl: HTMLFormElement | null = null;
 
@@ -277,7 +278,9 @@
 							/>
 							<span class="text-sm text-zinc-800 dark:text-zinc-200">
 								Ich bin mit der
-								<a class="link" href="/legal/privacy" target="_blank"> Datenschutzerklärung </a>
+								<a class="link" href={resolve('/legal/privacy')} target="_blank">
+									Datenschutzerklärung
+								</a>
 								einverstanden.
 							</span>
 						</label>
@@ -330,7 +333,7 @@
 											Zum Schutz vor Spam nutze ich den Dienst Cloudflare Turnstile. Er wird erst
 											geladen, wenn du hier klickst. Dabei werden technische Daten wie deine
 											IP-Adresse an Cloudflare in den USA übermittelt. Mehr dazu steht in der
-											<a class="link" href="/legal/privacy#spam-schutz" target="_blank">
+											<a class="link" href={resolve('/legal/privacy#spam-schutz')} target="_blank">
 												Datenschutzerklärung
 											</a>.
 										</p>

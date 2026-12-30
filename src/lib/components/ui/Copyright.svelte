@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { contextMenuAction } from '#lib/store.js';
 	import { browser } from '$app/env';
 	import { portal } from '#lib/actions/portal.js';
 	import { tick, onDestroy } from 'svelte';
@@ -15,7 +14,6 @@
 		| undefined = [];
 
 	let open = false;
-	let hoverOpen = false;
 	let pinned = false;
 	let closeTimer: ReturnType<typeof setTimeout> | null = null;
 	export let rootEl: HTMLDivElement | null = null;
@@ -47,8 +45,6 @@
 	const tooltipId = `copyright-tooltip-${uid}`;
 	const titleId = `copyright-title-${uid}`;
 
-	let lastFocused: Element | null = null;
-
 	async function focusTooltip() {
 		if (!browser || !tooltipEl) return;
 
@@ -74,7 +70,6 @@
 		if (!browser) return;
 		clearCloseTimer();
 		if (pinned) return;
-		hoverOpen = true;
 		open = true;
 	}
 
@@ -83,7 +78,6 @@
 		if (pinned) return;
 		clearCloseTimer();
 		closeTimer = setTimeout(() => {
-			hoverOpen = false;
 			open = false;
 		}, 250);
 	}
@@ -93,14 +87,12 @@
 		clearCloseTimer();
 		pinned = true;
 		open = true;
-		lastFocused = document.activeElement;
 		focusTooltip();
 	}
 
 	function closeAll({ restoreFocus = true } = {}) {
 		clearCloseTimer();
 		open = false;
-		hoverOpen = false;
 		pinned = false;
 
 		if (restoreFocus) {
@@ -274,7 +266,7 @@
 							<a
 								href={copyrightItem?.url}
 								target="_blank"
-								rel="noopener noreferrer"
+								rel="noopener noreferrer external"
 								class="link cursor-pointer"
 								on:click|stopPropagation
 							>

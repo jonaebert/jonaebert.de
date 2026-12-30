@@ -17,8 +17,6 @@
 	}
 
 	// Auto slide
-	let autoSlideTimer: ReturnType<typeof setTimeout>;
-
 	const intervalSlide = 5000;
 	let slideTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -97,7 +95,7 @@
 				class="flex transition-transform duration-1000 ease-in-out w-full h-full"
 				style:transform={`translateX(-${currentImage * 100}%)`}
 			>
-				{#each files as img, i}
+				{#each files as img, i (i)}
 					<div class="shrink-0 w-full h-full overflow-hidden">
 						<Image
 							src={getMediaURL(img) ?? ''}
@@ -130,7 +128,7 @@
 			</button>
 
 			<div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-				{#each files as _, index}
+				{#each [...files.keys()] as index (index)}
 					<button
 						class={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-all duration-500 ${
 							index === currentImage ? 'bg-white/90 scale-110' : 'bg-white/40 hover:bg-white/70'

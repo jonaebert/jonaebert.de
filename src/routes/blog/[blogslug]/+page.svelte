@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { pageTitle } from '#lib/util/title.js';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
@@ -12,16 +13,13 @@
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 
 	export let data;
-	let { post, previousPost, nextPost } = data;
 
 	/* -----------------------------
 	   Prepare post data
 	----------------------------- */
-	$: {
-		post = data.post;
-		previousPost = data.previousPost;
-		nextPost = data.nextPost;
-	}
+	$: post = data.post;
+	$: previousPost = data.previousPost;
+	$: nextPost = data.nextPost;
 
 	/* -----------------------------
 	   Cover URL
@@ -114,6 +112,7 @@
 	{:else}
 		<meta property="og:image" content={absoluteUrl('/og/default.jpg')} />
 	{/if}
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD mit maskiertem "<" -->
 	{@html jsonLd(articleLd)}
 </svelte:head>
 
@@ -267,8 +266,9 @@
 		<div class="grid gap-4 pt-6 sm:pt-8 sm:grid-cols-2">
 			{#if previousPost && previousPost?.documentId}
 				<a
-					href={`/blog/${previousPost.documentId}`}
-					on:click|preventDefault={() => goto(`/blog/${previousPost.documentId}`)}
+					href={resolve('/blog/[blogslug]', { blogslug: previousPost.documentId })}
+					on:click|preventDefault={() =>
+						goto(resolve('/blog/[blogslug]', { blogslug: previousPost.documentId }))}
 					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
 				       bg-white dark:bg-zinc-950 p-4 sm:p-5
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
@@ -342,8 +342,9 @@
 
 			{#if nextPost && nextPost?.documentId}
 				<a
-					href={`/blog/${nextPost.documentId}`}
-					on:click|preventDefault={() => goto(`/blog/${nextPost.documentId}`)}
+					href={resolve('/blog/[blogslug]', { blogslug: nextPost.documentId })}
+					on:click|preventDefault={() =>
+						goto(resolve('/blog/[blogslug]', { blogslug: nextPost.documentId }))}
 					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
 				       bg-white dark:bg-zinc-950 p-4 sm:p-5
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition

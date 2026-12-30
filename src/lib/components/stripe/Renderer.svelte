@@ -4,7 +4,7 @@
 	export let blocks: Array<any> = [];
 </script>
 
-{#each blocks as block}
+{#each blocks as block, idx (idx)}
 	{#if components[block.__component]}
 		<svelte:component this={components[block.__component]} {...block} />
 	{:else}

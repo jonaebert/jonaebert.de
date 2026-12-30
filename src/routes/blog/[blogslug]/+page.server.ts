@@ -21,7 +21,9 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 	if (postSource?.cover?.documentId) {
 		try {
 			postCopyright = await getCopyright(postSource?.cover?.documentId, fetch);
-		} catch (error) {}
+		} catch {
+			// Copyright ist optional; ohne bleibt es null
+		}
 	}
 
 	// 1.2) Post mit Copyright anreichern (postCopyright ist null, wenn kein cover oder kein Copyright vorhanden)
@@ -51,27 +53,29 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 
 	// 5) prev/next mit Copyright anreichern (wenn cover vorhanden)
 	// 5.1) previous
-	let previousPost: any = null;
 	let previousPostCopyright: any = null;
 	if (previousPostSource?.id !== undefined && previousPostSource?.cover?.documentId) {
 		try {
 			previousPostCopyright = await getCopyright(previousPostSource?.cover?.documentId, fetch);
-		} catch (error) {}
+		} catch {
+			// Copyright ist optional; ohne bleibt es null
+		}
 	}
-	previousPost = {
+	const previousPost: any = {
 		...previousPostSource,
 		copyright: previousPostCopyright
 	};
 
 	// 5.2) next
-	let nextPost: any = null;
 	let nextPostCopyright: any = null;
 	if (nextPostSource?.id !== undefined && nextPostSource?.cover?.documentId) {
 		try {
 			nextPostCopyright = await getCopyright(nextPostSource?.cover?.documentId, fetch);
-		} catch (error) {}
+		} catch {
+			// Copyright ist optional; ohne bleibt es null
+		}
 	}
-	nextPost = {
+	const nextPost: any = {
 		...nextPostSource,
 		copyright: nextPostCopyright
 	};

@@ -12,7 +12,9 @@ async function withCopyright(source: any[], fetch: Fetch) {
 			if (item?.cover?.documentId) {
 				try {
 					return await getCopyright(item.cover.documentId, fetch);
-				} catch (error) {}
+				} catch {
+					// Copyright ist optional; ohne bleibt es null
+				}
 			}
 			return null;
 		})

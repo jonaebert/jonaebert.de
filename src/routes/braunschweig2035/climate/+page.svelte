@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import Mitmachen from '#lib/components/ui/braunschweig2035/Mitmachen.svelte';
 	import Cta from '#lib/components/ui/braunschweig2035/Cta.svelte';
 	import Hero from '#lib/components/ui/braunschweig2035/Hero.svelte';
@@ -54,7 +55,7 @@
 
 	<!-- Themenbereiche -->
 	<section class="my-12 px-4 sm:px-6 lg:px-8 space-y-12">
-		{#each themenbereiche as bereich, index}
+		{#each themenbereiche as bereich, index (index)}
 			<div
 				class="card-muted flex flex-col md:flex-row gap-8 items-center p-6"
 				class:md:flex-row-reverse={index % 2 === 1}
@@ -87,7 +88,7 @@
 
 	<!-- Zurück zu den Themen -->
 	<div class="px-4 sm:px-6 lg:px-8">
-		<a href="/braunschweig2035#themen" class="btn btn-secondary btn-lg">
+		<a href={resolve('/braunschweig2035#themen')} class="btn btn-secondary btn-lg">
 			<Icon name="arrow-left" classes="h-5 w-5" />
 			Alle Themen ansehen
 		</a>

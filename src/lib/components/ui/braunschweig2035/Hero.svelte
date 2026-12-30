@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	// Seitenkopf der Braunschweig-2035-Seiten im Standarddesign (Ubuntu Sans, Tanne/Klee/Grashalm).
 	// Wie der Kopfbereich der Startseite: Tanne mit Eck-Kreisen, die nie unter Text oder Foto liegen.
 	import { je_cms_base_url, name, pronouns } from '#lib/store.js';
@@ -11,7 +12,7 @@
 	export let slogan: string = '';
 
 	// Bildnachweis kommt aus dem Layout der Braunschweig-2035-Seiten
-	$: portraitCopyright = page.data.portraitCopyright as
+	const portraitCopyright = page.data.portraitCopyright as
 		Promise<{ label: string; url: string | null } | null> | undefined;
 </script>
 
@@ -39,13 +40,13 @@
 
 			<div class="grid grid-cols-1 gap-3 pt-2 sm:flex sm:flex-wrap">
 				<a
-					href="/braunschweig2035#themen"
+					href={resolve('/braunschweig2035#themen')}
 					class="btn btn-lg bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
 				>
 					Meine Themen
 				</a>
 				<a
-					href="/braunschweig2035#mitmachen"
+					href={resolve('/braunschweig2035#mitmachen')}
 					class="btn btn-lg text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto"
 				>
 					Mitmachen
@@ -69,7 +70,7 @@
 				{#if c}
 					<p class="text-xs text-white/70">
 						Foto:
-						{#if c.url}<a href={c.url} class="underline underline-offset-2">
+						{#if c.url}<a href={c.url} rel="external" class="underline underline-offset-2">
 								{c.label}
 							</a>{:else}{c.label}{/if}
 					</p>

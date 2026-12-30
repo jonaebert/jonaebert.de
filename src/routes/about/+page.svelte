@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { je_cms_base_url, name, pronouns, tagline } from '#lib/store.js';
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import Image from '#lib/components/ui/Image.svelte';
@@ -39,45 +40,6 @@
 		return { label, active };
 	}
 
-	// Helper to check if two ISO date strings are on the same day
-	function sameDay(aIso?: string | null, bIso?: string | null): boolean {
-		if (!aIso || !bIso) return false;
-		const a = new Date(aIso);
-		const b = new Date(bIso);
-		return (
-			a.getFullYear() === b.getFullYear() &&
-			a.getMonth() === b.getMonth() &&
-			a.getDate() === b.getDate()
-		);
-	}
-
-	// Helper to check if two Date objects are on the same day (local time)
-	function isSameDayLocal(a: Date, b: Date): boolean {
-		return (
-			a.getFullYear() === b.getFullYear() &&
-			a.getMonth() === b.getMonth() &&
-			a.getDate() === b.getDate()
-		);
-	}
-
-	// Helper to check if an event is today
-	function isTodayEvent(startIso?: string | null, endIso?: string | null): boolean {
-		if (!startIso) return false;
-		const now = new Date();
-		const start = new Date(startIso);
-		const end = endIso ? new Date(endIso) : null;
-		return isSameDayLocal(start, now) || (end ? isSameDayLocal(end, now) : false);
-	}
-
-	// Helper to check if an event is live now
-	function isLiveNow(startIso?: string | null, endIso?: string | null): boolean {
-		if (!startIso) return false;
-		const now = new Date();
-		const start = new Date(startIso);
-		const end = endIso ? new Date(endIso) : new Date(start.getTime() + 90 * 60 * 1000);
-		return now >= start && now <= end;
-	}
-
 	// Helper function for label/tags
 	function chipClasses(variant: 'neutral' | 'accent' = 'neutral') {
 		return variant === 'accent'
@@ -114,7 +76,7 @@
 					{#if c}
 						<p class="text-xs text-white/70">
 							Foto:
-							{#if c.url}<a href={c.url} class="underline underline-offset-2">
+							{#if c.url}<a href={c.url} rel="external" class="underline underline-offset-2">
 									{c.label}
 								</a>{:else}{c.label}{/if}
 						</p>
@@ -152,13 +114,13 @@
 
 				<div class="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
 					<a
-						href="/braunschweig2035"
+						href={resolve('/braunschweig2035')}
 						class="btn btn-lg bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
 					>
 						Braunschweig 2035
 					</a>
 					<a
-						href="/contact"
+						href={resolve('/contact')}
 						class="btn btn-lg text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto"
 					>
 						Kontakt
@@ -170,7 +132,7 @@
 				</div>
 
 				<dl class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-					{#each [['Fokus', 'Klima · Umwelt · Mobilität'], ['Ebene', 'Braunschweig · Kommune'], ['Ansatz', 'fair · sicher · zukunftsfähig']] as [label, value]}
+					{#each [['Fokus', 'Klima · Umwelt · Mobilität'], ['Ebene', 'Braunschweig · Kommune'], ['Ansatz', 'fair · sicher · zukunftsfähig']] as [label, value], idx (idx)}
 						<div class="rounded-2xl border border-white/15 bg-white/5 p-4">
 							<dt class="text-xs text-white/70">{label}</dt>
 							<dd class="mt-1 text-sm font-semibold">{value}</dd>
@@ -203,7 +165,7 @@
 		</header>
 
 		<nav aria-label="Abschnitte des Lebenslaufs" class="mt-5 flex flex-wrap gap-2">
-			{#each headings.sections as section}
+			{#each headings.sections as section, idx (idx)}
 				<a
 					href={`#cv-${section.key}`}
 					class="inline-flex items-center rounded-full border border-zinc-200/70 bg-white px-3 py-1.5 text-sm text-tanne transition hover:bg-tanne hover:text-white dark:border-zinc-800/70 dark:bg-zinc-900/35 dark:text-accent dark:hover:text-white"
@@ -214,7 +176,7 @@
 		</nav>
 
 		<div class="mt-8 grid gap-10">
-			{#each headings.sections as section}
+			{#each headings.sections as section, idx (idx)}
 				<section id={`cv-${section.key}`} class="scroll-mt-24">
 					<h3
 						class="relative overflow-hidden rounded-2xl bg-tanne px-5 py-4 text-lg font-semibold text-white sm:px-6"
@@ -230,7 +192,7 @@
 						{@const list = items[section.key] ?? []}
 
 						<ul class="mt-3 grid gap-3">
-							{#each list as item, i}
+							{#each list as item, i (i)}
 								{@const vd = valDate(item?.start, item?.end)}
 
 								<li class="flex gap-3 sm:gap-4">
@@ -249,7 +211,7 @@
 												<a
 													href={item.link}
 													target="_blank"
-													rel="noreferrer"
+													rel="noreferrer external"
 													class="grid h-full w-full place-items-center"
 													aria-label={`${item.company ?? item.title} (öffnet in neuem Tab)`}
 												>
@@ -282,7 +244,7 @@
 														<a
 															href={item.link}
 															target="_blank"
-															rel="noreferrer"
+															rel="noreferrer external"
 															class="hover:underline"
 														>
 															{item.company}
@@ -308,7 +270,7 @@
 											<ul
 												class="mt-3 list-disc space-y-1 pl-5 text-sm text-zinc-700 dark:text-zinc-300"
 											>
-												{#each item.description as desc}
+												{#each item.description as desc, idx (idx)}
 													<li>{desc}</li>
 												{/each}
 											</ul>
@@ -319,7 +281,7 @@
 						</ul>
 					{:else}
 						<div class="mt-3 grid gap-3 sm:grid-cols-2">
-							{#each items[section.key] ?? [] as item}
+							{#each items[section.key] ?? [] as item, idx (idx)}
 								<div
 									class="min-w-0 rounded-2xl border border-zinc-200/70 bg-white p-4 sm:p-5 dark:border-zinc-800/70 dark:bg-zinc-900/35"
 								>
@@ -332,13 +294,13 @@
 
 									{#if item.subcategories}
 										<div class="mt-4 grid gap-4">
-											{#each item.subcategories as subcategory}
+											{#each item.subcategories as subcategory, idx (idx)}
 												<div>
 													<div class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
 														{subcategory.title}
 													</div>
 													<div class="mt-2 flex flex-wrap gap-2">
-														{#each subcategory.skills ?? [] as skill}
+														{#each subcategory.skills ?? [] as skill, idx (idx)}
 															<span class={chipClasses('neutral')}>{skill}</span>
 														{/each}
 													</div>
@@ -347,7 +309,7 @@
 										</div>
 									{:else}
 										<div class="mt-4 flex flex-wrap gap-2">
-											{#each item.skills ?? [] as skill}
+											{#each item.skills ?? [] as skill, idx (idx)}
 												<span class={chipClasses('neutral')}>{skill}</span>
 											{/each}
 										</div>

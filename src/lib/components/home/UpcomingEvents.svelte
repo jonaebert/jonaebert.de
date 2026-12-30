@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	// „Termine“ auf der Startseite: die nächsten drei Termine mit Datum im Kreis, auf Wunsch weitere.
 	import Skeleton from 'boneyard-js/svelte';
 	import '#lib/bones/index.js';
@@ -68,7 +69,7 @@
 				{#each sel.items as e, i (e.id ?? e.documentId)}
 					{#if i < 3 || showAll}
 						<a
-							href={`/calendar/${e.documentId}`}
+							href={resolve('/calendar/[calslug]', { calslug: e.documentId })}
 							class="card flex items-center gap-4 p-3 pr-5 transition-colors hover:bg-zinc-50 sm:p-4 dark:hover:bg-zinc-900/60"
 						>
 							<span

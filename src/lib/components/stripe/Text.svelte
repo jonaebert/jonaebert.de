@@ -76,14 +76,16 @@
 </script>
 
 <div class="prose max-w-none mb-6 text-zinc-800 dark:text-zinc-300">
-	{#each body as item}
+	{#each body as item, idx (idx)}
 		{#if item.type === 'paragraph'}
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- Werte aus dem CMS werden vorher maskiert (childrenToHtml) -->
 			{@html (() => {
 				const html = childrenToHtml(item);
 				return `<p class="my-3 leading-relaxed">${html}</p>`;
 			})()}
 		{:else if item.type === 'heading'}
 			<svelte:element this={`h${item.level}`} class={getHeadingClass(item.level)}>
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- Werte aus dem CMS werden vorher maskiert (childrenToHtml) -->
 				{@html (() => {
 					const html = childrenToHtml(item);
 					return `<p class="my-3 leading-relaxed">${html}</p>`;
@@ -96,7 +98,8 @@
 					? 'mb-4 my-3 list-decimal list-inside pl-4'
 					: 'mb-4 my-3 list-disc list-inside pl-4'}
 			>
-				{#each item.children as child}
+				{#each item.children as child, idx (idx)}
+					<!-- eslint-disable-next-line svelte/no-at-html-tags -- Werte aus dem CMS werden vorher maskiert (childrenToHtml) -->
 					{@html (() => {
 						const html = childrenToHtml(child);
 						return `<li class="my-3 leading-relaxed">${html}</li>`;
@@ -107,6 +110,7 @@
 			<div
 				class="my-3 relative bg-zinc-100 dark:bg-zinc-900 rounded-xl p-4 h-auto max-w-4xl overflow-auto"
 			>
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- Werte aus dem CMS werden vorher maskiert (childrenToHtml) -->
 				<pre>{@html (() => {
 						const html = childrenToHtml(item);
 						return `<code class="leading-relaxed text-sm text-zinc-800 dark:text-zinc-200 whitespace-pre">${html}</code>`;

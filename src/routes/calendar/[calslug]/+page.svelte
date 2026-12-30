@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { pageTitle } from '#lib/util/title.js';
 	import { je_cms_base_url, uri, img_alte_waage } from '#lib/store.js';
 	import { goto } from '$app/navigation';
@@ -11,7 +12,6 @@
 
 	export let data;
 	let { event, previousEvent, nextEvent } = data;
-	let sanitizedDescription: string = '';
 	$: sanitizedDescription = sanitizeHtml(String(event?.description ?? ''), {
 		allowedTags: ['b', 'i', 'em', 'strong', 'a', 'p', 'br'],
 		allowedAttributes: {
@@ -175,6 +175,7 @@
 	{:else}
 		<meta property="og:image" content={absoluteUrl('/og/default.jpg')} />
 	{/if}
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD mit maskiertem "<" -->
 	{@html jsonLd(eventLd)}
 </svelte:head>
 
@@ -289,6 +290,7 @@
 
 					{#if event.description}
 						<div class="prose prose-zinc dark:prose-invert max-w-none">
+							<!-- eslint-disable-next-line svelte/no-at-html-tags -- Beschreibung wird mit sanitize-html bereinigt -->
 							{@html sanitizedDescription}
 						</div>
 					{:else}
@@ -396,8 +398,9 @@
 		<div class="grid gap-4 pt-6 sm:pt-8 sm:grid-cols-2">
 			{#if previousEvent && previousEvent?.documentId}
 				<a
-					href={`/calendar/${previousEvent.documentId}`}
-					on:click|preventDefault={() => goto(`/calendar/${previousEvent.documentId}`)}
+					href={resolve('/calendar/[calslug]', { calslug: previousEvent.documentId })}
+					on:click|preventDefault={() =>
+						goto(resolve('/calendar/[calslug]', { calslug: previousEvent.documentId }))}
 					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
 				       bg-white dark:bg-zinc-950 p-4 sm:p-5
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
@@ -471,8 +474,9 @@
 
 			{#if nextEvent && nextEvent?.documentId}
 				<a
-					href={`/calendar/${nextEvent.documentId}`}
-					on:click|preventDefault={() => goto(`/calendar/${nextEvent.documentId}`)}
+					href={resolve('/calendar/[calslug]', { calslug: nextEvent.documentId })}
+					on:click|preventDefault={() =>
+						goto(resolve('/calendar/[calslug]', { calslug: nextEvent.documentId }))}
 					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
 				       bg-white dark:bg-zinc-950 p-4 sm:p-5
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition

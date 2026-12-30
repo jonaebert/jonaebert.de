@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import HomeHero from '#lib/components/home/HomeHero.svelte';
 	import LatestPosts from '#lib/components/home/LatestPosts.svelte';
 	import UpcomingEvents from '#lib/components/home/UpcomingEvents.svelte';
@@ -30,6 +31,7 @@
 </script>
 
 <svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD, "<" wird maskiert; kein Nutzereingabe-HTML -->
 	{@html `<script type="application/ld+json">${personLd}</${'script'}>`}
 </svelte:head>
 
@@ -61,7 +63,7 @@
 				</p>
 			</div>
 			<a
-				href="/contact"
+				href={resolve('/contact')}
 				class="btn btn-primary btn-lg sm:bg-grashalm sm:text-tanne-deep sm:hover:bg-grashalm/85"
 			>
 				Kontakt aufnehmen

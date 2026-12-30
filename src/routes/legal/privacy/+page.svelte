@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import PageHeader from '#lib/components/layout/PageHeader.svelte';
 	import { name, address, contact, uri } from '#lib/store.js';
 
@@ -93,7 +94,7 @@
 
 				<nav class="mt-4">
 					<ul class="grid gap-1.5">
-						{#each toc as item}
+						{#each toc as item, idx (idx)}
 							<li>
 								<a
 									href={`#${item.id}`}
@@ -148,7 +149,7 @@
 							{contact.mail}
 						</a>
 
-						<a class="link break-all" href="/legal/imprint">
+						<a class="link break-all" href={resolve('/legal/imprint')}>
 							{uri.url.protocol}//{uri.url.host}/legal/imprint
 						</a>
 					</div>
@@ -727,7 +728,7 @@
 				</p>
 
 				<ul class="mt-5 grid gap-3 sm:grid-cols-2">
-					{#each social as item}
+					{#each social as item, idx (idx)}
 						<li
 							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
