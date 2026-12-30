@@ -1,12 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { api } from '#lib/api/index.js';
+import { loadPortraitCopyright } from '#lib/server/portrait.js';
 
 export const load: PageServerLoad = async ({ fetch, params }) => {
 	const client = api(fetch);
 
 	return {
-		posts: client.get('/blog/posts/', { query: { limit: 1 } }),
-		events: client.get('/calendar/events/', { query: { limit: 8 } }),
+		portraitCopyright: loadPortraitCopyright(client),
 		cv: {
 			headings: {
 				main: 'Lebenslauf',

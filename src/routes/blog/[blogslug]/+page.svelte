@@ -5,7 +5,6 @@
 	import { je_cms_base_url, uri } from '#lib/store.js';
 	import { FormatDate } from '#lib/util/date.js';
 	import Image from '#lib/components/ui/Image.svelte';
-	import Copyright from '#lib/components/ui/Copyright.svelte';
 	import Renderer from '#lib/components/stripe/Renderer.svelte';
 	import { Icon } from '#lib/components/icons/index.js';
 	import SharePanel from '#lib/components/ui/SharePanel.svelte';
@@ -44,11 +43,6 @@
 
 		return rel ? (rel.startsWith('http') ? rel : je_cms_base_url + rel) : null;
 	}
-
-	/* -----------------------------
-	   Root Element (für Copyright-Portal)
-	----------------------------- */
-	let rootEl: HTMLDivElement | null = null;
 
 	/* -----------------------------
 	 * Blog type helper
@@ -102,34 +96,11 @@
 		<div
 			class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
 		>
-			{#if getCoverUrl(post?.cover, true)}
-				<div
-					class="absolute inset-0 bg-cover bg-center"
-					style="background-image: url({getCoverUrl(post.cover, true)});"
-					bind:this={rootEl}
-				>
-					{#if post?.copyright !== null}
-						<Copyright
-							copyright={[
-								{
-									enabled: true,
-									name: post.copyright.label,
-									url: post.copyright.url,
-									size: 'sm'
-								}
-							]}
-							{rootEl}
-						/>
-					{/if}
-				</div>
-				<div class="absolute inset-0 bg-zinc-950/45 dark:bg-zinc-950/55" aria-hidden="true"></div>
-			{:else}
-				<div class="absolute inset-0 bg-tanne dark:bg-zinc-900" aria-hidden="true"></div>
-				<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
-				<BubbleBackground ground="tanne" />
-			{/if}
+			<div class="absolute inset-0 bg-tanne" aria-hidden="true"></div>
+			<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
+			<BubbleBackground ground="tanne" />
 
-			<div class="relative flex min-h-[18rem] flex-col p-6 sm:p-8 gap-6">
+			<div class="relative flex min-h-[18rem] flex-col gap-6 p-6 pb-20 sm:p-8 sm:pb-20">
 				<!-- TOP ROW -->
 				<div class="flex items-start justify-between gap-4">
 					<!-- Back -->
@@ -200,6 +171,28 @@
 			<div class="grid gap-8 lg:grid-cols-12 min-w-0">
 				<!-- Left column -->
 				<div class="lg:col-span-8 min-w-0 space-y-6">
+					{#if getCoverUrl(post?.cover, true)}
+						<div
+							class="overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
+						>
+							<Image
+								src={getCoverUrl(post.cover, true) ?? ''}
+								alt={post.cover.alternativeText ?? ''}
+								classNames="w-full h-auto"
+								copyright={post?.copyright
+									? [
+											{
+												enabled: true,
+												name: post.copyright.label,
+												url: post.copyright.url,
+												size: 'md'
+											}
+										]
+									: [{ enabled: false, name: '', url: '', size: '' }]}
+							/>
+						</div>
+					{/if}
+
 					{#if post?.blocks?.length}
 						<Renderer blocks={post.blocks} />
 					{:else}

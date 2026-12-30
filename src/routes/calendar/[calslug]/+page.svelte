@@ -5,7 +5,6 @@
 	import { FormatDate } from '#lib/util/date.js';
 	import { Icon, type IconName } from '#lib/components/icons/index.js';
 	import Image from '#lib/components/ui/Image.svelte';
-	import Copyright from '#lib/components/ui/Copyright.svelte';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import sanitizeHtml from 'sanitize-html';
 
@@ -64,11 +63,6 @@
 
 		return img_alte_waage;
 	}
-
-	/* -----------------------------
-	   Root Element (für Copyright-Portal)
-	----------------------------- */
-	let rootEl: HTMLDivElement | null = null;
 
 	/* -----------------------------
 	   Status Badge
@@ -156,34 +150,11 @@
 		<div
 			class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
 		>
-			{#if event?.cover}
-				<div
-					class="absolute inset-0 bg-cover bg-center"
-					style="background-image: url({getCoverUrl(event.cover, true)});"
-					bind:this={rootEl}
-				>
-					{#if event?.copyright !== null}
-						<Copyright
-							copyright={[
-								{
-									enabled: true,
-									name: event.copyright.label,
-									url: event.copyright.url,
-									size: 'sm'
-								}
-							]}
-							{rootEl}
-						/>
-					{/if}
-				</div>
-				<div class="absolute inset-0 bg-zinc-950/45 dark:bg-zinc-950/55" aria-hidden="true"></div>
-			{:else}
-				<div class="absolute inset-0 bg-tanne dark:bg-zinc-900" aria-hidden="true"></div>
-				<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
-				<BubbleBackground ground="tanne" />
-			{/if}
+			<div class="absolute inset-0 bg-tanne" aria-hidden="true"></div>
+			<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
+			<BubbleBackground ground="tanne" />
 
-			<div class="relative z-10 flex min-h-[18rem] flex-col p-6 sm:p-8 gap-6">
+			<div class="relative z-10 flex min-h-[18rem] flex-col gap-6 p-6 pb-20 sm:p-8 sm:pb-20">
 				<div class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between">
 					<button
 						type="button"
@@ -247,7 +218,7 @@
 			<div class="grid gap-8 lg:grid-cols-12">
 				<div class="lg:col-span-8 space-y-6">
 					<!-- Event image -->
-					{#if event.cover && !event.description}
+					{#if event.cover}
 						<div
 							class="overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
 						>
