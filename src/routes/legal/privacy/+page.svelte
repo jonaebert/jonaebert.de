@@ -43,6 +43,11 @@
 			handle: '@jonaebertbs',
 			privacyUrl: 'https://www.tiktok.com/legal/page/eea/privacy-policy/en'
 		},
+		{
+			label: 'W Social',
+			handle: '@jonaebertbs.wsocial.eu',
+			privacyUrl: 'https://wsocial.eu/public/privacy-notice'
+		},
 		{ label: 'YouTube', handle: '@jonaebert', privacyUrl: 'https://policies.google.com/privacy' }
 	];
 

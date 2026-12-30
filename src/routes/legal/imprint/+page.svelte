@@ -11,6 +11,7 @@
 		{ label: 'Mastodon', handle: '@jonaebertbs@mastodon.social' },
 		{ label: 'Threads', handle: '@jonaebertbs' },
 		{ label: 'TikTok', handle: '@jonaebertbs' },
+		{ label: 'W Social', handle: '@jonaebertbs.wsocial.eu' },
 		{ label: 'YouTube', handle: '@jonaebert' }
 	];
 
@@ -114,7 +115,9 @@
 			</section>
 
 			<section id="responsible" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title section-bar">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+				<h2 class="section-title section-bar">
+					Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+				</h2>
 
 				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>

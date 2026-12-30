@@ -20,6 +20,7 @@
 			'https://www.threads.net/@jonaebertbs',
 			'https://mastodon.social/@jonaebertbs',
 			'https://bsky.app/profile/jonaebertbs.bsky.social',
+			'https://wsocial.eu/profile/jonaebertbs.wsocial.eu',
 			'https://www.youtube.com/@jonaebertbs',
 			'https://www.tiktok.com/@jonaebertbs',
 			'https://www.linkedin.com/in/jonaebert',

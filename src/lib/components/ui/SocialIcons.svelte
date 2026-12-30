@@ -18,7 +18,9 @@
 
 	type SocialLink = {
 		href: string;
-		icon: any;
+		icon?: any;
+		/** Offizielles Logo als Bild, wo es keine Schriftsymbol-Variante gibt. */
+		image?: string;
 		label: string;
 	};
 
@@ -32,6 +34,11 @@
 		},
 		{ href: 'https://mastodon.social/@jonaebertbs', icon: faMastodon, label: 'Mastodon' },
 		{ href: 'https://bsky.app/profile/jonaebertbs.bsky.social', icon: faBluesky, label: 'Bluesky' },
+		{
+			href: 'https://wsocial.eu/profile/jonaebertbs.wsocial.eu',
+			image: '/logo/wsocial.png',
+			label: 'W Social'
+		},
 		{ href: 'https://www.youtube.com/@jonaebertbs', icon: faYoutube, label: 'YouTube' },
 		{ href: 'https://www.tiktok.com/@jonaebertbs', icon: faTiktok, label: 'TikTok' },
 		{ href: 'https://www.linkedin.com/in/jonaebert', icon: faLinkedinIn, label: 'LinkedIn' },
@@ -40,8 +47,8 @@
 	];
 </script>
 
-<div class="grid grid-cols-5 gap-2 sm:gap-3">
-	{#each socialLinks as { href, icon, label }}
+<div class="grid grid-cols-6 gap-2 sm:gap-3">
+	{#each socialLinks as { href, icon, image, label }}
 		<a
 			{href}
 			target="_blank"
@@ -52,7 +59,11 @@
 				? 'bg-white/10 text-sand ring-1 ring-sand/40 hover:bg-white/20 focus-visible:ring-sand focus-visible:ring-offset-tanne'
 				: 'bg-accent text-on-accent hover:bg-accent-hover focus-visible:ring-accent'}"
 		>
-			<Fa {icon} size="lg" />
+			{#if image}
+				<img src={image} alt="" class="h-full w-full rounded-full" draggable="false" />
+			{:else}
+				<Fa {icon} size="lg" />
+			{/if}
 		</a>
 	{/each}
 </div>
