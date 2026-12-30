@@ -59,11 +59,11 @@
 				class="card-muted flex flex-col md:flex-row gap-8 items-center p-6"
 				class:md:flex-row-reverse={index % 2 === 1}
 			>
-				<div>
+				<div class="w-full md:w-1/2">
 					<Image
 						src={`${je_cms_base_url}/uploads/${bereich.bild}`}
 						srcset={coverSrcset(`${je_cms_base_url}/uploads/${bereich.bild}`)}
-						sizes="(min-width: 768px) 480px, 100vw"
+						sizes="(min-width: 768px) 50vw, 100vw"
 						alt={bereich.alt}
 						classNames="rounded-xl object-cover w-full h-64"
 					/>
