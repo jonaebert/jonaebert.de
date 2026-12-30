@@ -23,7 +23,7 @@ export async function GET() {
 	let posts: Post[] = [];
 
 	try {
-		const postsRes = await fetch(`${apiBaseUrl()}/blog/posts/?limit=8`);
+		const postsRes = await fetch(`${apiBaseUrl()}/blog/posts/?limit=100`);
 
 		if (postsRes.ok) {
 			posts = await postsRes.json();
@@ -60,21 +60,12 @@ const sitemap = (
 	posts: Post[],
 	events: CalendarEvent[]
 ) => `<?xml version="1.0" encoding="UTF-8" ?>
-<urlset
-    xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"
-    xmlns:news="https://www.google.com/schemas/sitemap-news/0.9"
-    xmlns:xhtml="https://www.w3.org/1999/xhtml"
-    xmlns:mobile="https://www.google.com/schemas/sitemap-mobile/1.0"
-    xmlns:image="https://www.google.com/schemas/sitemap-image/1.1"
-    xmlns:video="https://www.google.com/schemas/sitemap-video/1.1"
->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     ${pages_10
 			.map(
 				(page) => `
                 <url>
                     <loc>${site}/${page}</loc>
-                    <changefreq>daily</changefreq>
-                    <priority>1.00</priority>
                 </url>
             `
 			)
@@ -84,8 +75,6 @@ const sitemap = (
 				(page) => `
                 <url>
                     <loc>${site}/${page}</loc>
-                    <changefreq>daily</changefreq>
-                    <priority>0.80</priority>
                 </url>
             `
 			)
@@ -95,9 +84,7 @@ const sitemap = (
 				(post) => `
                 <url>
                     <loc>${site}/blog/${post.documentId}</loc>
-                    <changefreq>weekly</changefreq>
                     <lastmod>${post.updatedAt}</lastmod>
-                    <priority>0.50</priority>
                 </url>
             `
 			)
@@ -107,9 +94,7 @@ const sitemap = (
 				(event) => `
                 <url>
                     <loc>${site}/calendar/${event.documentId}</loc>
-                    <changefreq>weekly</changefreq>
                     <lastmod>${event.updatedAt}</lastmod>
-                    <priority>0.50</priority>
                 </url>
             `
 			)

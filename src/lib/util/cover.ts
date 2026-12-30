@@ -24,3 +24,13 @@ export const COVER_SIZES = '(min-width: 1024px) 800px, 100vw';
 
 /** Breite der kleinen Vorschaubilder (Vorheriger/Nächster) in Pixeln. */
 export const THUMB_SIZES = '64px';
+
+/**
+ * Adresse des Titelbilds für Vorschauen (og:image): bei CMS-Originalen die 1200 Pixel breite
+ * WebP-Fassung vom Proxy, sonst unverändert. Passt zur Open-Graph-Größe 1200 x 630.
+ */
+export function ogImageSrc(src: string | null | undefined): string | undefined {
+	if (!src) return undefined;
+	const srcset = coverSrcset(src);
+	return srcset ? `${src.split('?')[0]}?w=1200` : src;
+}

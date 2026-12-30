@@ -6,7 +6,8 @@
 	import { je_cms_base_url, uri } from '#lib/store.js';
 	import { FormatDate } from '#lib/util/date.js';
 	import Image from '#lib/components/ui/Image.svelte';
-	import { coverSrcset, COVER_SIZES, THUMB_SIZES } from '#lib/util/cover.js';
+	import { coverSrcset, COVER_SIZES, THUMB_SIZES, ogImageSrc } from '#lib/util/cover.js';
+	import { postDescription } from '#lib/util/description.js';
 	import Renderer from '#lib/components/stripe/Renderer.svelte';
 	import type { Author, Media } from '#lib/api/models.js';
 	import { Icon, type IconName } from '#lib/components/icons/index.js';
@@ -53,12 +54,13 @@
 	function jsonLd(obj: unknown): string {
 		return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</${'script'}>`;
 	}
+	$: description = postDescription(post);
 	$: articleLd = {
 		'@context': 'https://schema.org',
 		'@type': 'Article',
 		headline: post?.title,
-		description: post?.description ?? undefined,
-		image: absoluteUrl(getCoverUrl(post?.cover, false)),
+		description,
+		image: ogImageSrc(absoluteUrl(getCoverUrl(post?.cover, false))),
 		datePublished: post?.publishedAt ?? post?.createdAt,
 		dateModified: post?.updatedAt,
 		mainEntityOfPage: uri.url.href,
@@ -105,11 +107,13 @@
 <svelte:head>
 	<title>{pageTitle(post?.title)}</title>
 	<link rel="canonical" href={uri.url.href} />
+	<meta name="description" content={description} />
+	<meta property="og:description" content={description} />
 	<meta property="og:title" content={post?.title} />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={uri.url.href} />
 	{#if post?.cover}
-		<meta property="og:image" content={absoluteUrl(getCoverUrl(post.cover, false))} />
+		<meta property="og:image" content={ogImageSrc(absoluteUrl(getCoverUrl(post.cover, false)))} />
 	{:else}
 		<meta property="og:image" content={absoluteUrl('/og/default.jpg')} />
 	{/if}

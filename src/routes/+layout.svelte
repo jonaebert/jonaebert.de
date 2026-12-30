@@ -28,6 +28,10 @@
 	const path = $derived(page.url.pathname);
 	const description = $derived(routeDescriptions[path] ?? defaultDescription);
 	// Blog- und Terminseiten setzen Canonical und Vorschau selbst
+	// Beiträge und Termine setzen auch ihre eigene Beschreibung (außer auf der Fehlerseite)
+	const ownDescription = $derived(
+		(path.startsWith('/blog/') || path.startsWith('/calendar/')) && page.status < 400
+	);
 	const isStatic = $derived(path === '/' || path in routeTitles);
 	const canonical = $derived(`${page.url.origin}${path}`);
 	// Theme Toggle
@@ -49,10 +53,12 @@
 
 <svelte:head>
 	<title>{pageTitleText}</title>
-	<meta name="description" content={description} />
+	{#if !ownDescription}
+		<meta name="description" content={description} />
+		<meta property="og:description" content={description} />
+	{/if}
 	<meta property="og:site_name" content="Jona Ebert" />
 	<meta property="og:locale" content="de_DE" />
-	<meta property="og:description" content={description} />
 	<meta name="twitter:card" content="summary_large_image" />
 	{#if isStatic}
 		<meta property="og:image" content="{page.url.origin}/og/default.jpg" />

@@ -6,7 +6,8 @@
 	import { FormatDate } from '#lib/util/date.js';
 	import { Icon, type IconName } from '#lib/components/icons/index.js';
 	import Image from '#lib/components/ui/Image.svelte';
-	import { coverSrcset, COVER_SIZES, THUMB_SIZES } from '#lib/util/cover.js';
+	import { coverSrcset, COVER_SIZES, THUMB_SIZES, ogImageSrc } from '#lib/util/cover.js';
+	import { eventDescription } from '#lib/util/description.js';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import sanitizeHtml from 'sanitize-html';
 	import type { Media } from '#lib/api/models.js';
@@ -56,10 +57,12 @@
 	function jsonLd(obj: unknown): string {
 		return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</${'script'}>`;
 	}
+	$: description = eventDescription(data.event);
 	$: eventLd = {
 		'@context': 'https://schema.org',
 		'@type': 'Event',
 		name: data.event.subject,
+		description,
 		startDate: data.event.start,
 		endDate: data.event.end,
 		eventStatus:
@@ -68,7 +71,7 @@
 				: 'https://schema.org/EventScheduled',
 		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
 		location: data.event.location ? { '@type': 'Place', name: data.event.location } : undefined,
-		image: absoluteUrl(event.cover ? getCoverUrl(event.cover, false) : null),
+		image: ogImageSrc(absoluteUrl(event.cover ? getCoverUrl(event.cover, false) : null)),
 		url: uri.url.href,
 		organizer: { '@type': 'Person', name: 'Jona Ebert' }
 	};
@@ -168,11 +171,13 @@
 <svelte:head>
 	<title>{pageTitle(event.subject)}</title>
 	<link rel="canonical" href={uri.url.href} />
+	<meta name="description" content={description} />
+	<meta property="og:description" content={description} />
 	<meta property="og:title" content={event.subject} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={uri.url.href} />
 	{#if event.cover}
-		<meta property="og:image" content={absoluteUrl(getCoverUrl(event.cover, false))} />
+		<meta property="og:image" content={ogImageSrc(absoluteUrl(getCoverUrl(event.cover, false)))} />
 	{:else}
 		<meta property="og:image" content={absoluteUrl('/og/default.jpg')} />
 	{/if}

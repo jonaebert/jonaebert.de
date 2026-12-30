@@ -1,13 +1,16 @@
-import { name, pronouns, tagline } from '#lib/store.js';
+import { name, pronouns } from '#lib/store.js';
+
+/** Zusatz im Titel der Startseite (mit Ortsangabe für die Suche; die Kopfzeile bleibt "Grüne Politik vor Ort.") */
+const homeSubtitle = 'Grüne Politik in Braunschweig';
 
 /**
  * Einheitliches Format für Seitentitel:
- * - Startseite:  "Jona Ebert (they/them) – Grüne Politik vor Ort."
+ * - Startseite:  "Jona Ebert (they/them) – Grüne Politik in Braunschweig"
  * - Unterseiten: "<Seite> – Jona Ebert (they/them)"
  */
 export function pageTitle(title?: string | null): string {
 	const base = `${name} (${pronouns})`;
-	return title ? `${title} – ${base}` : `${base} – ${tagline}`;
+	return title ? `${title} – ${base}` : `${base} – ${homeSubtitle}`;
 }
 
 /** Titel der statischen Seiten (Pfad → Seitenname) */
