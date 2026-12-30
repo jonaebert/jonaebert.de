@@ -231,16 +231,16 @@
 								{@const vd = valDate(item?.start, item?.end)}
 
 								<li class="flex gap-3 sm:gap-4">
-									<!-- Faden: Grashalm-Linie verbindet die Logos der Stationen -->
+									<!-- Faden: gestrichelte Linie in Klee verbindet die Logos der Stationen -->
 									<div class="relative w-11 shrink-0">
 										{#if i < list.length - 1}
 											<span
-												class="absolute top-11 -bottom-3 left-1/2 w-0.5 -translate-x-1/2 bg-grashalm"
+												class="absolute top-11 -bottom-3 left-1/2 w-0 -translate-x-1/2 border-l-2 border-dashed border-klee"
 												aria-hidden="true"
 											></span>
 										{/if}
 										<div
-											class="relative grid size-11 place-items-center overflow-hidden rounded-full border-2 border-grashalm bg-white dark:bg-zinc-900"
+											class="relative grid size-11 place-items-center overflow-hidden rounded-full border border-zinc-200/70 bg-white dark:border-zinc-800/70 dark:bg-zinc-900"
 										>
 											{#if item.link}
 												<a
