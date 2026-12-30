@@ -356,8 +356,10 @@
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Zum Schutz vor Angriffen ist am Proxy zusätzlich CrowdSec eingebunden. Es liest diese
-					Protokolle und prüft eingehende Anfragen anhand der IP-Adresse. Gesperrte IP-Adressen
-					werden in einer eigenen Datenbank auf dem Server gespeichert.
+					Protokolle und prüft eingehende Anfragen anhand der IP-Adresse. Bei auffälligen Zugriffen
+					wird die IP-Adresse für einige Stunden gesperrt. Die zugehörigen Alarme mit IP-Adresse
+					liegen in einer Datenbank auf einem weiteren eigenen Server. Dort bleibt eine begrenzte
+					Anzahl von Alarmen (5.000) erhalten, danach wird der jeweils älteste gelöscht.
 				</p>
 
 				<div class="mt-6 grid gap-4 sm:grid-cols-2">
