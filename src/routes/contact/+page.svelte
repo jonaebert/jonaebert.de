@@ -255,7 +255,7 @@
 								value="true"
 								bind:checked={barrierChecked}
 								{disabled}
-								class="h-5 w-5 shrink-0 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 accent-accent focus:outline-none focus:ring-2 ring-accent/40"
+								class="h-6 w-6 shrink-0 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 accent-accent focus:outline-none focus:ring-2 ring-accent/40"
 							/>
 							<span class="text-sm text-zinc-800 dark:text-zinc-200">
 								Ich möchte eine Barriere melden.
@@ -270,7 +270,7 @@
 								value="true"
 								required
 								{disabled}
-								class="h-5 w-5 shrink-0 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 accent-accent focus:outline-none focus:ring-2 ring-accent/40"
+								class="h-6 w-6 shrink-0 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 accent-accent focus:outline-none focus:ring-2 ring-accent/40"
 							/>
 							<span class="text-sm text-zinc-800 dark:text-zinc-200">
 								Ich bin mit der
