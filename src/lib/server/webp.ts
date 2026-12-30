@@ -1,4 +1,8 @@
 import sharp from 'sharp';
+import { COVER_WIDTHS } from '#lib/util/cover.js';
+
+// Erlaubte Breiten für verkleinerte Fassungen (Abruf mit ?w=…).
+export const WIDTHS = COVER_WIDTHS;
 
 // Wandelt Bilder aus dem CMS in WebP um. Grund: AVIF wird nicht überall angezeigt,
 // z. B. nicht auf iPhones im Blockierungsmodus. WebP und SVG bleiben, wie sie sind.
@@ -44,13 +48,15 @@ function store(key: string, entry: Entry) {
 	}
 }
 
-async function encode(source: Uint8Array): Promise<Uint8Array<ArrayBuffer>> {
+async function encode(source: Uint8Array, width?: number): Promise<Uint8Array<ArrayBuffer>> {
 	const image = sharp(source, { animated: true });
 	const { format } = await image.metadata();
 	// PNG und GIF sind meist Grafiken mit Text, deshalb verlustfrei.
 	const lossless = format === 'png' || format === 'gif';
+	// Kleinere Fassung für schmale Bildschirme, Bilder werden nie vergrößert.
 	const out = await image
 		.autoOrient()
+		.resize(width ? { width, withoutEnlargement: true } : {})
 		.webp(lossless ? { lossless: true } : { quality: 82 })
 		.toBuffer();
 	return new Uint8Array(out);
@@ -79,7 +85,7 @@ async function readLimited(response: Response): Promise<Uint8Array<ArrayBuffer> 
 	return new Uint8Array(await new Blob(chunks).arrayBuffer());
 }
 
-async function load(key: string, target: URL): Promise<WebpImage | null> {
+async function load(key: string, target: URL, width?: number): Promise<WebpImage | null> {
 	const upstream = await fetch(target, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
 	if (!upstream.ok) await upstream.body?.cancel();
 	const source = upstream.ok ? await readLimited(upstream) : null;
@@ -98,7 +104,7 @@ async function load(key: string, target: URL): Promise<WebpImage | null> {
 		return known;
 	}
 
-	const data = await encode(source).catch((e) => {
+	const data = await encode(source, width).catch((e) => {
 		// Das Original wurde ersetzt, die alte Fassung stimmt also nicht mehr. Ist nur das
 		// CMS nicht erreichbar, schlägt schon fetch fehl und die alte Fassung bleibt.
 		remove(key);
@@ -106,7 +112,7 @@ async function load(key: string, target: URL): Promise<WebpImage | null> {
 	});
 	const entry = {
 		data,
-		etag: `"${sourceHash}-webp"`,
+		etag: `"${sourceHash}-webp${width ? `-w${width}` : ''}"`,
 		sourceHash,
 		freshUntil
 	};
@@ -115,10 +121,11 @@ async function load(key: string, target: URL): Promise<WebpImage | null> {
 }
 
 /** Liefert das Bild als WebP oder null, wenn das Original ausgeliefert werden soll. */
-export async function getWebp(target: URL): Promise<WebpImage | null> {
-	// Ohne Query, sonst ließe sich der Cache mit beliebigen Parametern füllen.
+export async function getWebp(target: URL, width?: number): Promise<WebpImage | null> {
+	// Ohne Query, sonst ließe sich der Cache mit beliebigen Parametern füllen. Die Breite
+	// kommt nur aus einer festen Liste (siehe WIDTHS), es gibt also wenige Varianten.
 	const source = new URL(target.pathname, target.origin);
-	const key = source.href;
+	const key = width ? `${source.href}?w=${width}` : source.href;
 
 	const hit = cache.get(key);
 	if (hit) {
@@ -130,7 +137,7 @@ export async function getWebp(target: URL): Promise<WebpImage | null> {
 	let job = pending.get(key);
 	if (!job) {
 		job = queue
-			.then(() => load(key, source))
+			.then(() => load(key, source, width))
 			.catch((e) => {
 				console.warn(`WebP-Umwandlung fehlgeschlagen: ${source.pathname}`, e);
 				return null;

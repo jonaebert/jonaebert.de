@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { je_cms_base_url } from '#lib/store.js';
 	import Image from '#lib/components/ui/Image.svelte';
+	import { coverSrcset } from '#lib/util/cover.js';
 
 	export let file: any;
 
@@ -17,6 +18,10 @@
 	<div class="relative h-auto max-w-lg overflow-hidden rounded-xl">
 		<Image
 			src={getMediaURL(file) ?? ''}
+			srcset={coverSrcset(getMediaURL(file))}
+			sizes="(min-width: 512px) 512px, 100vw"
+			loading="lazy"
+			decoding="async"
 			alt={file?.alternativeText}
 			classNames="h-auto max-w-lg rounded-xl object-cover"
 			copyright={[]}
