@@ -54,7 +54,7 @@
 </script>
 
 <section id="events" aria-labelledby="events-title">
-	<h2 id="events-title" class="section-title">Termine</h2>
+	<h2 id="events-title" class="section-title section-bar">Termine</h2>
 
 	<Skeleton name="home-events" {loading}>
 		<div class="mt-5 grid gap-3">
