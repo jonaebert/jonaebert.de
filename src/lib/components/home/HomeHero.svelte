@@ -102,7 +102,7 @@
 			</div>
 
 			<div class="mt-6 w-fit text-white">
-				<SocialIcons />
+				<SocialIcons onTanne />
 			</div>
 		</div>
 	</div>

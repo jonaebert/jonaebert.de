@@ -8,7 +8,8 @@
 		faLinkedinIn,
 		faMastodon,
 		faBluesky,
-		faFacebookF
+		faFacebookF,
+		faGithub
 	} from '@fortawesome/free-brands-svg-icons'; // For new Icons: https://fontawesome.com/search
 	import { faRss } from '@fortawesome/free-solid-svg-icons';
 
@@ -34,6 +35,7 @@
 		{ href: 'https://www.youtube.com/@jonaebertbs', icon: faYoutube, label: 'YouTube' },
 		{ href: 'https://www.tiktok.com/@jonaebertbs', icon: faTiktok, label: 'TikTok' },
 		{ href: 'https://www.linkedin.com/in/jonaebert', icon: faLinkedinIn, label: 'LinkedIn' },
+		{ href: 'https://github.com/jonaebert', icon: faGithub, label: 'GitHub' },
 		{ href: '/rss.xml', icon: faRss, label: 'RSS Feed' }
 	];
 </script>
