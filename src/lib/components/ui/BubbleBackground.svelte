@@ -36,17 +36,25 @@
 	aria-hidden={ariaHidden}
 >
 	{#if ground === 'tanne'}
-		<!-- Höhenlinien: Ringe um die Mittelpunkte der Eck-Kreise, laufen durch die ganze Fläche -->
-		<div class="ring ring-accent rg-1"></div>
-		<div class="ring ring-accent rg-2"></div>
-		<div class="ring ring-accent rg-3"></div>
-		<div class="ring ring-accent rg-4"></div>
-		<div class="ring ring-highlight rg-1"></div>
-		<div class="ring ring-highlight rg-2"></div>
-		<div class="ring ring-highlight rg-3"></div>
-		<div class="ring ring-dark rg-1"></div>
-		<div class="ring ring-dark rg-2"></div>
-		<div class="ring ring-dark rg-3"></div>
+		<!-- Höhenlinien: Signatur auf allen Tanne-Flächen, laufen hinter Text und Kreisen -->
+		<svg
+			class="absolute inset-0 h-full w-full text-white/15"
+			viewBox="0 0 400 400"
+			preserveAspectRatio="xMidYMid slice"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="0.8"
+			aria-hidden="true"
+		>
+			<ellipse cx="300" cy="120" rx="40" ry="26" />
+			<ellipse cx="300" cy="120" rx="80" ry="54" />
+			<ellipse cx="300" cy="120" rx="125" ry="86" />
+			<ellipse cx="300" cy="120" rx="175" ry="120" />
+			<ellipse cx="300" cy="120" rx="230" ry="160" />
+			<ellipse cx="60" cy="330" rx="36" ry="30" />
+			<ellipse cx="60" cy="330" rx="80" ry="66" />
+			<ellipse cx="60" cy="330" rx="130" ry="104" />
+		</svg>
 	{/if}
 	<div class="bubble bubble-highlight"></div>
 	<div class="bubble bubble-accent"></div>
@@ -97,81 +105,15 @@
 		background: var(--klee);
 	}
 
-	/* Höhenlinien (nur auf Tanne): dünne Ringe in Weiß, konzentrisch um die Eck-Kreise */
-	.ring {
-		position: absolute;
-		border-radius: 9999px;
-		border: 1px solid rgb(255 255 255 / 0.13);
-		--ring-step: 14cqmin;
-	}
-	.ring-accent {
-		bottom: 0;
-		right: 0;
-		translate: 50% 50%;
-	}
-	.ring-highlight {
-		top: 0;
-		right: 0;
-		translate: 50% -50%;
-	}
-	.ring-dark {
-		bottom: 0;
-		left: 0;
-		translate: -50% 50%;
-	}
-	.ring-accent.rg-1 {
-		width: calc(var(--bubble-accent-size) + var(--ring-step) * 1.2);
-		height: calc(var(--bubble-accent-size) + var(--ring-step) * 1.2);
-	}
-	.ring-accent.rg-2 {
-		width: calc(var(--bubble-accent-size) + var(--ring-step) * 2.6);
-		height: calc(var(--bubble-accent-size) + var(--ring-step) * 2.6);
-	}
-	.ring-accent.rg-3 {
-		width: calc(var(--bubble-accent-size) + var(--ring-step) * 4.4);
-		height: calc(var(--bubble-accent-size) + var(--ring-step) * 4.4);
-	}
-	.ring-accent.rg-4 {
-		width: calc(var(--bubble-accent-size) + var(--ring-step) * 6.6);
-		height: calc(var(--bubble-accent-size) + var(--ring-step) * 6.6);
-	}
-	.ring-highlight.rg-1 {
-		width: calc(var(--bubble-highlight-size) + var(--ring-step) * 0.9);
-		height: calc(var(--bubble-highlight-size) + var(--ring-step) * 0.9);
-	}
-	.ring-highlight.rg-2 {
-		width: calc(var(--bubble-highlight-size) + var(--ring-step) * 2);
-		height: calc(var(--bubble-highlight-size) + var(--ring-step) * 2);
-	}
-	.ring-highlight.rg-3 {
-		width: calc(var(--bubble-highlight-size) + var(--ring-step) * 3.4);
-		height: calc(var(--bubble-highlight-size) + var(--ring-step) * 3.4);
-	}
-	.ring-dark.rg-1 {
-		width: calc(var(--bubble-dark-size) + var(--ring-step) * 1);
-		height: calc(var(--bubble-dark-size) + var(--ring-step) * 1);
-	}
-	.ring-dark.rg-2 {
-		width: calc(var(--bubble-dark-size) + var(--ring-step) * 2.2);
-		height: calc(var(--bubble-dark-size) + var(--ring-step) * 2.2);
-	}
-	.ring-dark.rg-3 {
-		width: calc(var(--bubble-dark-size) + var(--ring-step) * 3.6);
-		height: calc(var(--bubble-dark-size) + var(--ring-step) * 3.6);
-	}
-
 	/* Schmale Rahmen: unter 240px nur der große Kreis, unter 160px keiner */
 	@container (max-width: 239.98px) or (max-height: 239.98px) {
 		.bubble-highlight,
-		.bubble-dark,
-		.ring-highlight,
-		.ring-dark {
+		.bubble-dark {
 			display: none;
 		}
 	}
 	@container (max-width: 159.98px) or (max-height: 159.98px) {
-		.bubble-accent,
-		.ring-accent {
+		.bubble-accent {
 			display: none;
 		}
 	}

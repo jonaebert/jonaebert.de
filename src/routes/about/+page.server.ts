@@ -48,13 +48,13 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 					{
 						title:
 							'Fraktionsvorsitzende:r der Fraktion BÜNDNIS 90/DIE GRÜNEN im Stadtbezirksrat Nördliche Schunter-/Okeraue (322)',
-						company: 'Stadt Braunschweig',
+						company: 'BÜNDNIS 90/DIE GRÜNEN Braunschweig',
 						start: '2026-11',
 						end: '',
 						description: [],
 						skills: [],
 						image: 'logo_gruene.svg',
-						link: 'https://braunschweig.de'
+						link: 'https://gruenebs.de/'
 					},
 					{
 						title:

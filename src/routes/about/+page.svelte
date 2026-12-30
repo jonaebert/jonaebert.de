@@ -4,7 +4,6 @@
 	import Image from '#lib/components/ui/Image.svelte';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import BezirksKarte from '#lib/components/home/BezirksKarte.svelte';
-	import Wahlbereiche from '#lib/components/ui/Wahlbereiche.svelte';
 
 	export let data;
 	const { portraitCopyright } = data;
@@ -181,10 +180,7 @@
 
 	<div class="card p-4 sm:p-6 lg:p-8">
 		<p class="eyebrow">Kommunalpolitik</p>
-		<div class="mt-3 max-w-2xl">
-			<Wahlbereiche />
-		</div>
-		<h3 class="subsection-title mt-8" id="bezirke-title">Meine Bezirke</h3>
+		<h3 class="subsection-title mt-3" id="bezirke-title">Meine Bezirke</h3>
 		<div class="mt-3 max-w-3xl">
 			<BezirksKarte />
 		</div>
@@ -231,12 +227,19 @@
 						{@const list = items[section.key] ?? []}
 
 						<ul class="mt-3 grid gap-3">
-							{#each list as item}
+							{#each list as item, i}
 								{@const vd = valDate(item?.start, item?.end)}
 
 								<li
-									class="flex gap-4 rounded-2xl border border-zinc-200/70 bg-white p-4 sm:p-5 dark:border-zinc-800/70 dark:bg-zinc-900/35"
+									class="relative flex gap-4 rounded-2xl border border-zinc-200/70 bg-white p-4 sm:p-5 dark:border-zinc-800/70 dark:bg-zinc-900/35"
 								>
+									<!-- Faden: verbindet die Stationen; läuft vom Logo bis zum nächsten Eintrag -->
+									{#if i < list.length - 1}
+										<span
+											class="absolute top-[calc(1rem+2.75rem)] -bottom-3 left-[calc(1rem+1.375rem)] w-px bg-zinc-200 sm:top-[calc(1.25rem+2.75rem)] sm:left-[calc(1.25rem+1.375rem)] dark:bg-zinc-800"
+											aria-hidden="true"
+										></span>
+									{/if}
 									<div
 										class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-zinc-200/70 bg-zinc-50 dark:border-zinc-800/70 dark:bg-zinc-900"
 									>
