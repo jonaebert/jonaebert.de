@@ -5,9 +5,10 @@
 	import '#lib/bones/index.js';
 	import { onDestroy, onMount } from 'svelte';
 	import { FormatDate } from '#lib/util/date.js';
+	import type { EventWithCopyright } from '#lib/api/models.js';
 	import { isThenable } from '#lib/util/pending.js';
 
-	export let events: any[] | Promise<any[]>;
+	export let events: EventWithCopyright[] | Promise<EventWithCopyright[]>;
 
 	let loading = isThenable(events);
 	let showAll = false;
@@ -28,25 +29,30 @@
 			);
 	}
 
-	const endOf = (e: any) =>
-		e.end ? new Date(e.end) : new Date(new Date(e.start).getTime() + 90 * 60 * 1000);
+	const endOf = (e: EventWithCopyright) =>
+		e.end ? new Date(e.end) : new Date(new Date(e.start as string).getTime() + 90 * 60 * 1000);
 
 	// Kommende Termine zuerst (aufsteigend); gibt es keine, die jüngsten vergangenen.
-	function pick(list: any[], now: Date) {
+	function pick(list: EventWithCopyright[], now: Date) {
 		const valid = list.filter(
 			(e) => e?.start && e.state !== 'cancelled' && e.state !== 'tentative'
 		);
 		const upcoming = valid
 			.filter((e) => endOf(e) >= now)
-			.sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
+			.sort(
+				(a, b) => new Date(a.start as string).getTime() - new Date(b.start as string).getTime()
+			);
 		if (upcoming.length) return { items: upcoming, upcoming: true };
 		return {
-			items: valid.sort((a, b) => new Date(b.start).getTime() - new Date(a.start).getTime()),
+			items: valid.sort(
+				(a, b) => new Date(b.start as string).getTime() - new Date(a.start as string).getTime()
+			),
 			upcoming: false
 		};
 	}
 
-	const live = (e: any, now: Date) => new Date(e.start) <= now && now <= endOf(e);
+	const live = (e: EventWithCopyright, now: Date) =>
+		new Date(e.start as string) <= now && now <= endOf(e);
 	const circle = [
 		'bg-grashalm text-tanne-deep',
 		'bg-klee text-white',
@@ -69,16 +75,16 @@
 				{#each sel.items as e, i (e.id ?? e.documentId)}
 					{#if i < 3 || showAll}
 						<a
-							href={resolve('/calendar/[calslug]', { calslug: e.documentId })}
+							href={resolve('/calendar/[calslug]', { calslug: e.documentId! })}
 							class="card flex items-center gap-4 p-3 pr-5 transition-colors hover:bg-zinc-50 sm:p-4 dark:hover:bg-zinc-900/60"
 						>
 							<span
 								class={`flex size-16 shrink-0 flex-col items-center justify-center rounded-full leading-none ${circle[i % 3]}`}
 								aria-hidden="true"
 							>
-								<span class="text-2xl font-extrabold">{new Date(e.start).getDate()}</span>
+								<span class="text-2xl font-extrabold">{new Date(e.start as string).getDate()}</span>
 								<span class="mt-0.5 text-xs font-semibold uppercase">
-									{new Date(e.start)
+									{new Date(e.start as string)
 										.toLocaleDateString('de-DE', { month: 'short' })
 										.replace('.', '')}
 								</span>

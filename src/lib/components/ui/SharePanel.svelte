@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { IconDefinition } from '@fortawesome/free-brands-svg-icons';
 	import Fa from 'svelte-fa';
 	import {
 		faThreads,
@@ -15,7 +16,7 @@
 
 	type ShareItem = {
 		label: string;
-		icon: any;
+		icon: IconDefinition;
 		href: string;
 		mode: 'share' | 'profile';
 	};

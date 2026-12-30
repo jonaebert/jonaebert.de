@@ -1,5 +1,20 @@
 <script lang="ts">
-	export let body: any[];
+	// Rich-Text-Knoten aus dem CMS (Strapi-Blocks)
+	type RichNode = {
+		type?: string;
+		text?: string;
+		url?: string;
+		target?: string;
+		bold?: boolean;
+		italic?: boolean;
+		underline?: boolean;
+		strikethrough?: boolean;
+		level?: number;
+		format?: string;
+		children?: RichNode[];
+	};
+
+	export let body: RichNode[];
 
 	function escapeHtml(html: string): string {
 		return html
@@ -28,9 +43,9 @@
 	}
 
 	// Alle Werte aus dem CMS werden maskiert, das Ergebnis geht in {@html}.
-	function childrenToHtml(item: any): string {
+	function childrenToHtml(item: RichNode): string {
 		return (item.children ?? [])
-			.map((child: any) => {
+			.map((child) => {
 				// Formatierungen anwenden
 				const classes: string[] = [];
 				if (child.bold) classes.push('font-bold');
@@ -62,8 +77,8 @@
 			.join('');
 	}
 
-	function getHeadingClass(level: number): string {
-		const classes: any = {
+	function getHeadingClass(level: number | undefined): string {
+		const classes: Record<number, string> = {
 			1: 'text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
 			2: 'text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
 			3: 'text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
@@ -71,7 +86,7 @@
 			5: 'text-base font-semibold text-zinc-900 dark:text-zinc-100',
 			6: 'text-base font-medium text-zinc-900 dark:text-zinc-100'
 		};
-		return classes[level] || '';
+		return classes[level ?? 0] || '';
 	}
 </script>
 

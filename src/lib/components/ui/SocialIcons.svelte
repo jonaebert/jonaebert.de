@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { IconDefinition } from '@fortawesome/free-brands-svg-icons';
 	import Fa from 'svelte-fa';
 	import {
 		faInstagram,
@@ -22,7 +23,7 @@
 
 	type SocialLink = {
 		href: string;
-		icon?: any;
+		icon?: IconDefinition;
 		/** Einfarbiges Zeichen als SVG-Pfad (viewBox 15 7 46 40), wo Font Awesome kein Symbol hat. */
 		glyph?: string;
 		label: string;
@@ -70,7 +71,7 @@
 					<path d={glyph} />
 				</svg>
 			{:else}
-				<Fa {icon} size="lg" />
+				<Fa icon={icon!} size="lg" />
 			{/if}
 		</a>
 	{/each}

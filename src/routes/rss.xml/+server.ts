@@ -1,10 +1,11 @@
 import type { RequestHandler } from './$types';
 import { name, pronouns } from '#lib/store.js';
 import { apiBaseUrl } from '#lib/server/env.js';
+import type { Post } from '#lib/api/models.js';
 
 async function fetchPosts() {
 	// Fetch posts
-	let posts = [];
+	let posts: Post[] = [];
 
 	try {
 		const postsRes = await fetch(`${apiBaseUrl()}/blog/posts/?limit=24`);
@@ -29,8 +30,8 @@ export const GET: RequestHandler = async ({ url }) => {
 	const baseUrl = `${url.protocol}//${url.host}`;
 
 	const itemsXml = posts
-		.map((post: any) => {
-			const pubDate = new Date(post.createdAt).toUTCString();
+		.map((post) => {
+			const pubDate = new Date(post.createdAt as string).toUTCString();
 			return `    <item>
       <title>${post.title}</title>
       <link>${baseUrl}/blog/${post.documentId}</link>

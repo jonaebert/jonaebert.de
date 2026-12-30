@@ -8,6 +8,7 @@
 	import Image from '#lib/components/ui/Image.svelte';
 	import { coverSrcset, COVER_SIZES, THUMB_SIZES } from '#lib/util/cover.js';
 	import Renderer from '#lib/components/stripe/Renderer.svelte';
+	import type { Author, Media } from '#lib/api/models.js';
 	import { Icon, type IconName } from '#lib/components/icons/index.js';
 	import SharePanel from '#lib/components/ui/SharePanel.svelte';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
@@ -24,7 +25,7 @@
 	/* -----------------------------
 	   Cover URL
 	----------------------------- */
-	function getCoverUrl(cover: any, highresolution: boolean): string | null {
+	function getCoverUrl(cover: Media | null | undefined, highresolution: boolean): string | null {
 		if (!cover) return null;
 
 		// SVG direkt
@@ -76,7 +77,7 @@
 	/* -----------------------------
 	 * Get author avatar
 	----------------------------- */
-	function authorAvatarUrl(author: any): string | null {
+	function authorAvatarUrl(author: Author | null | undefined): string | null {
 		const avatar = author?.avatar;
 		if (!avatar) return null;
 

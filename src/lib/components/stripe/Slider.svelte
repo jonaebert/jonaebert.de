@@ -1,14 +1,15 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 	import { je_cms_base_url } from '#lib/store.js';
+	import type { Media } from '#lib/api/models.js';
 	import Image from '#lib/components/ui/Image.svelte';
 	import Icon from '#lib/components/icons/Icon.svelte';
 	import { coverSrcset } from '#lib/util/cover.js';
 
-	export let files: any[];
+	export let files: Media[];
 
 	// Helper to get the correct media URL (handling SVGs and different formats)
-	function getMediaURL(media: any) {
+	function getMediaURL(media: Media) {
 		if ((media.ext === '.svg' || media.ext === '.avif') && media.url) {
 			return je_cms_base_url + media?.url;
 		} else if (media?.formats?.large?.url) {

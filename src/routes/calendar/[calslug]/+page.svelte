@@ -9,6 +9,7 @@
 	import { coverSrcset, COVER_SIZES, THUMB_SIZES } from '#lib/util/cover.js';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import sanitizeHtml from 'sanitize-html';
+	import type { Media } from '#lib/api/models.js';
 
 	export let data;
 	let { event, previousEvent, nextEvent } = data;
@@ -75,7 +76,7 @@
 	/* -----------------------------
 	   Cover Bild
 	----------------------------- */
-	function getCoverUrl(cover: any, highresolution: boolean): string {
+	function getCoverUrl(cover: Media | null | undefined, highresolution: boolean): string {
 		if (!cover) return img_alte_waage;
 
 		if ((cover.ext === '.svg' || cover.ext === '.avif') && cover.url)

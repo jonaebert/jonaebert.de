@@ -12,7 +12,19 @@
 
 	const props = data?.cv;
 	const headings = props?.headings;
-	const items = props?.items as Record<string, any[]> | undefined;
+	type CvItem = {
+		title?: string;
+		company?: string;
+		start?: string;
+		end?: string;
+		description?: string[];
+		skills?: string[];
+		link?: string;
+		image?: string;
+		category?: string;
+		subcategories?: { title?: string; skills?: string[] }[];
+	};
+	const items = props?.items as Record<string, CvItem[]> | undefined;
 	const now = new Date();
 	const nowYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
 

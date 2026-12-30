@@ -21,13 +21,13 @@
 
 	let formEl: HTMLFormElement | null = null;
 
-	let response: any;
+	let response: { error?: string } | undefined;
 	let submitting = 0; // 0 idle, 1 sending, 2 sent, 3 error
 	$: disabled = submitting === 1 || submitting === 2;
 	$: messageMax = barrierChecked ? CONTACT_LIMITS.messageBarrier : CONTACT_LIMITS.message;
 	let messageText: string = '';
 
-	let formError: any = 'Keine Fehlermeldung vorhanden!';
+	let formError: unknown = 'Keine Fehlermeldung vorhanden!';
 
 	// Send form data
 	let successTimer1: ReturnType<typeof setTimeout>;
@@ -86,11 +86,11 @@
 			}, 8000);
 			turnstileRef?.reset();
 			turnstileToken = '';
-		} catch (error: any) {
+		} catch (error) {
 			console.error('Error when sending the message:', error);
 			formError = error;
 			submitting = 3;
-			response = { error: error?.message ?? String(error) };
+			response = { error: (error as { message?: string } | null)?.message ?? String(error) };
 			turnstileRef?.reset();
 			turnstileToken = '';
 		}
