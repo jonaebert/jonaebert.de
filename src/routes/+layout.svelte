@@ -11,11 +11,14 @@
 	import { applyTheme, getStoredTheme } from '#lib/util/theme.js';
 
 	// Initialisierung Variablen
-	import { uri } from '#lib/store.js';
+	import { page } from '$app/state';
 	import { pageTitle, routeTitles } from '#lib/util/title.js';
 
-	// Seiten-Titel dynamisch setzen (einheitliches Format, siehe #lib/util/title)
-	$: pageTitleText = pageTitle(routeTitles[uri.url.pathname]);
+	let { children } = $props();
+
+	// Seiten-Titel dynamisch setzen (einheitliches Format, siehe #lib/util/title). $derived
+	// folgt dem Seitenwechsel, ein "$:" mit importiertem Objekt würde nur einmal laufen.
+	const pageTitleText = $derived(pageTitle(routeTitles[page.url.pathname]));
 	// Theme Toggle
 	onMount(() => {
 		const storedTheme = getStoredTheme();
@@ -40,7 +43,7 @@
 <div class="min-h-dvh bg-sand text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
 	<Header />
 	<main class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
-		<slot />
+		{@render children()}
 	</main>
 	<Footer />
 </div>
