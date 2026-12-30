@@ -1,0 +1,67 @@
+name: Checks
+
+# Prüft jeden Pull Request gegen production: Formatierung, ESLint, Typen und Build.
+# Die Jobs sind einzeln benannt, damit sie bei Bedarf einzeln als Pflicht-Check
+# in der Branch-Regel für production eingetragen werden können.
+
+on:
+  pull_request:
+    branches: [production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Nur öffentlich lesbare Adresse; wird für die generierten API-Typen gebraucht.
+  JE_API_BASE_URL: https://jonaebert.de/api/
+  # Platzhalter: der Build liest diese Werte erst zur Laufzeit.
+  JE_CMS_BASE_URL: https://jonaebert.de/cms
+  JE_N8N_CONTACT_URL: https://example.invalid/
+  JE_TURNSTILE_SITE_KEY: placeholder
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  typecheck:
+    name: Typprüfung
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run gen:api
+      - run: npm run check
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run gen:api
+      - run: npm run build

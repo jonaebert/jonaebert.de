@@ -3,3 +3,9 @@ pnpm-lock.yaml
 package-lock.json
 yarn.lock
 src/lib/data/stadtbezirke.ts
+# von npm und dem Release-Workflow geschrieben (Einrückung)
+package.json
+# von boneyard erzeugt
+src/lib/bones/
+# bewusst nicht formatiert (lange Rechtstexte); nur absichtlich ändern
+src/routes/legal/privacy/+page.svelte
