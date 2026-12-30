@@ -632,12 +632,13 @@
 					<h3 class="subsection-title">Angaben zu dem von uns genutzten Drittanbieter</h3>
 					<p class="mt-2 text-zinc-700 dark:text-zinc-300">
 						Das Kontaktformular übermittelt Daten an eine selbstgehostete Instanz von n8n bei
-						Hetzner. Von dort werden sie per E-Mail über IONOS an unser Postfach weitergeleitet.
-						n8n speichert erfolgreich weitergeleitete Nachrichten nicht. Nur wenn die Weiterleitung
-						fehlschlägt, bleibt der Durchlauf samt Formulardaten zur Fehlerbehebung in der Regel
-						etwa 14 Tage gespeichert. Die erhaltenen Nachrichten verbleiben in unserem Postfach, solange
-						sie für die Bearbeitung und mögliche Rückfragen erforderlich sind, und werden danach oder
-						auf Ihren Wunsch hin gelöscht.
+						Hetzner. Von dort werden sie per E-Mail über IONOS an unser Postfach weitergeleitet und
+						dort in einem eigenen Ordner gespeichert. In diesem Ordner werden Nachrichten nach 12
+						Monaten automatisch gelöscht. Weiteren Schriftwechsel bewahren wir auf, solange er für
+						die Bearbeitung und mögliche Rückfragen erforderlich ist, und löschen ihn danach oder
+						auf Ihren Wunsch hin. n8n speichert erfolgreich weitergeleitete Nachrichten nicht. Nur
+						wenn die Weiterleitung fehlschlägt, bleibt der Durchlauf samt Formulardaten zur
+						Fehlerbehebung in der Regel etwa 14 Tage gespeichert.
 					</p>
 
 					<div class="mt-3">
