@@ -3,6 +3,7 @@
 	import LatestPosts from '#lib/components/home/LatestPosts.svelte';
 	import UpcomingEvents from '#lib/components/home/UpcomingEvents.svelte';
 	import BezirksKarte from '#lib/components/home/BezirksKarte.svelte';
+	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 
 	export let data;
 	const { posts, events, portraitCopyright } = data;
@@ -23,14 +24,24 @@
 	</section>
 
 	<section
-		class="card-muted flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+		class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-white p-6 text-zinc-900 sm:border-0 sm:bg-tanne sm:p-8 sm:text-sand dark:border-zinc-800/70 dark:bg-zinc-950 dark:text-zinc-100 sm:dark:bg-tanne sm:dark:text-sand"
 	>
-		<div>
-			<h2 class="section-title">Sprechen Sie mich an</h2>
-			<p class="mt-1 text-zinc-600 dark:text-zinc-400">
-				Ich habe ein offenes Ohr für Ihre Anliegen.
-			</p>
+		<BubbleBackground className="hidden sm:block" ground="tanne" />
+		<div class="relative flex flex-col items-start gap-4 sm:max-w-[65%]">
+			<div>
+				<h2 class="text-xl font-semibold tracking-tight sm:text-2xl sm:text-white">
+					Sprechen Sie mich an
+				</h2>
+				<p class="mt-1 text-zinc-600 sm:text-sand/90 dark:text-zinc-400">
+					Ich habe ein offenes Ohr für Ihre Anliegen.
+				</p>
+			</div>
+			<a
+				href="/contact"
+				class="btn btn-primary btn-lg sm:bg-grashalm sm:text-tanne sm:hover:bg-white"
+			>
+				Kontakt aufnehmen
+			</a>
 		</div>
-		<a href="/contact" class="btn btn-primary btn-lg">Kontakt aufnehmen</a>
 	</section>
 </div>

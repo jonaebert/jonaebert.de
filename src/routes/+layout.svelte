@@ -37,7 +37,7 @@
 	<title>{pageTitleText}</title>
 </svelte:head>
 
-<div class="min-h-dvh bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+<div class="min-h-dvh bg-sand text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
 	<Header />
 	<main class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
 		<slot />
