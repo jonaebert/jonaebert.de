@@ -79,7 +79,7 @@
 				: 'https://schema.org/EventScheduled',
 		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
 		location: data.event.location ? { '@type': 'Place', name: data.event.location } : undefined,
-		image: metaImage(event.cover),
+		image: metaImage(event.cover) ?? absoluteUrl('/og/default.jpg'),
 		url: uri.url.href,
 		organizer: { '@type': 'Person', name: 'Jona Ebert' }
 	};
