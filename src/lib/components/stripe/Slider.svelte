@@ -3,6 +3,7 @@
 	import { je_cms_base_url } from '#lib/store.js';
 	import Image from '#lib/components/ui/Image.svelte';
 	import Icon from '#lib/components/icons/Icon.svelte';
+	import { coverSrcset } from '#lib/util/cover.js';
 
 	export let files: any[];
 
@@ -100,6 +101,8 @@
 					<div class="shrink-0 w-full h-full overflow-hidden">
 						<Image
 							src={getMediaURL(img) ?? ''}
+							srcset={coverSrcset(img?.url ? je_cms_base_url + img.url : undefined)}
+							sizes="(min-width: 512px) 512px, 100vw"
 							alt={img?.alternativeText}
 							classNames="h-full w-full object-cover"
 							loading={i === 0 ? undefined : 'lazy'}

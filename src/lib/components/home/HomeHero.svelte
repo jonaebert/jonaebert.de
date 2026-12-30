@@ -6,6 +6,7 @@
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import Image from '#lib/components/ui/Image.svelte';
+	import { coverSrcset } from '#lib/util/cover.js';
 
 	export let portraitCopyright: Promise<{ label: string; url: string | null } | null> | null = null;
 </script>
@@ -26,6 +27,8 @@
 			>
 				<Image
 					src={`${je_cms_base_url}/uploads/Jona_Hoch_29e9ec7fc4.avif`}
+					srcset={coverSrcset(`${je_cms_base_url}/uploads/Jona_Hoch_29e9ec7fc4.avif`)}
+					sizes="(min-width: 1024px) 240px, (min-width: 640px) 144px, 112px"
 					alt="Portrait von {name}"
 					classNames="size-full object-cover object-[50%_15%]"
 					loading="eager"
