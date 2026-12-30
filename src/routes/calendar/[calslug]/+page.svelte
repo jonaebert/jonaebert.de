@@ -60,6 +60,10 @@
 		name: data.event.subject,
 		startDate: data.event.start,
 		endDate: data.event.end,
+		eventStatus:
+			data.event.state === 'cancelled'
+				? 'https://schema.org/EventCancelled'
+				: 'https://schema.org/EventScheduled',
 		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
 		location: data.event.location ? { '@type': 'Place', name: data.event.location } : undefined,
 		image: absoluteUrl(event.cover ? getCoverUrl(event.cover, false) : null),
