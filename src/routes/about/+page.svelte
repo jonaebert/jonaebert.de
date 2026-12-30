@@ -230,43 +230,45 @@
 							{#each list as item, i}
 								{@const vd = valDate(item?.start, item?.end)}
 
-								<li
-									class="relative flex gap-4 rounded-2xl border border-zinc-200/70 bg-white p-4 sm:p-5 dark:border-zinc-800/70 dark:bg-zinc-900/35"
-								>
-									<!-- Faden: verbindet die Stationen; läuft vom Logo bis zum nächsten Eintrag -->
-									{#if i < list.length - 1}
-										<span
-											class="absolute top-[calc(1rem+2.75rem)] -bottom-3 left-[calc(1rem+1.375rem)] w-px bg-zinc-200 sm:top-[calc(1.25rem+2.75rem)] sm:left-[calc(1.25rem+1.375rem)] dark:bg-zinc-800"
-											aria-hidden="true"
-										></span>
-									{/if}
-									<div
-										class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-zinc-200/70 bg-zinc-50 dark:border-zinc-800/70 dark:bg-zinc-900"
-									>
-										{#if item.link}
-											<a
-												href={item.link}
-												target="_blank"
-												rel="noreferrer"
-												class="grid h-full w-full place-items-center"
-												aria-label={`${item.company} (öffnet in neuem Tab)`}
-											>
+								<li class="flex gap-3 sm:gap-4">
+									<!-- Faden: Grashalm-Linie verbindet die Logos der Stationen -->
+									<div class="relative w-11 shrink-0">
+										{#if i < list.length - 1}
+											<span
+												class="absolute top-11 -bottom-3 left-1/2 w-0.5 -translate-x-1/2 bg-grashalm"
+												aria-hidden="true"
+											></span>
+										{/if}
+										<div
+											class="relative grid size-11 place-items-center overflow-hidden rounded-full border-2 border-grashalm bg-white dark:bg-zinc-900"
+										>
+											{#if item.link}
+												<a
+													href={item.link}
+													target="_blank"
+													rel="noreferrer"
+													class="grid h-full w-full place-items-center"
+													aria-label={`${item.company} (öffnet in neuem Tab)`}
+												>
+													<Image
+														classNames="h-8 w-8 rounded-full"
+														src={`/about_logos/${item.image}`}
+														alt={`Logo von ${item.company}`}
+													/>
+												</a>
+											{:else}
 												<Image
 													classNames="h-8 w-8 rounded-full"
 													src={`/about_logos/${item.image}`}
 													alt={`Logo von ${item.company}`}
 												/>
-											</a>
-										{:else}
-											<Image
-												classNames="h-8 w-8 rounded-full"
-												src={`/about_logos/${item.image}`}
-												alt={`Logo von ${item.company}`}
-											/>
-										{/if}
+											{/if}
+										</div>
 									</div>
 
-									<div class="min-w-0 flex-1">
+									<div
+										class="min-w-0 flex-1 rounded-2xl border border-zinc-200/70 bg-white p-4 sm:p-5 dark:border-zinc-800/70 dark:bg-zinc-900/35"
+									>
 										<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
 											<div class="min-w-0">
 												<div class="font-semibold text-zinc-950 dark:text-zinc-100">

@@ -14,7 +14,7 @@
 		{ href: 'https://gruenebs.de/', label: 'GRÜNE Braunschweig' },
 		{
 			href: 'https://gruene-braunschweig-ratsfraktion.de/',
-			label: 'GRÜNE Ratsfraktion Braunschweig'
+			label: 'Ratsgruppe BÜNDNIS 90/DIE GRÜNEN – Volt – Die PARTEI'
 		},
 		{ href: 'https://gj-braunschweig.de/', label: 'GRÜNE JUGEND Braunschweig' }
 	];

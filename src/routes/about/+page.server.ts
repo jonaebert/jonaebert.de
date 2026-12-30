@@ -47,7 +47,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 					},
 					{
 						title:
-							'Fraktionsvorsitzende:r der Fraktion BÜNDNIS 90/DIE GRÜNEN im Stadtbezirksrat Nördliche Schunter-/Okeraue (322)',
+							'Fraktionsvorsitzende*r der Fraktion BÜNDNIS 90/DIE GRÜNEN im Stadtbezirksrat Nördliche Schunter-/Okeraue (322)',
 						company: 'BÜNDNIS 90/DIE GRÜNEN Braunschweig',
 						start: '2026-11',
 						end: '',
@@ -58,7 +58,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 					},
 					{
 						title:
-							'Bürger:inmitglied im Umwelt- und Grünflächenausschuss des Rates der Stadt Braunschweig',
+							'Bürger*inmitglied im Umwelt- und Grünflächenausschuss des Rates der Stadt Braunschweig',
 						company: 'Stadt Braunschweig',
 						start: '2025-04',
 						end: '2026-11',
