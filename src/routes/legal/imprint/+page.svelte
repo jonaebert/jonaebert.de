@@ -38,7 +38,7 @@
 			<details class="card w-full min-w-0 p-4 lg:open" open>
 				<summary class="cursor-pointer select-none list-none">
 					<div>
-						<p class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+						<p class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 							Impressum
 						</p>
 						<p class="mt-0.5 font-semibold text-zinc-950 dark:text-zinc-50">Inhalt</p>
@@ -83,32 +83,32 @@
 					<div
 						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
-						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+						<dt class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 							Telefax
-						</div>
-						<div class="mt-1 text-zinc-900 dark:text-zinc-100">{contact.fax}</div>
+						</dt>
+						<dd class="mt-1 text-zinc-900 dark:text-zinc-100">{contact.fax}</dd>
 					</div>
 
 					<div
 						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
-						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Web</div>
-						<div class="mt-1">
+						<dt class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">Web</dt>
+						<dd class="mt-1">
 							<a class="link break-all" href={contact.web} rel="me noopener noreferrer">
 								{uri.url.protocol}//{uri.url.host}{contact.web}
 							</a>
-						</div>
+						</dd>
 					</div>
 
 					<div
 						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:col-span-2"
 					>
-						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Mail</div>
-						<div class="mt-1">
+						<dt class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">Mail</dt>
+						<dd class="mt-1">
 							<a class="link" href={`mailto:${contact.mail}`}>
 								{contact.mail}
 							</a>
-						</div>
+						</dd>
 					</div>
 				</dl>
 			</section>
@@ -164,7 +164,7 @@
 						<li
 							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
-							<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+							<div class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 								{s.label}
 							</div>
 							<div class="mt-1 font-medium text-zinc-950 dark:text-zinc-50">{s.handle}</div>
