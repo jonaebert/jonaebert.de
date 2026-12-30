@@ -35,8 +35,6 @@
 			<a href="/" class="group flex items-center gap-2 min-w-0" on:click={closeMobile}>
 				<img
 					src="/logo/favicon/favicon-96x96.png"
-					srcset="/logo/favicon/favicon-96x96.png 96w, /logo/favicon/favicon-256x256.png 256w"
-					sizes="36px"
 					width="36"
 					height="36"
 					alt=""
