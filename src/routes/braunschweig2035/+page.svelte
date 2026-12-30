@@ -38,7 +38,9 @@
 						Bis 2035 soll Braunschweig klimaneutral werden – mit sozialem Ausgleich und innovativen
 						Lösungen für die Bereiche Energie, Verkehr und Bauen.
 					</p>
-					<a href="/braunschweig2035/climate" class="link font-medium">Mehr erfahren</a>
+					<a href="/braunschweig2035/climate" class="link inline-block py-1 font-medium">
+						Mehr erfahren
+					</a>
 				</div>
 
 				<!-- Thema 2 -->
@@ -53,7 +55,9 @@
 						Entsiegelung vorantreiben, Grünflächen erhalten und lebendige Nachbarschaften für alle
 						Generationen fördern. Für eine klimaresiliente Stadt, in der alle gut leben können!
 					</p>
-					<a href="/braunschweig2035/quartiere" class="link font-medium">Mehr erfahren</a>
+					<a href="/braunschweig2035/quartiere" class="link inline-block py-1 font-medium">
+						Mehr erfahren
+					</a>
 				</div>
 
 				<!-- Thema 3 -->
@@ -68,7 +72,9 @@
 						Sichere Rad- und Fußwege, ein attraktiver ÖPNV und mehr Verkehrsberuhigung sind wichtig,
 						damit sich alle gut und sicher in der Stadt fortbewegen können.
 					</p>
-					<a href="/braunschweig2035/mobilitaet" class="link font-medium">Mehr erfahren</a>
+					<a href="/braunschweig2035/mobilitaet" class="link inline-block py-1 font-medium">
+						Mehr erfahren
+					</a>
 				</div>
 			</div>
 		</div>

@@ -44,6 +44,27 @@
 		return rel ? (rel.startsWith('http') ? rel : je_cms_base_url + rel) : null;
 	}
 
+	function absoluteUrl(u: string | null | undefined): string | undefined {
+		if (!u) return undefined;
+		return u.startsWith('http') ? u : uri.url.origin + u;
+	}
+
+	// Strukturierte Daten (Schema.org Article)
+	function jsonLd(obj: unknown): string {
+		return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</${'script'}>`;
+	}
+	$: articleLd = {
+		'@context': 'https://schema.org',
+		'@type': 'Article',
+		headline: post?.title,
+		description: post?.description ?? undefined,
+		image: absoluteUrl(getCoverUrl(post?.cover, false)),
+		datePublished: post?.publishedAt ?? post?.createdAt,
+		dateModified: post?.updatedAt,
+		mainEntityOfPage: uri.url.href,
+		author: { '@type': 'Person', name: post?.author?.name ?? 'Jona Ebert' }
+	};
+
 	/* -----------------------------
 	 * Blog type helper
 	----------------------------- */
@@ -85,9 +106,14 @@
 	<title>{pageTitle(post?.title)}</title>
 	<link rel="canonical" href={uri.url.href} />
 	<meta property="og:title" content={post?.title} />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content={uri.url.href} />
 	{#if post?.cover}
-		<meta property="og:image" content={getCoverUrl(post.cover, false) ?? undefined} />
+		<meta property="og:image" content={absoluteUrl(getCoverUrl(post.cover, false))} />
+	{:else}
+		<meta property="og:image" content={absoluteUrl('/og/default.jpg')} />
 	{/if}
+	{@html jsonLd(articleLd)}
 </svelte:head>
 
 <section>
@@ -216,13 +242,13 @@
 						<dl class="mt-3 space-y-3 text-sm">
 							{#if post?.updatedAt}
 								<div class="flex items-start justify-between gap-4">
-									<div class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
+									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
 										<Icon name="clock" classes="h-4 w-4" />
 										<span>Zuletzt aktualisiert</span>
-									</div>
-									<div class="text-right text-zinc-900 dark:text-zinc-100">
+									</dt>
+									<dd class="text-right text-zinc-900 dark:text-zinc-100">
 										{FormatDate(post.updatedAt, 'date')}
-									</div>
+									</dd>
 								</div>
 							{/if}
 						</dl>
@@ -247,7 +273,7 @@
 					<div class="grid min-w-0 grid-cols-[auto_auto_1fr] items-center gap-3">
 						<Icon
 							name="arrow-left"
-							classes="h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400
+							classes="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400
 						         group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition"
 						/>
 
@@ -286,7 +312,7 @@
 						{/if}
 
 						<div class="min-w-0">
-							<div class="text-xs text-zinc-500 dark:text-zinc-400">Vorheriger Beitrag</div>
+							<div class="text-xs text-zinc-600 dark:text-zinc-400">Vorheriger Beitrag</div>
 
 							<div
 								class="mt-1 font-semibold text-zinc-900 dark:text-zinc-100
@@ -351,7 +377,7 @@
 						{/if}
 
 						<div class="min-w-0">
-							<div class="text-xs text-zinc-500 dark:text-zinc-400">Nächster Beitrag</div>
+							<div class="text-xs text-zinc-600 dark:text-zinc-400">Nächster Beitrag</div>
 
 							<div
 								class="mt-1 font-semibold text-zinc-900 dark:text-zinc-100
@@ -368,7 +394,7 @@
 
 						<Icon
 							name="arrow-right"
-							classes="h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400
+							classes="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400
 						         group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition"
 						/>
 					</div>

@@ -77,7 +77,7 @@
 							href={`/blog/${post.documentId}`}
 							class="card group block p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
 						>
-							<div class="text-xs text-zinc-500 dark:text-zinc-400">
+							<div class="text-xs text-zinc-600 dark:text-zinc-400">
 								{label(post.type)} · {FormatDate(post.createdAt, 'date')}
 							</div>
 							<h3 class="card-title mt-2 line-clamp-2">{post.title}</h3>

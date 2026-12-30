@@ -68,10 +68,10 @@
 								<span>Rechtliches</span>
 							</div>
 
-							<nav class="mt-4 flex flex-col gap-3">
+							<nav class="mt-3 flex flex-col">
 								{#each legalLinks as item}
 									<a
-										class="text-sm text-sand/80 transition hover:text-white hover:underline underline-offset-4"
+										class="block py-1.5 text-sm text-sand/80 transition hover:text-white hover:underline underline-offset-4"
 										href={item.href}
 									>
 										{item.label}
@@ -86,10 +86,10 @@
 								<span>Empfehlungen</span>
 							</div>
 
-							<nav class="mt-4 flex flex-col gap-3">
+							<nav class="mt-3 flex flex-col">
 								{#each recLinks as item}
 									<a
-										class="text-sm text-sand/80 transition hover:text-white hover:underline underline-offset-4"
+										class="block py-1.5 text-sm text-sand/80 transition hover:text-white hover:underline underline-offset-4"
 										href={item.href}
 										target="_blank"
 										rel="noopener noreferrer"

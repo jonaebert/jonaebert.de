@@ -21,3 +21,28 @@ export const routeTitles: Record<string, string> = {
 	'/legal/imprint': 'Impressum',
 	'/legal/privacy': 'Datenschutzerklärung'
 };
+
+/** Standard-Beschreibung für Suchmaschinen und Vorschauen */
+export const defaultDescription = 'Jona Ebert (they/them): Grüne Politik vor Ort in Braunschweig.';
+
+/** Beschreibungen der statischen Seiten (Pfad → Text, je Seite eigener Wortlaut) */
+export const routeDescriptions: Record<string, string> = {
+	'/': 'Jona Ebert (they/them), Rat und Stadtbezirksrat in Braunschweig: aktuelle Beiträge, Termine und die eigenen Stadtbezirke. Grüne Politik vor Ort.',
+	'/about':
+		'Über Jona Ebert (they/them): Ämter, Werdegang und Schwerpunkte in der Braunschweiger Kommunalpolitik.',
+	'/contact':
+		'Kontakt zu Jona Ebert (they/them): Nachricht an Rat und Stadtbezirksrat in Braunschweig.',
+	'/braunschweig2035':
+		'Braunschweig 2035: Ideen für ein klimaneutrales, lebenswertes und gut vernetztes Braunschweig.',
+	'/braunschweig2035/climate':
+		'Klimaneutrales Braunschweig: Ziele und Vorschläge für Braunschweig 2035.',
+	'/braunschweig2035/quartiere':
+		'Lebenswerte Quartiere in Braunschweig: Vorschläge für Braunschweig 2035.',
+	'/braunschweig2035/mobilitaet':
+		'Moderne Mobilität in Braunschweig: Vorschläge für Braunschweig 2035.',
+	'/legal/imprint': 'Impressum von jonaebert.de.',
+	'/legal/privacy': 'Datenschutzerklärung von jonaebert.de.'
+};
+
+/** Seiten, die ihre Canonical-Adresse selbst setzen */
+export const ownCanonical = new Set(['/contact', '/legal/imprint', '/legal/privacy']);
