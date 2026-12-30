@@ -14,7 +14,7 @@ export function pageTitle(title?: string | null): string {
 export const routeTitles: Record<string, string> = {
 	'/about': 'Über mich',
 	'/contact': 'Kontakt',
-	'/braunschweig2035': 'Braunschweig 2035',
+	'/braunschweig2035': 'Braunschweig 2035: Grüne Ideen für die Stadt',
 	'/braunschweig2035/climate': 'Klimaneutrales Braunschweig – Braunschweig 2035',
 	'/braunschweig2035/quartiere': 'Lebenswerte Quartiere – Braunschweig 2035',
 	'/braunschweig2035/mobilitaet': 'Moderne Mobilität – Braunschweig 2035',
@@ -33,7 +33,7 @@ export const routeDescriptions: Record<string, string> = {
 	'/contact':
 		'Kontakt zu Jona Ebert (they/them): Nachricht an Rat und Stadtbezirksrat in Braunschweig.',
 	'/braunschweig2035':
-		'Braunschweig 2035: Ideen für ein klimaneutrales, lebenswertes und gut vernetztes Braunschweig.',
+		'Wie wird Braunschweig bis 2035 klimaneutral und lebenswert? Grüne Ideen von Jona Ebert (they/them) für Klima, Quartiere und Mobilität.',
 	'/braunschweig2035/climate':
 		'Klimaneutrales Braunschweig: Ziele und Vorschläge für Braunschweig 2035.',
 	'/braunschweig2035/quartiere':
