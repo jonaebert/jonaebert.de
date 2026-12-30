@@ -33,7 +33,21 @@ export async function GET() {
 		console.error('Error fetching posts:', error);
 	}
 
-	const body = sitemap(pages_10, pages_08, posts);
+	let events: any[] = [];
+
+	try {
+		const eventsRes = await fetch(`${apiBaseUrl()}/calendar/events/?limit=50`);
+
+		if (eventsRes.ok) {
+			events = await eventsRes.json();
+		} else {
+			console.error('Error fetching events:', eventsRes.statusText);
+		}
+	} catch (error) {
+		console.error('Error fetching events:', error);
+	}
+
+	const body = sitemap(pages_10, pages_08, posts, events);
 	const response = new Response(body);
 	response.headers.set('Cache-Control', 'max-age=0, s-maxage=3600');
 	response.headers.set('Content-Type', 'application/xml');
@@ -42,7 +56,8 @@ export async function GET() {
 const sitemap = (
 	pages_10: string[],
 	pages_08: string[],
-	posts: any[]
+	posts: any[],
+	events: any[]
 ) => `<?xml version="1.0" encoding="UTF-8" ?>
 <urlset
     xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"
@@ -81,6 +96,18 @@ const sitemap = (
                     <loc>${site}/blog/${post.documentId}</loc>
                     <changefreq>weekly</changefreq>
                     <lastmod>${post.updatedAt}</lastmod>
+                    <priority>0.50</priority>
+                </url>
+            `
+			)
+			.join('')}
+    ${events
+			.map(
+				(event) => `
+                <url>
+                    <loc>${site}/calendar/${event.documentId}</loc>
+                    <changefreq>weekly</changefreq>
+                    <lastmod>${event.updatedAt}</lastmod>
                     <priority>0.50</priority>
                 </url>
             `

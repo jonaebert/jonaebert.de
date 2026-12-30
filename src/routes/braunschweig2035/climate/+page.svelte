@@ -15,7 +15,7 @@
 		{
 			titel: 'Energieeffizienz in Gebäuden',
 			beschreibung:
-				'Ich setze mich für eine Sanierungsoffensive ein, um den Energieverbrauch in öffentlichen und privaten Gebäuden zu reduzieren. Die Stadt Braunschweig soll Eigentümer:innen mit Beratungsangeboten dabei unterstützen, ihre Häuser klimafreundlich zu modernisieren. Die „Grüne Hausnummer” stellt einen zusätzlichen Anreiz für besonders energieeffiziente Gebäude dar.',
+				'Ich setze mich für eine Sanierungsoffensive ein, um den Energieverbrauch in öffentlichen und privaten Gebäuden zu reduzieren. Die Stadt Braunschweig soll Eigentümer*innen mit Beratungsangeboten dabei unterstützen, ihre Häuser klimafreundlich zu modernisieren. Die „Grüne Hausnummer” stellt einen zusätzlichen Anreiz für besonders energieeffiziente Gebäude dar.',
 			bild: 'Energieeffizienz_in_Gebaeuden_51225f9678.png',
 			alt: 'Reihenhaus mit Weinreben an der Außenwand',
 			zustaendigkeit: 'rat'
