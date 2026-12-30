@@ -57,7 +57,8 @@
 	function metaImage(cover: Media | null | undefined): string | undefined {
 		if (!cover) return undefined;
 		if (!cover.url) return absoluteUrl(getCoverUrl(cover, false));
-		return absoluteUrl(ogImageSrc(je_cms_base_url + cover.url));
+		const src = cover.url.startsWith('http') ? cover.url : je_cms_base_url + cover.url;
+		return absoluteUrl(ogImageSrc(src));
 	}
 
 	// Strukturierte Daten (Schema.org Event)
