@@ -47,7 +47,7 @@
 
 	const live = (e: any, now: Date) => new Date(e.start) <= now && now <= endOf(e);
 	const circle = [
-		'bg-grashalm text-tanne',
+		'bg-grashalm text-tanne-deep',
 		'bg-klee text-white',
 		'bg-[var(--bubble-highlight)] text-tanne'
 	];

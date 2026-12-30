@@ -242,7 +242,7 @@
 								>
 									<span>
 										{FormatDate(event.start, 'date')}
-										<span class="text-zinc-500 dark:text-zinc-400">
+										<span class="text-zinc-600 dark:text-zinc-400">
 											· {FormatDate(event.start, 'time')}
 											{#if event.end}
 												{#if sameDay(event.start, event.end)}
@@ -255,7 +255,7 @@
 									</span>
 
 									{#if event.location}
-										<span class="text-zinc-500 dark:text-zinc-400 truncate">
+										<span class="text-zinc-600 dark:text-zinc-400 truncate">
 											· {event.location}
 										</span>
 									{/if}
@@ -276,7 +276,7 @@
 		<div class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-6">
 			<div class="flex items-start gap-3">
 				<!-- Optional Icon -->
-				<div class="mt-0.5 text-zinc-500 dark:text-zinc-400">
+				<div class="mt-0.5 text-zinc-600 dark:text-zinc-400">
 					<Icon name="info" />
 				</div>
 
@@ -308,7 +308,7 @@
 					</div>
 
 					<!-- Social Hinweis -->
-					<div class="mt-4 text-xs text-zinc-500 dark:text-zinc-400">
+					<div class="mt-4 text-xs text-zinc-600 dark:text-zinc-400">
 						Aktuelle Termine findest du ggf. auch über meine Social-Media-Kanäle.
 					</div>
 
@@ -319,7 +319,7 @@
 
 					<!-- Optional Debug -->
 					{#if import.meta.env.DEV}
-						<div class="mt-4 text-xs text-zinc-500/80 dark:text-zinc-400/80 break-all">
+						<div class="mt-4 text-xs text-zinc-600 dark:text-zinc-400 break-all">
 							{String(err)}
 						</div>
 					{/if}

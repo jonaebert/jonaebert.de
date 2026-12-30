@@ -248,19 +248,19 @@
 													target="_blank"
 													rel="noreferrer"
 													class="grid h-full w-full place-items-center"
-													aria-label={`${item.company} (öffnet in neuem Tab)`}
+													aria-label={`${item.company ?? item.title} (öffnet in neuem Tab)`}
 												>
 													<Image
 														classNames="h-8 w-8 rounded-full"
 														src={`/about_logos/${item.image}`}
-														alt={`Logo von ${item.company}`}
+														alt={`Logo von ${item.company ?? item.title}`}
 													/>
 												</a>
 											{:else}
 												<Image
 													classNames="h-8 w-8 rounded-full"
 													src={`/about_logos/${item.image}`}
-													alt={`Logo von ${item.company}`}
+													alt={`Logo von ${item.company ?? item.title}`}
 												/>
 											{/if}
 										</div>
@@ -275,7 +275,7 @@
 													{item.title}
 												</div>
 												<div class="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-													{#if item.link}
+													{#if item.link && item.company}
 														<a
 															href={item.link}
 															target="_blank"

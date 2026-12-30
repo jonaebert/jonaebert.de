@@ -12,13 +12,24 @@
 
 	// Initialisierung Variablen
 	import { page } from '$app/state';
-	import { pageTitle, routeTitles } from '#lib/util/title.js';
+	import {
+		defaultDescription,
+		ownCanonical,
+		pageTitle,
+		routeDescriptions,
+		routeTitles
+	} from '#lib/util/title.js';
 
 	let { children } = $props();
 
 	// Seiten-Titel dynamisch setzen (einheitliches Format, siehe #lib/util/title). $derived
 	// folgt dem Seitenwechsel, ein "$:" mit importiertem Objekt würde nur einmal laufen.
 	const pageTitleText = $derived(pageTitle(routeTitles[page.url.pathname]));
+	const path = $derived(page.url.pathname);
+	const description = $derived(routeDescriptions[path] ?? defaultDescription);
+	// Blog- und Terminseiten setzen Canonical und Vorschau selbst
+	const isStatic = $derived(path === '/' || path in routeTitles);
+	const canonical = $derived(`${page.url.origin}${path}`);
 	// Theme Toggle
 	onMount(() => {
 		const storedTheme = getStoredTheme();
@@ -38,11 +49,30 @@
 
 <svelte:head>
 	<title>{pageTitleText}</title>
+	<meta name="description" content={description} />
+	<meta property="og:site_name" content="Jona Ebert" />
+	<meta property="og:locale" content="de_DE" />
+	<meta property="og:description" content={description} />
+	<meta name="twitter:card" content="summary" />
+	{#if isStatic}
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={pageTitleText} />
+		<meta property="og:url" content={canonical} />
+		{#if !ownCanonical.has(path)}
+			<link rel="canonical" href={canonical} />
+		{/if}
+	{/if}
 </svelte:head>
 
 <div class="min-h-dvh bg-sand text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+	<a
+		href="#main"
+		class="sr-only rounded-xl bg-tanne px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 dark:bg-accent dark:text-on-accent"
+	>
+		Zum Inhalt springen
+	</a>
 	<Header />
-	<main class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
+	<main id="main" tabindex="-1" class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
 		{@render children()}
 	</main>
 	<Footer />

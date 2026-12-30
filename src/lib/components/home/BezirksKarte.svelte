@@ -126,7 +126,7 @@
 	<div class="grid gap-3 lg:col-span-5">
 		<div class="card p-5" aria-live="polite">
 			{#if info}
-				<p class="text-xs tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+				<p class="text-xs tracking-wide text-zinc-600 uppercase dark:text-zinc-400">
 					{info.gremium}
 				</p>
 				<h3 class="subsection-title mt-1">Stadtbezirk {info.num} · {nameOf(info.num)}</h3>
@@ -154,7 +154,7 @@
 			</li>
 		</ul>
 
-		<p class="text-xs text-zinc-500 dark:text-zinc-400">
+		<p class="text-xs text-zinc-600 dark:text-zinc-400">
 			Datenquelle:
 			<a
 				class="link"

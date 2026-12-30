@@ -44,7 +44,6 @@
 				<a
 					href={`/blog/${post.documentId}`}
 					class="group block rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 overflow-hidden bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 hover:dark:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
-					aria-label={`Blogbeitrag öffnen: ${post.title}`}
 				>
 					{#if coverUrl(post)}
 						<div class="relative">
@@ -117,7 +116,7 @@
 			<div class="sm:col-span-2 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-6">
 				<div class="flex items-start gap-3">
 					<!-- Optional Icon -->
-					<div class="mt-0.5 text-zinc-500 dark:text-zinc-400">
+					<div class="mt-0.5 text-zinc-600 dark:text-zinc-400">
 						<Icon name="info" />
 					</div>
 
@@ -149,7 +148,7 @@
 						</div>
 
 						<!-- Social Hinweis -->
-						<div class="mt-4 text-xs text-zinc-500 dark:text-zinc-400">
+						<div class="mt-4 text-xs text-zinc-600 dark:text-zinc-400">
 							Du findest aktuelle Updates auch auf meinen Social-Media-Kanälen.
 						</div>
 
@@ -160,7 +159,7 @@
 
 						<!-- Optional Debug -->
 						{#if import.meta.env.DEV}
-							<div class="mt-4 text-xs text-zinc-500/80 dark:text-zinc-400/80 break-all">
+							<div class="mt-4 text-xs text-zinc-600 dark:text-zinc-400 break-all">
 								{String(err)}
 							</div>
 						{/if}

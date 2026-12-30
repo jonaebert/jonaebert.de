@@ -45,6 +45,28 @@
 		badge = stateBadge(event.state);
 	}
 
+	function absoluteUrl(u: string | null | undefined): string | undefined {
+		if (!u) return undefined;
+		return u.startsWith('http') ? u : uri.url.origin + u;
+	}
+
+	// Strukturierte Daten (Schema.org Event)
+	function jsonLd(obj: unknown): string {
+		return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</${'script'}>`;
+	}
+	$: eventLd = {
+		'@context': 'https://schema.org',
+		'@type': 'Event',
+		name: data.event.subject,
+		startDate: data.event.start,
+		endDate: data.event.end,
+		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+		location: data.event.location ? { '@type': 'Place', name: data.event.location } : undefined,
+		image: absoluteUrl(event.cover ? getCoverUrl(event.cover, false) : null),
+		url: uri.url.href,
+		organizer: { '@type': 'Person', name: 'Jona Ebert' }
+	};
+
 	/* -----------------------------
 	   Cover Bild
 	----------------------------- */
@@ -141,7 +163,12 @@
 	<title>{pageTitle(event.subject)}</title>
 	<link rel="canonical" href={uri.url.href} />
 	<meta property="og:title" content={event.subject} />
-	<meta property="og:image" content={getCoverUrl(event.cover, false)} />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={uri.url.href} />
+	{#if event.cover}
+		<meta property="og:image" content={absoluteUrl(getCoverUrl(event.cover, false))} />
+	{/if}
+	{@html jsonLd(eventLd)}
 </svelte:head>
 
 <section>
@@ -294,41 +321,41 @@
 							<div
 								class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between"
 							>
-								<div class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
+								<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
 									<Icon name="calendar" classes="h-4 w-4" />
 									<span>Datum</span>
-								</div>
-								<div class="text-right text-zinc-900 dark:text-zinc-100">
+								</dt>
+								<dd class="text-right text-zinc-900 dark:text-zinc-100">
 									{event.startDate}
 									{#if event.endDate && event.endDate !== event.startDate}
 										<br />
 										<span class="text-zinc-600 dark:text-zinc-400">bis</span>
 										{event.endDate}
 									{/if}
-								</div>
+								</dd>
 							</div>
 
 							{#if event.datetype !== 'date'}
 								<div
 									class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between"
 								>
-									<div class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
+									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
 										<Icon name="clock" classes="h-4 w-4" />
 										<span>Uhrzeit</span>
-									</div>
-									<div class="text-right text-zinc-900 dark:text-zinc-100">
+									</dt>
+									<dd class="text-right text-zinc-900 dark:text-zinc-100">
 										{event.startTime} – {event.endTime} Uhr
-									</div>
+									</dd>
 								</div>
 							{:else}
 								<div
 									class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between"
 								>
-									<div class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
+									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
 										<Icon name="clock" classes="h-4 w-4" />
 										<span>Uhrzeit</span>
-									</div>
-									<div class="text-right text-zinc-900 dark:text-zinc-100">Ganztägig</div>
+									</dt>
+									<dd class="text-right text-zinc-900 dark:text-zinc-100">Ganztägig</dd>
 								</div>
 							{/if}
 
@@ -336,13 +363,13 @@
 								<div
 									class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between"
 								>
-									<div class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
+									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
 										<Icon name="pin" classes="h-4 w-4" />
 										<span>Ort</span>
-									</div>
-									<div class="text-right text-zinc-900 dark:text-zinc-100">
+									</dt>
+									<dd class="text-right text-zinc-900 dark:text-zinc-100">
 										{event.location}
-									</div>
+									</dd>
 								</div>
 							{/if}
 						</dl>
@@ -366,7 +393,7 @@
 					<div class="grid min-w-0 grid-cols-[auto_auto_1fr] items-center gap-3">
 						<Icon
 							name="arrow-left"
-							classes="h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400
+							classes="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400
 						         group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition"
 						/>
 
@@ -405,7 +432,7 @@
 						{/if}
 
 						<div class="min-w-0">
-							<div class="text-xs text-zinc-500 dark:text-zinc-400">Vorheriger Termin</div>
+							<div class="text-xs text-zinc-600 dark:text-zinc-400">Vorheriger Termin</div>
 
 							<div
 								class="mt-1 font-semibold text-zinc-900 dark:text-zinc-100
@@ -470,7 +497,7 @@
 						{/if}
 
 						<div class="min-w-0">
-							<div class="text-xs text-zinc-500 dark:text-zinc-400">Nächster Termin</div>
+							<div class="text-xs text-zinc-600 dark:text-zinc-400">Nächster Termin</div>
 
 							<div
 								class="mt-1 font-semibold text-zinc-900 dark:text-zinc-100
@@ -487,7 +514,7 @@
 
 						<Icon
 							name="arrow-right"
-							classes="h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400
+							classes="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400
 						         group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition"
 						/>
 					</div>
