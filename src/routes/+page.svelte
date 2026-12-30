@@ -2,7 +2,7 @@
 	import HomeHero from '#lib/components/home/HomeHero.svelte';
 	import LatestPosts from '#lib/components/home/LatestPosts.svelte';
 	import UpcomingEvents from '#lib/components/home/UpcomingEvents.svelte';
-	import Wahlbereiche from '#lib/components/ui/Wahlbereiche.svelte';
+	import BezirksKarte from '#lib/components/home/BezirksKarte.svelte';
 
 	export let data;
 	const { posts, events, portraitCopyright } = data;
@@ -15,11 +15,10 @@
 
 	<UpcomingEvents {events} />
 
-	<!-- Platzhalter bis zur Karte der Stadtbezirke (Phase 3) -->
 	<section aria-labelledby="bezirke-title">
 		<h2 id="bezirke-title" class="section-title">Meine Bezirke</h2>
-		<div class="card-muted mt-5 p-5 sm:p-6">
-			<Wahlbereiche />
+		<div class="mt-5">
+			<BezirksKarte />
 		</div>
 	</section>
 
