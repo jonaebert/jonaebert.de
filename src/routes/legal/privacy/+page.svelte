@@ -504,7 +504,8 @@
 
 				<!-- Turnstile Hinweis -->
 				<div
-					class="mt-5 rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+					id="spam-schutz"
+					class="mt-5 scroll-mt-28 rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 				>
 					<p class="font-semibold text-zinc-950 dark:text-zinc-50">
 						Spam-Schutz im Kontaktformular
@@ -513,15 +514,21 @@
 					<p class="mt-2 text-zinc-700 dark:text-zinc-300">
 						Zum Schutz vor automatisierten Anfragen (Spam) nutzen wir <strong
 							>Cloudflare Turnstile</strong
-						>. Turnstile wird beim Aufruf der Kontaktseite geladen und verarbeitet dabei technische
-						Informationen (z.&nbsp;B. IP-Adresse, Browser-/Geräteinformationen sowie Zeitstempel),
-						um menschliche von automatisierten Anfragen zu unterscheiden und Missbrauch zu
-						verhindern.
+						>. Turnstile wird nicht beim bloßen Aufruf der Kontaktseite geladen, sondern erst, wenn Sie
+						im Kontaktformular auf „Sicherheitsbestätigung laden“ klicken. Ohne diesen Klick
+						werden keine Daten an Cloudflare übermittelt. Nach dem Klick verarbeitet Turnstile
+						technische Informationen (z.&nbsp;B. IP-Adresse, Browser-/Geräteinformationen sowie
+						Zeitstempel), um menschliche von automatisierten Anfragen zu unterscheiden und
+						Missbrauch zu verhindern. Wenn Sie das nicht möchten, können Sie uns stattdessen direkt
+						per E-Mail schreiben.
 					</p>
 
 					<p class="mt-3 text-zinc-700 dark:text-zinc-300">
-						<strong>Rechtsgrundlage:</strong> Berechtigtes Interesse an der Sicherung unserer Systeme
-						und dem Schutz vor Missbrauch/Spam, Art. 6 Abs. 1 lit. f DSGVO.
+						<strong>Rechtsgrundlage:</strong> Ihre Einwilligung durch den Klick auf „Sicherheitsbestätigung
+						laden“, Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG, soweit auf Ihrem Endgerät
+						gespeichert oder darauf zugegriffen wird. Die Einwilligung können Sie jederzeit mit Wirkung
+						für die Zukunft widerrufen, indem Sie die Seite verlassen bzw. neu laden; die
+						Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt unberührt.
 					</p>
 
 					<p class="mt-3 text-zinc-700 dark:text-zinc-300">
