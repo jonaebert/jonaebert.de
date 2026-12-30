@@ -348,17 +348,16 @@
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Auf unserem Server schreibt der vorgeschaltete Proxy Zugriffsprotokolle. Darin stehen
-					Ihre vollständige IP-Adresse, das Herkunftsland, die Kennung Ihres Browsers, die
-					Seite, von der Sie kommen, und die aufgerufene Adresse. Die Protokolle werden nach Größe
-					rotiert: Erreicht die Datei etwa 20 MB, wird sie komprimiert archiviert, wir behalten die
-					fünf neuesten Archive und löschen ältere. Eine feste Zeitspanne gibt es dafür nicht, wie
-					lange Einträge erhalten bleiben, hängt von der Zahl der Besucher ab. Fehlerprotokolle des
-					Proxys bewahren wir 30 Tage auf.
+					Ihre vollständige IP-Adresse, der Zeitpunkt des Zugriffs, das Herkunftsland, die Kennung
+					Ihres Browsers, die Seite, von der Sie kommen, und die aufgerufene Adresse. Die
+					Zugriffs- und Fehlerprotokolle des Proxys werden automatisch nach spätestens 14 Tagen
+					gelöscht.
 				</p>
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
-					Zum Schutz vor Angriffen ist am Proxy zusätzlich ein CrowdSec-Bouncer eingebunden, der
-					eingehende Anfragen anhand der IP-Adresse prüfen kann.
+					Zum Schutz vor Angriffen ist am Proxy zusätzlich CrowdSec eingebunden. Es liest diese
+					Protokolle und prüft eingehende Anfragen anhand der IP-Adresse. Gesperrte IP-Adressen
+					werden in einer eigenen Datenbank auf dem Server gespeichert.
 				</p>
 
 				<div class="mt-6 grid gap-4 sm:grid-cols-2">
