@@ -3,6 +3,7 @@
 	// Wie der Kopfbereich der Startseite: Tanne mit Eck-Kreisen, die nie unter Text oder Foto liegen.
 	import { je_cms_base_url, name, pronouns } from '#lib/store.js';
 	import Image from '#lib/components/ui/Image.svelte';
+	import { coverSrcset } from '#lib/util/cover.js';
 	import { page } from '$app/state';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 
@@ -58,6 +59,8 @@
 			>
 				<Image
 					src={`${je_cms_base_url}/uploads/Jona_Hoch_29e9ec7fc4.avif`}
+					srcset={coverSrcset(`${je_cms_base_url}/uploads/Jona_Hoch_29e9ec7fc4.avif`)}
+					sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 160px"
 					alt="Portrait {name}"
 					classNames="size-full object-cover object-[50%_15%]"
 				/>

@@ -6,6 +6,7 @@
 	import Gremium from '#lib/components/ui/braunschweig2035/Gremium.svelte';
 	import Icon from '#lib/components/icons/Icon.svelte';
 	import Image from '#lib/components/ui/Image.svelte';
+	import { coverSrcset } from '#lib/util/cover.js';
 
 	// Hier könntest du dynamische Daten laden, z. B. aus Strapi
 	const slogan = 'Klimaneutrales Braunschweig – Jetzt handeln!';
@@ -61,6 +62,8 @@
 				<div>
 					<Image
 						src={`${je_cms_base_url}/uploads/${bereich.bild}`}
+						srcset={coverSrcset(`${je_cms_base_url}/uploads/${bereich.bild}`)}
+						sizes="(min-width: 768px) 480px, 100vw"
 						alt={bereich.alt}
 						classNames="rounded-xl object-cover w-full h-64"
 					/>
