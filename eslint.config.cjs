@@ -37,22 +37,21 @@ module.exports = defineConfig([
 		}
 	},
 	{
-		// Bestehender Code verstößt dagegen oft; als Warnung sichtbar, aber kein Blocker.
-		// Schrittweise abbauen, danach wieder auf 'error' setzen.
+		// Alle früheren Warnungen sind behoben; neue Verstöße blockieren jetzt den Lint-Check.
 		rules: {
-			'@typescript-eslint/no-explicit-any': 'warn',
-			'svelte/no-navigation-without-resolve': 'warn',
-			'svelte/require-each-key': 'warn',
+			'@typescript-eslint/no-explicit-any': 'error',
+			'svelte/no-navigation-without-resolve': 'error',
+			'svelte/require-each-key': 'error',
 			// Beitragstexte aus dem CMS werden vorher mit sanitize-html bereinigt
-			'svelte/no-at-html-tags': 'warn',
+			'svelte/no-at-html-tags': 'error',
 			// toter Code und Altlasten in Seiten; Aufräumen ändert Verhalten, daher getrennt
-			'@typescript-eslint/no-unused-vars': 'warn',
-			'@typescript-eslint/no-unused-expressions': 'warn',
-			'no-empty': 'warn',
-			'no-useless-assignment': 'warn',
-			'svelte/no-immutable-reactive-statements': 'warn',
-			'svelte/no-reactive-reassign': 'warn',
-			'svelte/no-unused-svelte-ignore': 'warn'
+			'@typescript-eslint/no-unused-vars': 'error',
+			'@typescript-eslint/no-unused-expressions': 'error',
+			'no-empty': 'error',
+			'no-useless-assignment': 'error',
+			'svelte/no-immutable-reactive-statements': 'error',
+			'svelte/no-reactive-reassign': 'error',
+			'svelte/no-unused-svelte-ignore': 'error'
 		}
 	},
 	{
