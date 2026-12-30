@@ -3,20 +3,21 @@
 	import { name, address, contact, uri } from '#lib/store.js';
 
 	const social = [
+		{ label: 'Bluesky', handle: '@jonaebertbs.bsky.social' },
 		{ label: 'Facebook', handle: '@jonaebertbs' },
 		{ label: 'GitHub', handle: '@jonaebert' },
 		{ label: 'Instagram', handle: '@jonaebertbs' },
 		{ label: 'LinkedIn', handle: '@jonaebert' },
-		{ label: 'Mastodon', handle: '@jonaebertbs' },
+		{ label: 'Mastodon', handle: '@jonaebertbs@mastodon.social' },
 		{ label: 'Threads', handle: '@jonaebertbs' },
 		{ label: 'TikTok', handle: '@jonaebertbs' },
 		{ label: 'YouTube', handle: '@jonaebert' }
 	];
 
 	const toc = [
-		{ id: 'tmg', label: 'Angaben nach § 5 TMG' },
+		{ id: 'tmg', label: 'Angaben nach § 5 DDG' },
 		{ id: 'contact', label: 'Kontakt' },
-		{ id: 'responsible', label: 'Verantwortlich (RStV)' },
+		{ id: 'responsible', label: 'Verantwortlich (MStV)' },
 		{ id: 'disclaimer', label: 'Haftungsausschluss' },
 		{ id: 'links', label: 'Haftung für Links' },
 		{ id: 'social', label: 'Social Media' }
@@ -65,7 +66,7 @@
 		<!-- Content -->
 		<div class="grid gap-6 min-w-0">
 			<section id="tmg" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Angaben gemäß § 5 Telemediengesetz</h2>
+				<h2 class="section-title">Angaben gemäß § 5 Digitale-Dienste-Gesetz</h2>
 
 				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
@@ -113,7 +114,7 @@
 			</section>
 
 			<section id="responsible" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+				<h2 class="section-title">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
 
 				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
@@ -129,8 +130,8 @@
 				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
 					Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als
-					Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach
-					den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter
+					Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach
+					den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter
 					jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu
 					überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
 					hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach

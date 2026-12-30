@@ -4,6 +4,11 @@
 
 	const social = [
 		{
+			label: 'Bluesky',
+			handle: '@jonaebertbs.bsky.social',
+			privacyUrl: 'https://bsky.social/about/support/privacy-policy'
+		},
+		{
 			label: 'Facebook',
 			handle: '@jonaebertbs',
 			privacyUrl: 'https://www.facebook.com/privacy/policy/'
@@ -20,7 +25,7 @@
 		},
 		{
 			label: 'LinkedIn',
-			handle: 'jonaebert',
+			handle: '@jonaebert',
 			privacyUrl: 'https://www.linkedin.com/legal/privacy-policy'
 		},
 		{
@@ -51,6 +56,7 @@
 		{ id: 'contact', label: 'Kontaktaufnahme' },
 		{ id: 'content-services', label: 'Content-Dienste' },
 		{ id: 'social', label: 'Soziale Netzwerke' },
+		{ id: 'local-storage', label: 'Lokale Speicherung' },
 		{ id: 'security', label: 'Sicherheitsmaßnahmen' },
 		{ id: 'updates', label: 'Aktualität & Änderungen' }
 	];
@@ -214,8 +220,9 @@
 						<div class="font-semibold text-zinc-950 dark:text-zinc-50">Beschwerderecht</div>
 						<div class="mt-1 text-zinc-700 dark:text-zinc-300">
 							Sie haben das Recht, sich bei einer Aufsichtsbehörde zu beschweren. Zuständig ist die
-							Aufsichtsbehörde Ihres üblichen Aufenthaltsortes, Ihres Arbeitsplatzes oder unseres
-							Firmensitzes.
+							Aufsichtsbehörde Ihres üblichen Aufenthaltsortes, Ihres Arbeitsplatzes oder des Sitzes
+							der verantwortlichen Stelle. Für uns ist das die Landesbeauftragte für den Datenschutz
+							Niedersachsen, Prinzenstraße 5, 30159 Hannover.
 						</div>
 					</li>
 				</ul>
@@ -445,8 +452,8 @@
 							Einordnung
 						</div>
 						<p class="mt-2 text-zinc-700 dark:text-zinc-300">
-							<strong>Verarbeitungszweck:</strong> Technische Optimierung, Analyse von Fehlern und
-							Nutzerverhalten<br />
+							<strong>Verarbeitungszweck:</strong> Auslieferung, Absicherung und technische
+							Optimierung der Internetseiten, Analyse von Fehlern<br />
 							<strong>Rechtsgrundlage:</strong> Berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO
 						</p>
 					</div>
@@ -560,7 +567,6 @@
 							<li>Bestandsdaten (bspw. Namen, Adressen)</li>
 							<li>Kontaktdaten (bspw. E-Mail-Adresse, Telefonnummer, Postanschrift)</li>
 							<li>Inhaltsdaten (Texte, Fotos, Videos)</li>
-							<li>Vertragsdaten (bspw. Vertragsgegenstand, Vertragsdauer)</li>
 						</ul>
 					</div>
 
@@ -571,10 +577,10 @@
 							Einordnung
 						</div>
 						<p class="mt-2 text-zinc-700 dark:text-zinc-300">
-							<strong>Betroffene Personen:</strong> Interessenten, Kunden, Geschäfts- und
-							Vertragspartner<br />
-							<strong>Verarbeitungszweck:</strong> Kommunikation, Beantwortung von Kontaktanfragen,
-							Büro- und Organisationsverfahren<br />
+							<strong>Betroffene Personen:</strong> Besucher*innen der Internetseite und
+							Absender*innen von Nachrichten<br />
+							<strong>Verarbeitungszweck:</strong> Kommunikation und Beantwortung von
+							Kontaktanfragen<br />
 							<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO sowie berechtigtes Interesse,
 							Art. 6 Abs. 1 lit. f DSGVO
 						</p>
@@ -587,8 +593,11 @@
 					<h3 class="subsection-title">Angaben zu dem von uns genutzten Drittanbieter</h3>
 					<p class="mt-2 text-zinc-700 dark:text-zinc-300">
 						Das Kontaktformular übermittelt Daten an eine selbstgehostete Instanz von n8n bei
-						Hetzner. Die erhaltenen Nachrichten und Daten werden von unserer Seite umgehend nach der
-						Bearbeitung gelöscht.
+						Hetzner. Von dort werden sie per E-Mail über IONOS an unser Postfach weitergeleitet.
+						n8n speichert erfolgreich weitergeleitete Nachrichten nicht. Nur wenn die Weiterleitung
+						fehlschlägt, bleibt der Durchlauf samt Formulardaten zur Fehlerbehebung in der Regel
+						etwa 14 Tage gespeichert. Die erhaltenen Nachrichten und Daten werden von unserer Seite
+						umgehend nach der Bearbeitung gelöscht.
 					</p>
 
 					<div class="mt-3">
@@ -601,6 +610,21 @@
 							Zur Datenschutzerklärung von Hetzner
 						</a>
 					</div>
+
+					<p class="mt-4 text-zinc-700 dark:text-zinc-300">
+						Für den E-Mail-Versand und das Postfach nutzen wir IONOS SE, Elgendorfer Str. 57, 56410
+						Montabaur.
+					</p>
+					<div class="mt-3">
+						<a
+							class="link break-all"
+							href="https://www.ionos.de/terms-gtc/datenschutzerklaerung/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Zur Datenschutzerklärung von IONOS
+						</a>
+					</div>
 				</div>
 			</section>
 
@@ -609,16 +633,10 @@
 				<h2 class="section-title">Content-Dienste</h2>
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
-					Wir nutzen bestimmte Dienste, um über unsere Internetpräsenz bestimmte Inhalte oder
-					Grafiken (Videos, Bilder, Musik, Schriftarten, Kartenmaterial) ausspielen zu können. Dabei
-					verarbeiten die von uns eingesetzten Dienste die Ihnen zum Zeitpunkt Ihres Besuchs auf
-					unseren Internetseiten zugeordnete IP-Adresse.
-				</p>
-
-				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
-					Wir weisen darauf hin, dass je nach Sitzland des nachstehend genannten Diensteanbieters
-					die nachfolgend näher benannten Daten auf Server außerhalb des Raumes der Europäischen
-					Union übertragen und verarbeitet werden können.
+					Bilder, Schriftarten und die Karte der Stadtbezirke werden von unseren eigenen Servern
+					ausgeliefert. Wir binden keine Videos, Musik, Schriftarten oder Kartendienste von
+					Drittanbietern ein. Beim Abruf wird Ihre IP-Adresse nur im Rahmen der oben beschriebenen
+					Dienste (Hosting und Content-Delivery-Network) verarbeitet.
 				</p>
 
 				<div class="mt-6 grid gap-4">
@@ -669,6 +687,17 @@
 				</ul>
 			</section>
 
+			<!-- Local storage -->
+			<section id="local-storage" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+				<h2 class="section-title">Lokale Speicherung im Browser</h2>
+				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
+					Wenn Sie über den Umschalter zwischen hellem und dunklem Design wählen, speichert Ihr
+					Browser diese Auswahl lokal auf Ihrem Gerät (localStorage, Eintrag „theme“). Die Auswahl
+					wird nicht an uns übertragen und dient allein dazu, die Darstellung bei Ihrem nächsten
+					Besuch beizubehalten.
+				</p>
+			</section>
+
 			<!-- Security -->
 			<section id="security" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
 				<h2 class="section-title">Sicherheitsmaßnahmen</h2>
@@ -685,7 +714,7 @@
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Diese Datenschutzerklärung ist aktuell gültig und hat den Stand <strong
-						>21. Februar 2026</strong
+						>30. Dezember 2026</strong
 					>. Aufgrund geänderter gesetzlicher bzw. behördlicher Vorgaben kann es notwendig werden,
 					diese Datenschutzerklärung anzupassen.
 				</p>
