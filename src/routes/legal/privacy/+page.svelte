@@ -635,8 +635,9 @@
 						Hetzner. Von dort werden sie per E-Mail über IONOS an unser Postfach weitergeleitet.
 						n8n speichert erfolgreich weitergeleitete Nachrichten nicht. Nur wenn die Weiterleitung
 						fehlschlägt, bleibt der Durchlauf samt Formulardaten zur Fehlerbehebung in der Regel
-						etwa 14 Tage gespeichert. Die erhaltenen Nachrichten und Daten werden von unserer Seite
-						umgehend nach der Bearbeitung gelöscht.
+						etwa 14 Tage gespeichert. Die erhaltenen Nachrichten verbleiben in unserem Postfach, solange
+						sie für die Bearbeitung und mögliche Rückfragen erforderlich sind, und werden danach oder
+						auf Ihren Wunsch hin gelöscht.
 					</p>
 
 					<div class="mt-3">
@@ -652,7 +653,7 @@
 
 					<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 						Für den E-Mail-Versand und das Postfach nutzen wir IONOS SE, Elgendorfer Str. 57, 56410
-						Montabaur.
+						Montabaur. Mit IONOS besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
 					</p>
 					<div class="mt-3">
 						<a
