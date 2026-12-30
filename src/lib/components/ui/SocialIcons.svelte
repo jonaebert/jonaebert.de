@@ -53,7 +53,7 @@
 </script>
 
 <div
-	class="flex w-[calc(6*2.75rem+5*0.5rem)] max-w-full flex-wrap gap-2 sm:w-[calc(6*2.75rem+5*0.75rem)] sm:gap-3"
+	class="flex w-full max-w-[calc(6*2.75rem+5*0.5rem)] flex-wrap gap-2 sm:max-w-[calc(6*2.75rem+5*0.75rem)] sm:gap-3"
 >
 	{#each socialLinks as { href, icon, glyph, label }, idx (idx)}
 		<a
