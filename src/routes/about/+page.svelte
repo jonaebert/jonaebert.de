@@ -3,6 +3,7 @@
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import Image from '#lib/components/ui/Image.svelte';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
+	import BezirksKarte from '#lib/components/home/BezirksKarte.svelte';
 	import Wahlbereiche from '#lib/components/ui/Wahlbereiche.svelte';
 
 	export let data;
@@ -90,22 +91,6 @@
 	<div
 		class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-tanne p-6 text-white sm:p-10 dark:border-zinc-800/70"
 	>
-		<svg
-			class="pointer-events-none absolute inset-0 h-full w-full text-white/15"
-			viewBox="0 0 400 400"
-			preserveAspectRatio="xMidYMid slice"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="0.8"
-			aria-hidden="true"
-		>
-			<ellipse cx="300" cy="120" rx="40" ry="26" />
-			<ellipse cx="300" cy="120" rx="80" ry="54" />
-			<ellipse cx="300" cy="120" rx="125" ry="86" />
-			<ellipse cx="300" cy="120" rx="175" ry="120" />
-			<ellipse cx="300" cy="120" rx="230" ry="160" />
-		</svg>
-
 		<BubbleBackground ground="tanne" />
 
 		<div
@@ -199,179 +184,170 @@
 		<div class="mt-3 max-w-2xl">
 			<Wahlbereiche />
 		</div>
+		<h3 class="subsection-title mt-8" id="bezirke-title">Meine Bezirke</h3>
+		<div class="mt-3 max-w-3xl">
+			<BezirksKarte />
+		</div>
 	</div>
 </section>
 
-<!-- CV -->
+<!-- CV: je Abschnitt ein Tanne-Band mit Eck-Kreis, darunter schlichte Karten -->
 {#if headings && items}
-	<section class="card mt-5 p-4 sm:p-6 lg:p-8">
+	<section class="mt-10" aria-labelledby="cv-title">
 		<header class="max-w-3xl">
-			<h2 class="section-title">
+			<h2 id="cv-title" class="section-title">
 				{headings.main}
 			</h2>
-			<p class="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+			<p class="mt-2 text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
 				Verantwortung übernehmen. Wandel gestalten. Zukunft ermöglichen.
 			</p>
 		</header>
 
-		<div class="mt-6 sm:mt-8 grid gap-10 sm:gap-12">
+		<nav aria-label="Abschnitte des Lebenslaufs" class="mt-5 flex flex-wrap gap-2">
+			{#each headings.sections as section}
+				<a
+					href={`#cv-${section.key}`}
+					class="inline-flex items-center rounded-full border border-zinc-200/70 bg-white px-3 py-1.5 text-sm text-tanne transition hover:bg-tanne hover:text-white dark:border-zinc-800/70 dark:bg-zinc-900/35 dark:text-accent dark:hover:text-white"
+				>
+					{section.title}
+				</a>
+			{/each}
+		</nav>
+
+		<div class="mt-8 grid gap-10">
 			{#each headings.sections as section}
 				<section id={`cv-${section.key}`} class="scroll-mt-24">
-					<div>
-						<h3 class="subsection-title">
-							{section.title}
-						</h3>
+					<h3
+						class="relative overflow-hidden rounded-2xl bg-tanne px-5 py-4 text-lg font-semibold text-white sm:px-6"
+					>
+						<span
+							class="pointer-events-none absolute -top-6 -right-6 size-20 rounded-full bg-grashalm/80"
+							aria-hidden="true"
+						></span>
+						<span class="relative">{section.title}</span>
+					</h3>
 
-						{#if section.key !== 'skills'}
-							{@const list = items[section.key] ?? []}
+					{#if section.key !== 'skills'}
+						{@const list = items[section.key] ?? []}
 
-							<ul class="relative mt-6 space-y-6" style="--timeline-gap: 1.5rem;">
-								{#each list as item, i}
-									{@const vd = valDate(item?.start, item?.end)}
-									{@const isLast = i === list.length - 1}
+						<ul class="mt-3 grid gap-3">
+							{#each list as item}
+								{@const vd = valDate(item?.start, item?.end)}
 
-									<li class="relative">
-										<div class="grid grid-cols-1 sm:grid-cols-[2.5rem_1fr] gap-3 sm:gap-4">
-											<div class="relative min-h-12 sm:min-h-0">
-												{#if !isLast}
-													<div
-														class="absolute left-4 sm:left-5 w-px bg-zinc-200 dark:bg-zinc-800"
-														style="top: calc(0.25rem + 18px); height: calc(100% + var(--timeline-gap));"
-													></div>
-												{/if}
-												<div
-													class="absolute left-4 top-1 sm:left-5 sm:top-2 -translate-x-1/2 rounded-full bg-white dark:bg-zinc-950 ring-4 sm:ring-6 ring-white dark:ring-zinc-950 border border-zinc-200/70 dark:border-zinc-800/70 hover:scale-110 ease-in-out transition-transform duration-300"
-												>
-													<div
-														class="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-zinc-50 dark:bg-zinc-900 grid place-items-center overflow-hidden"
-													>
-														{#if item.link}
-															<a
-																href={item.link}
-																target="_blank"
-																rel="noreferrer"
-																class="grid place-items-center h-full w-full"
-															>
-																<Image
-																	classNames="h-7 w-7 sm:h-8 sm:w-8 rounded-full"
-																	src={`/about_logos/${item.image}`}
-																	alt={`Logo von ${item.company}`}
-																/>
-															</a>
-														{:else}
-															<div class="grid place-items-center h-full w-full">
-																<Image
-																	classNames="h-7 w-7 sm:h-8 sm:w-8 rounded-full"
-																	src={`/about_logos/${item.image}`}
-																	alt={`Logo von ${item.company}`}
-																/>
-															</div>
-														{/if}
-													</div>
-												</div>
-											</div>
-
-											<!-- Card column -->
-											<div
-												class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white/70 dark:bg-zinc-900/35 backdrop-blur-sm p-4 sm:p-5"
-											>
-												<div
-													class="flex flex-col sm:flex-row sm:flex-wrap items-start sm:justify-between gap-3"
-												>
-													<div class="min-w-0">
-														<div class="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
-															{item.title}
-														</div>
-														<div class="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-															{#if item.link}
-																<a
-																	href={item.link}
-																	target="_blank"
-																	rel="noreferrer"
-																	class="hover:underline"
-																>
-																	{item.company}
-																</a>
-															{:else}
-																{item.company}
-															{/if}
-														</div>
-													</div>
-
-													<div class="flex flex-wrap items-center gap-2 sm:justify-end">
-														<span class={chipClasses('neutral')}>{vd.label}</span>
-														{#if vd.active}
-															<span class={chipClasses('accent')}>
-																<span class="h-2 w-2 rounded-full bg-accent"></span>
-																Aktuell
-															</span>
-														{/if}
-													</div>
-												</div>
-
-												{#if item.description}
-													<ul
-														class="list-disc pl-5 text-sm text-zinc-700 dark:text-zinc-300 space-y-1"
-													>
-														{#each item.description as desc}
-															<li>{desc}</li>
-														{/each}
-													</ul>
-												{/if}
-											</div>
-										</div>
-									</li>
-								{/each}
-							</ul>
-						{:else}
-							<!-- Skills (modern cards) -->
-							<div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
-								{#each items[section.key] ?? [] as item}
+								<li
+									class="flex gap-4 rounded-2xl border border-zinc-200/70 bg-white p-4 sm:p-5 dark:border-zinc-800/70 dark:bg-zinc-900/35"
+								>
 									<div
-										class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white/70 dark:bg-zinc-900/35 backdrop-blur-sm p-4 sm:p-5 w-full max-w-full min-w-0 mx-0"
+										class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-zinc-200/70 bg-zinc-50 dark:border-zinc-800/70 dark:bg-zinc-900"
 									>
-										<div
-											class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 min-w-0"
-										>
-											<div>
-												<div class="text-lg font-semibold text-zinc-950 dark:text-zinc-100">
-													{item.category}
-												</div>
-												<div class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-													Schwerpunkte, Tools & Sprachen
-												</div>
-											</div>
-										</div>
-
-										{#if item.subcategories}
-											<div class="mt-5 grid gap-5">
-												{#each item.subcategories as subcategory}
-													<div
-														class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-zinc-50 dark:bg-zinc-900/40 p-4"
-													>
-														<div class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
-															{subcategory.title}
-														</div>
-														<div class="mt-3 flex flex-wrap gap-2">
-															{#each subcategory.skills ?? [] as skill}
-																<span class={chipClasses('neutral')}>{skill}</span>
-															{/each}
-														</div>
-													</div>
-												{/each}
-											</div>
+										{#if item.link}
+											<a
+												href={item.link}
+												target="_blank"
+												rel="noreferrer"
+												class="grid h-full w-full place-items-center"
+												aria-label={`${item.company} (öffnet in neuem Tab)`}
+											>
+												<Image
+													classNames="h-8 w-8 rounded-full"
+													src={`/about_logos/${item.image}`}
+													alt={`Logo von ${item.company}`}
+												/>
+											</a>
 										{:else}
-											<div class="mt-5 flex flex-wrap gap-2">
-												{#each item.skills ?? [] as skill}
-													<span class={chipClasses('neutral')}>{skill}</span>
-												{/each}
-											</div>
+											<Image
+												classNames="h-8 w-8 rounded-full"
+												src={`/about_logos/${item.image}`}
+												alt={`Logo von ${item.company}`}
+											/>
 										{/if}
 									</div>
-								{/each}
-							</div>
-						{/if}
-					</div>
+
+									<div class="min-w-0 flex-1">
+										<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+											<div class="min-w-0">
+												<div class="font-semibold text-zinc-950 dark:text-zinc-100">
+													{item.title}
+												</div>
+												<div class="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+													{#if item.link}
+														<a
+															href={item.link}
+															target="_blank"
+															rel="noreferrer"
+															class="hover:underline"
+														>
+															{item.company}
+														</a>
+													{:else}
+														{item.company}
+													{/if}
+												</div>
+											</div>
+
+											<div class="flex flex-wrap items-center gap-2 sm:justify-end">
+												<span class={chipClasses('neutral')}>{vd.label}</span>
+												{#if vd.active}
+													<span class={chipClasses('accent')}>
+														<span class="h-2 w-2 rounded-full bg-grashalm"></span>
+														Aktuell
+													</span>
+												{/if}
+											</div>
+										</div>
+
+										{#if item.description}
+											<ul
+												class="mt-3 list-disc space-y-1 pl-5 text-sm text-zinc-700 dark:text-zinc-300"
+											>
+												{#each item.description as desc}
+													<li>{desc}</li>
+												{/each}
+											</ul>
+										{/if}
+									</div>
+								</li>
+							{/each}
+						</ul>
+					{:else}
+						<div class="mt-3 grid gap-3 sm:grid-cols-2">
+							{#each items[section.key] ?? [] as item}
+								<div
+									class="min-w-0 rounded-2xl border border-zinc-200/70 bg-white p-4 sm:p-5 dark:border-zinc-800/70 dark:bg-zinc-900/35"
+								>
+									<div class="font-semibold text-zinc-950 dark:text-zinc-100">
+										{item.category}
+									</div>
+									<div class="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+										Schwerpunkte, Tools & Sprachen
+									</div>
+
+									{#if item.subcategories}
+										<div class="mt-4 grid gap-4">
+											{#each item.subcategories as subcategory}
+												<div>
+													<div class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+														{subcategory.title}
+													</div>
+													<div class="mt-2 flex flex-wrap gap-2">
+														{#each subcategory.skills ?? [] as skill}
+															<span class={chipClasses('neutral')}>{skill}</span>
+														{/each}
+													</div>
+												</div>
+											{/each}
+										</div>
+									{:else}
+										<div class="mt-4 flex flex-wrap gap-2">
+											{#each item.skills ?? [] as skill}
+												<span class={chipClasses('neutral')}>{skill}</span>
+											{/each}
+										</div>
+									{/if}
+								</div>
+							{/each}
+						</div>
+					{/if}
 				</section>
 			{/each}
 		</div>

@@ -48,11 +48,15 @@
 		</div>
 
 		<div class="flex flex-col items-center gap-3">
-			<Image
-				src={`${je_cms_base_url}/uploads/Jona_Hoch_29e9ec7fc4.avif`}
-				alt="Portrait {name}"
-				classNames="w-full max-w-sm max-h-[40vh] rounded-2xl object-cover ring-4 ring-sand/90"
-			/>
+			<div
+				class="size-40 shrink-0 overflow-hidden rounded-full bg-sand ring-4 ring-sand/90 sm:size-52 lg:size-60"
+			>
+				<Image
+					src={`${je_cms_base_url}/uploads/Jona_Hoch_29e9ec7fc4.avif`}
+					alt="Portrait {name}"
+					classNames="size-full object-cover object-[50%_15%]"
+				/>
+			</div>
 			<p class="text-center">
 				<span class="font-bold text-grashalm">{name}</span>
 				<span class="text-sm text-white/80"> ({pronouns})</span>

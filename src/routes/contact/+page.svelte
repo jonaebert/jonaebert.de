@@ -137,14 +137,6 @@
 						<div class="w-fit">
 							<SocialIcons onTanne />
 						</div>
-
-						<div
-							class="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full
-							bg-white/10 text-white border border-white/15 backdrop-blur"
-						>
-							<span class="h-2 w-2 rounded-full bg-accent"></span>
-							{submitting === 2 ? 'Versendet' : submitting === 1 ? 'Wird gesendet' : 'Bereit'}
-						</div>
 					</div>
 				</div>
 			</div>
