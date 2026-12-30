@@ -5,6 +5,7 @@
 	import { FormatDate } from '#lib/util/date.js';
 	import { Icon, type IconName } from '#lib/components/icons/index.js';
 	import Image from '#lib/components/ui/Image.svelte';
+	import { coverSrcset, COVER_SIZES, THUMB_SIZES } from '#lib/util/cover.js';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import sanitizeHtml from 'sanitize-html';
 
@@ -258,6 +259,9 @@
 							{#if event.copyright !== null}
 								<Image
 									src={getCoverUrl(event.cover, true)}
+									srcset={coverSrcset(getCoverUrl(event.cover, true))}
+									sizes={COVER_SIZES}
+									fetchpriority="high"
 									alt={event.cover.alternativeText}
 									classNames="w-full h-auto"
 									copyright={[
@@ -272,6 +276,9 @@
 							{:else}
 								<Image
 									src={getCoverUrl(event.cover, true)}
+									srcset={coverSrcset(getCoverUrl(event.cover, true))}
+									sizes={COVER_SIZES}
+									fetchpriority="high"
 									alt={event.cover.alternativeText}
 									classNames="w-full h-auto"
 									copyright={[{ enabled: false, name: '', url: '', size: '' }]}
@@ -407,6 +414,8 @@
 							{#if previousEvent?.copyright !== null}
 								<Image
 									src={getCoverUrl(previousEvent.cover, false)!}
+									srcset={coverSrcset(getCoverUrl(previousEvent.cover, false))}
+									sizes={THUMB_SIZES}
 									alt={previousEvent.cover?.alternativeText ?? previousEvent.subject}
 									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
@@ -422,6 +431,8 @@
 							{:else}
 								<Image
 									src={getCoverUrl(previousEvent.cover, false)!}
+									srcset={coverSrcset(getCoverUrl(previousEvent.cover, false))}
+									sizes={THUMB_SIZES}
 									alt={previousEvent.cover?.alternativeText ?? previousEvent.subject}
 									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
@@ -472,6 +483,8 @@
 							{#if nextEvent?.copyright !== null}
 								<Image
 									src={getCoverUrl(nextEvent.cover, false)!}
+									srcset={coverSrcset(getCoverUrl(nextEvent.cover, false))}
+									sizes={THUMB_SIZES}
 									alt={nextEvent.cover?.alternativeText ?? nextEvent.subject}
 									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
@@ -487,6 +500,8 @@
 							{:else}
 								<Image
 									src={getCoverUrl(nextEvent.cover, false)!}
+									srcset={coverSrcset(getCoverUrl(nextEvent.cover, false))}
+									sizes={THUMB_SIZES}
 									alt={nextEvent.cover?.alternativeText ?? nextEvent.subject}
 									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"

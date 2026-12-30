@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { cmsBaseUrl } from '#lib/server/env.js';
-import { getWebp, isConvertible } from '#lib/server/webp.js';
+import { getWebp, isConvertible, WIDTHS } from '#lib/server/webp.js';
 
 // Reverse-Proxy für Medien aus dem CMS (nur /uploads/). So bleibt die CMS-URL
 // im Browser unsichtbar und muss nicht ins Image/Bundle eingebaut werden.
@@ -37,7 +37,9 @@ export const GET: RequestHandler = async ({ params, request, url }) => {
 
 	// Bilder als WebP ausliefern. Klappt das nicht, geht es unten mit dem Original weiter.
 	if (isConvertible(target.pathname)) {
-		const image = await getWebp(target);
+		// Verkleinerte Fassung nur für erlaubte Breiten, alles andere liefert die volle Größe.
+		const w = Number(url.searchParams.get('w'));
+		const image = await getWebp(target, WIDTHS.includes(w) ? w : undefined);
 		if (image) {
 			const headers = {
 				'content-type': 'image/webp',
