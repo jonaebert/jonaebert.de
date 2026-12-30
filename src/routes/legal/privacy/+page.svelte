@@ -314,17 +314,6 @@
 						</p>
 					</li>
 				</ul>
-
-				<p class="mt-5 text-zinc-700 dark:text-zinc-300">
-					Sofern wir (bestimmte Teile) Ihrer Daten jedoch noch für andere Zwecke vorhalten müssen,
-					weil dies etwa steuerliche Aufbewahrungsfristen (in der Regel 6 Jahre für
-					Geschäftskorrespondenz bzw. 10 Jahre für Buchungsbelege) oder die Geltendmachung, Ausübung
-					oder Verteidigung von Rechtsansprüchen aus vertraglichen Beziehungen (bis zu vier Jahren)
-					erforderlich machen oder die Daten zum Schutz der Rechte einer anderen natürlichen oder
-					juristischen Person gebraucht werden, löschen wir (den Teil) Ihrer Daten erst nach Ablauf
-					dieser Fristen. Bis zum Ablauf dieser Fristen beschränken wir die Verarbeitung dieser
-					Daten jedoch auf diese Zwecke (Erfüllung der Aufbewahrungspflichten).
-				</p>
 			</section>
 
 			<!-- Hosting -->
