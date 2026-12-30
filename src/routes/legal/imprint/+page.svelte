@@ -3,20 +3,22 @@
 	import { name, address, contact, uri } from '#lib/store.js';
 
 	const social = [
+		{ label: 'Bluesky', handle: '@jonaebertbs.bsky.social' },
 		{ label: 'Facebook', handle: '@jonaebertbs' },
 		{ label: 'GitHub', handle: '@jonaebert' },
 		{ label: 'Instagram', handle: '@jonaebertbs' },
 		{ label: 'LinkedIn', handle: '@jonaebert' },
-		{ label: 'Mastodon', handle: '@jonaebertbs' },
+		{ label: 'Mastodon', handle: '@jonaebertbs@mastodon.social' },
 		{ label: 'Threads', handle: '@jonaebertbs' },
 		{ label: 'TikTok', handle: '@jonaebertbs' },
+		{ label: 'W Social', handle: '@jonaebertbs.wsocial.eu' },
 		{ label: 'YouTube', handle: '@jonaebert' }
 	];
 
 	const toc = [
-		{ id: 'tmg', label: 'Angaben nach § 5 TMG' },
+		{ id: 'tmg', label: 'Angaben nach § 5 DDG' },
 		{ id: 'contact', label: 'Kontakt' },
-		{ id: 'responsible', label: 'Verantwortlich (RStV)' },
+		{ id: 'responsible', label: 'Verantwortlich (MStV)' },
 		{ id: 'disclaimer', label: 'Haftungsausschluss' },
 		{ id: 'links', label: 'Haftung für Links' },
 		{ id: 'social', label: 'Social Media' }
@@ -37,7 +39,7 @@
 			<details class="card w-full min-w-0 p-4 lg:open" open>
 				<summary class="cursor-pointer select-none list-none">
 					<div>
-						<p class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+						<p class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 							Impressum
 						</p>
 						<p class="mt-0.5 font-semibold text-zinc-950 dark:text-zinc-50">Inhalt</p>
@@ -65,7 +67,7 @@
 		<!-- Content -->
 		<div class="grid gap-6 min-w-0">
 			<section id="tmg" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Angaben gemäß § 5 Telemediengesetz</h2>
+				<h2 class="section-title section-bar">Angaben gemäß § 5 Digitale-Dienste-Gesetz</h2>
 
 				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
@@ -76,44 +78,46 @@
 			</section>
 
 			<section id="contact" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Kontakt</h2>
+				<h2 class="section-title section-bar">Kontakt</h2>
 
 				<dl class="mt-5 grid gap-4 sm:grid-cols-2">
 					<div
 						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
-						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+						<dt class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 							Telefax
-						</div>
-						<div class="mt-1 text-zinc-900 dark:text-zinc-100">{contact.fax}</div>
+						</dt>
+						<dd class="mt-1 text-zinc-900 dark:text-zinc-100">{contact.fax}</dd>
 					</div>
 
 					<div
 						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
-						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Web</div>
-						<div class="mt-1">
+						<dt class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">Web</dt>
+						<dd class="mt-1">
 							<a class="link break-all" href={contact.web} rel="me noopener noreferrer">
 								{uri.url.protocol}//{uri.url.host}{contact.web}
 							</a>
-						</div>
+						</dd>
 					</div>
 
 					<div
 						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:col-span-2"
 					>
-						<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Mail</div>
-						<div class="mt-1">
+						<dt class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">Mail</dt>
+						<dd class="mt-1">
 							<a class="link" href={`mailto:${contact.mail}`}>
 								{contact.mail}
 							</a>
-						</div>
+						</dd>
 					</div>
 				</dl>
 			</section>
 
 			<section id="responsible" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+				<h2 class="section-title section-bar">
+					Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+				</h2>
 
 				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
@@ -124,18 +128,18 @@
 			</section>
 
 			<section id="disclaimer" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Haftungsausschluss</h2>
+				<h2 class="section-title section-bar">Haftungsausschluss</h2>
 
 				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
 					Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als
-					Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach
-					den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter
-					jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu
-					überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
-					hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach
-					den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch
-					erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei
+					Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen
+					Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder
+					gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf
+					eine rechtswidrige Tätigkeit hinweisen (vgl. Art. 8 der Verordnung (EU) 2022/2065, Digital
+					Services Act). Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen
+					nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist
+					jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei
 					Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend
 					entfernen.
 				</p>
@@ -156,14 +160,14 @@
 			</section>
 
 			<section id="social" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Social Media</h2>
+				<h2 class="section-title section-bar">Social Media</h2>
 
 				<ul class="mt-5 grid gap-3 sm:grid-cols-2">
 					{#each social as s}
 						<li
 							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
-							<div class="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+							<div class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 								{s.label}
 							</div>
 							<div class="mt-1 font-medium text-zinc-950 dark:text-zinc-50">{s.handle}</div>
