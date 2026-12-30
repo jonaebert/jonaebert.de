@@ -372,8 +372,10 @@
 					den zentralen Dienst der CrowdSec SAS, 20 rue Maurice Arnoux, 92120 Montrouge, Frankreich.
 					Damit schützen wir unsere Systeme und tragen zum Schutz anderer Betreiber bei. Rechtsgrundlage
 					ist unser berechtigtes Interesse an der Sicherheit des Betriebs (Art. 6 Abs. 1 lit. f
-					DSGVO). Nach Angaben von CrowdSec werden gemeldete IP-Adressen bis zu drei Monate
-					identifizierbar gespeichert und danach schrittweise unkenntlich gemacht. Weitere
+					DSGVO). Nach Angaben von CrowdSec werden gemeldete IP-Adressen in der Regel bis zu drei
+					Monate identifizierbar gespeichert und danach schrittweise unkenntlich gemacht; in
+					bestimmten Fällen (etwa für Nachanalysen von Vorfällen) kann die Speicherung länger
+					dauern. Weitere
 					Informationen finden Sie in der
 					<a
 						class="link"

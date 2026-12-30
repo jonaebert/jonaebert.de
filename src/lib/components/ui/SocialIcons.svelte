@@ -51,7 +51,7 @@
 	];
 </script>
 
-<div class="grid grid-cols-6 gap-2 sm:gap-3">
+<div class="grid grid-cols-[repeat(6,minmax(0,2.75rem))] gap-2 sm:gap-3">
 	{#each socialLinks as { href, icon, glyph, label }}
 		<a
 			{href}
@@ -59,7 +59,7 @@
 			rel="noopener noreferrer"
 			aria-label={label}
 			title={label}
-			class="inline-flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 {onTanne
+			class="inline-flex aspect-square w-full items-center justify-center rounded-full transition-all duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 {onTanne
 				? 'bg-white/10 text-sand ring-1 ring-sand/40 hover:bg-white/20 focus-visible:ring-sand focus-visible:ring-offset-tanne'
 				: 'bg-accent text-on-accent hover:bg-accent-hover focus-visible:ring-accent'}"
 		>
