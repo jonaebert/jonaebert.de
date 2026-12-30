@@ -2,10 +2,10 @@ import type { paths } from './openapi';
 
 type Json<T> = T extends { content: { 'application/json': infer J } } ? J : never;
 
-type SuccessResponse<R> = R extends Record<number, any> ? Json<R[200]> | Json<R[201]> : never;
+type SuccessResponse<R> = R extends Record<number, unknown> ? Json<R[200]> | Json<R[201]> : never;
 
 type GetPaths = {
-	[P in keyof paths]: paths[P] extends { get: any } ? P : never;
+	[P in keyof paths]: paths[P] extends { get: unknown } ? P : never;
 }[keyof paths];
 
 type Query<P extends keyof paths, M extends keyof paths[P]> = paths[P][M] extends {
@@ -26,7 +26,7 @@ type Response<P extends keyof paths, M extends keyof paths[P]> = paths[P][M] ext
 	? SuccessResponse<R>
 	: never;
 
-function applyPathParams(path: string, params?: Record<string, any>) {
+function applyPathParams(path: string, params?: Record<string, unknown>) {
 	if (!params) return path;
 	return path.replace(/\{([^}]+)\}/g, (_, key) => {
 		const v = params[key];
@@ -49,7 +49,9 @@ export function createApiClient(baseUrl: string, fetchFn: typeof fetch) {
 			headers?: Record<string, string>;
 		}
 	): Promise<Response<P, M>> {
-		let url = base + applyPathParams(path as string, options?.params as any);
+		let url =
+			base +
+			applyPathParams(path as string, options?.params as Record<string, unknown> | undefined);
 
 		if (options?.query) {
 			const qs = new URLSearchParams(

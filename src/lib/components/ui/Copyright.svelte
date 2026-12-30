@@ -6,8 +6,8 @@
 	export let copyright:
 		| {
 				enabled: boolean;
-				name: string;
-				url: string;
+				name: string | null | undefined;
+				url: string | null | undefined;
 				size: 'xs' | 'sm' | 'md' | '';
 		  }[]
 		| null

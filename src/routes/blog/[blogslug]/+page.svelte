@@ -8,7 +8,7 @@
 	import Image from '#lib/components/ui/Image.svelte';
 	import { coverSrcset, COVER_SIZES, THUMB_SIZES } from '#lib/util/cover.js';
 	import Renderer from '#lib/components/stripe/Renderer.svelte';
-	import { Icon } from '#lib/components/icons/index.js';
+	import { Icon, type IconName } from '#lib/components/icons/index.js';
 	import SharePanel from '#lib/components/ui/SharePanel.svelte';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 
@@ -144,8 +144,8 @@
 						<span
 							class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs sm:text-sm text-white/90 backdrop-blur-sm"
 						>
-							<Icon name={post.type} classes="h-4 w-4 shrink-0" />
-							<span>{typeLabel(post?.type)}</span>
+							<Icon name={post.type as IconName} classes="h-4 w-4 shrink-0" />
+							<span>{typeLabel(post?.type as string | undefined)}</span>
 						</span>
 
 						{#if post?.author?.name}
@@ -206,7 +206,7 @@
 								srcset={coverSrcset(getCoverUrl(post.cover, true))}
 								sizes={COVER_SIZES}
 								fetchpriority="high"
-								alt={post.cover.alternativeText ?? ''}
+								alt={post.cover?.alternativeText ?? ''}
 								classNames="w-full h-auto"
 								copyright={post?.copyright
 									? [
@@ -266,9 +266,9 @@
 		<div class="grid gap-4 pt-6 sm:pt-8 sm:grid-cols-2">
 			{#if previousPost && previousPost?.documentId}
 				<a
-					href={resolve('/blog/[blogslug]', { blogslug: previousPost.documentId })}
+					href={resolve('/blog/[blogslug]', { blogslug: previousPost.documentId! })}
 					on:click|preventDefault={() =>
-						goto(resolve('/blog/[blogslug]', { blogslug: previousPost.documentId }))}
+						goto(resolve('/blog/[blogslug]', { blogslug: previousPost.documentId! }))}
 					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
 				       bg-white dark:bg-zinc-950 p-4 sm:p-5
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
@@ -342,9 +342,9 @@
 
 			{#if nextPost && nextPost?.documentId}
 				<a
-					href={resolve('/blog/[blogslug]', { blogslug: nextPost.documentId })}
+					href={resolve('/blog/[blogslug]', { blogslug: nextPost.documentId! })}
 					on:click|preventDefault={() =>
-						goto(resolve('/blog/[blogslug]', { blogslug: nextPost.documentId }))}
+						goto(resolve('/blog/[blogslug]', { blogslug: nextPost.documentId! }))}
 					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
 				       bg-white dark:bg-zinc-950 p-4 sm:p-5
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition

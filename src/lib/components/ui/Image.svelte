@@ -3,13 +3,13 @@
 	import Copyright from '#lib/components/ui/Copyright.svelte';
 
 	export let src: string;
-	export let alt: string = '';
+	export let alt: string | null | undefined = '';
 	export let classNames: string = '';
 	export let copyright:
 		| {
 				enabled: boolean;
-				name: string;
-				url: string;
+				name: string | null | undefined;
+				url: string | null | undefined;
 				size: 'xs' | 'sm' | 'md' | '';
 		  }[]
 		| null

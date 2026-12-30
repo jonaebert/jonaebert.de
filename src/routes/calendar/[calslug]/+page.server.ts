@@ -1,5 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { api } from '#lib/api/index.js';
+import type { CalendarEvent, CopyrightEntry, EventWithCopyright } from '#lib/api/models.js';
 import { getCopyright } from '#lib/util/copyright.js';
 
 function toTs(v: unknown): number {
@@ -9,15 +10,15 @@ function toTs(v: unknown): number {
 }
 
 export const load: PageServerLoad = async ({ fetch, params }) => {
-	const client: any = api(fetch);
+	const client = api(fetch);
 
 	// 1) aktuelles Event laden
-	const eventSource: any = await client.get('/calendar/event/{event_id}', {
+	const eventSource: CalendarEvent = await client.get('/calendar/event/{event_id}', {
 		params: { event_id: params.calslug }
 	});
 
 	// 1.1) Copyright laden (wenn cover vorhanden)
-	let eventCopyright: any = null;
+	let eventCopyright: CopyrightEntry | null = null;
 	if (eventSource?.cover?.documentId) {
 		try {
 			eventCopyright = await getCopyright(eventSource?.cover?.documentId, fetch);
@@ -27,16 +28,16 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 	}
 
 	// 1.2) Event mit Copyright anreichern (eventCopyright ist null, wenn kein cover oder kein Copyright vorhanden)
-	const event: any = {
+	const event: EventWithCopyright = {
 		...eventSource,
 		copyright: eventCopyright
 	};
 
 	// 2) alle Events laden
-	const events: any[] = await client.get('/calendar/events/');
+	const events: CalendarEvent[] = await client.get('/calendar/events/');
 
 	// 3) Chronologisch sortieren (start -> end -> subject)
-	const sorted: any[] = [...events].sort((a: any, b: any) => {
+	const sorted = [...events].sort((a, b) => {
 		const as = toTs(a.start);
 		const bs = toTs(b.start);
 		if (as !== bs) return as - bs;
@@ -50,13 +51,13 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 
 	// 4) Index finden: calslug == event_id (documentId)
 	const currentId = String(event.documentId ?? params.calslug);
-	const idx = sorted.findIndex((e: any) => String(e.documentId) === currentId);
+	const idx = sorted.findIndex((e) => String(e.documentId) === currentId);
 
 	const previousEventSource = idx > 0 ? sorted[idx - 1] : null;
 	const nextEventSource = idx >= 0 && idx < sorted.length - 1 ? sorted[idx + 1] : null;
 
 	// 5) prev/next mit Copyright anreichern (wenn cover vorhanden)
-	let previousEventCopyright: any = null;
+	let previousEventCopyright: CopyrightEntry | null = null;
 	if (previousEventSource?.id !== undefined && previousEventSource?.cover?.documentId) {
 		try {
 			previousEventCopyright = await getCopyright(previousEventSource?.cover?.documentId, fetch);
@@ -64,12 +65,12 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 			// Copyright ist optional; ohne bleibt es null
 		}
 	}
-	const previousEvent: any = {
+	const previousEvent: EventWithCopyright = {
 		...previousEventSource,
 		copyright: previousEventCopyright
 	};
 
-	let nextEventCopyright: any = null;
+	let nextEventCopyright: CopyrightEntry | null = null;
 	if (nextEventSource?.id !== undefined && nextEventSource?.cover?.documentId) {
 		try {
 			nextEventCopyright = await getCopyright(nextEventSource?.cover?.documentId, fetch);
@@ -77,7 +78,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 			// Copyright ist optional; ohne bleibt es null
 		}
 	}
-	const nextEvent: any = {
+	const nextEvent: EventWithCopyright = {
 		...nextEventSource,
 		copyright: nextEventCopyright
 	};

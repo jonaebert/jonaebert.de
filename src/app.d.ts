@@ -7,7 +7,7 @@ declare global {
 	interface Window {
 		// Cloudflare Turnstile (wird per Script nachgeladen, siehe Turnstile.svelte)
 		turnstile?: {
-			render: (container: Element | string, params: any) => string;
+			render: (container: Element | string, params: Record<string, unknown>) => string;
 			reset: (widgetId?: string) => void;
 			remove: (widgetId: string) => void;
 		};

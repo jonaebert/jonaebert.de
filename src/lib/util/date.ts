@@ -1,4 +1,4 @@
-export function FormatDate(isoString: string, type: string) {
+export function FormatDate(isoString: string | null | undefined, type: string) {
 	const monthsshort = [
 		'Jan.',
 		'Feb.',
@@ -27,7 +27,7 @@ export function FormatDate(isoString: string, type: string) {
 		'November',
 		'Dezember'
 	];
-	const date = new Date(isoString);
+	const date = new Date(isoString as string);
 	const day = date.getDate().toString().padStart(2, '0');
 	const monthIndex = date.getMonth();
 	const year = date.getFullYear();

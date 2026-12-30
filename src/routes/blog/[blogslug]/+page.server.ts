@@ -1,5 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { api } from '#lib/api/index.js';
+import type { CopyrightEntry, Post, PostWithCopyright } from '#lib/api/models.js';
 import { getCopyright } from '#lib/util/copyright.js';
 
 function toTs(v: unknown): number {
@@ -9,15 +10,15 @@ function toTs(v: unknown): number {
 }
 
 export const load: PageServerLoad = async ({ fetch, params }) => {
-	const client: any = api(fetch);
+	const client = api(fetch);
 
 	// 1) aktuellen Post laden
-	const postSource: any = await client.get('/blog/post/{post_id}', {
+	const postSource: Post = await client.get('/blog/post/{post_id}', {
 		params: { post_id: params.blogslug }
 	});
 
 	// 1.1) Copyright laden (wenn cover vorhanden)
-	let postCopyright: any = null;
+	let postCopyright: CopyrightEntry | null = null;
 	if (postSource?.cover?.documentId) {
 		try {
 			postCopyright = await getCopyright(postSource?.cover?.documentId, fetch);
@@ -27,7 +28,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 	}
 
 	// 1.2) Post mit Copyright anreichern (postCopyright ist null, wenn kein cover oder kein Copyright vorhanden)
-	const post: any = {
+	const post: PostWithCopyright = {
 		...postSource,
 		copyright: postCopyright
 	};
@@ -36,7 +37,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 	const posts = await client.get('/blog/posts/');
 
 	// 3) Sortierung: neu -> alt (publishedAt fallback createdAt), dann title
-	const sorted = [...posts].sort((a: any, b: any) => {
+	const sorted = [...posts].sort((a, b) => {
 		const at = toTs(a.createdAt);
 		const bt = toTs(b.createdAt);
 		if (at !== bt) return bt - at;
@@ -45,7 +46,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 
 	// 4) Index + prev/next (in der Liste neu->alt)
 	const currentId = String(post.documentId ?? params.blogslug);
-	const idx = sorted.findIndex((p: any) => String(p.documentId) === currentId);
+	const idx = sorted.findIndex((p) => String(p.documentId) === currentId);
 
 	// "previous" = neuerer Beitrag, "next" = älterer Beitrag (weil Liste neu->alt)
 	const previousPostSource = idx > 0 ? sorted[idx - 1] : null;
@@ -53,7 +54,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 
 	// 5) prev/next mit Copyright anreichern (wenn cover vorhanden)
 	// 5.1) previous
-	let previousPostCopyright: any = null;
+	let previousPostCopyright: CopyrightEntry | null = null;
 	if (previousPostSource?.id !== undefined && previousPostSource?.cover?.documentId) {
 		try {
 			previousPostCopyright = await getCopyright(previousPostSource?.cover?.documentId, fetch);
@@ -61,13 +62,13 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 			// Copyright ist optional; ohne bleibt es null
 		}
 	}
-	const previousPost: any = {
+	const previousPost: PostWithCopyright = {
 		...previousPostSource,
 		copyright: previousPostCopyright
 	};
 
 	// 5.2) next
-	let nextPostCopyright: any = null;
+	let nextPostCopyright: CopyrightEntry | null = null;
 	if (nextPostSource?.id !== undefined && nextPostSource?.cover?.documentId) {
 		try {
 			nextPostCopyright = await getCopyright(nextPostSource?.cover?.documentId, fetch);
@@ -75,7 +76,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 			// Copyright ist optional; ohne bleibt es null
 		}
 	}
-	const nextPost: any = {
+	const nextPost: PostWithCopyright = {
 		...nextPostSource,
 		copyright: nextPostCopyright
 	};
