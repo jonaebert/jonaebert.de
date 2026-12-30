@@ -53,8 +53,12 @@
 	<meta property="og:site_name" content="Jona Ebert" />
 	<meta property="og:locale" content="de_DE" />
 	<meta property="og:description" content={description} />
-	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:card" content="summary_large_image" />
 	{#if isStatic}
+		<meta property="og:image" content="{page.url.origin}/og/default.jpg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Jona Ebert, Grüne Politik vor Ort." />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={pageTitleText} />
 		<meta property="og:url" content={canonical} />

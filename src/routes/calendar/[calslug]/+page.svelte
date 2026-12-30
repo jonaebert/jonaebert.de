@@ -167,6 +167,8 @@
 	<meta property="og:url" content={uri.url.href} />
 	{#if event.cover}
 		<meta property="og:image" content={absoluteUrl(getCoverUrl(event.cover, false))} />
+	{:else}
+		<meta property="og:image" content={absoluteUrl('/og/default.jpg')} />
 	{/if}
 	{@html jsonLd(eventLd)}
 </svelte:head>
