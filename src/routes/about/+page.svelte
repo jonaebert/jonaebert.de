@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { je_cms_base_url, name, pronouns, tagline } from '#lib/store.js';
+	import { name, pronouns, tagline } from '#lib/store.js';
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import Image from '#lib/components/ui/Image.svelte';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
@@ -86,102 +86,80 @@
 </script>
 
 <section class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-	<!-- HERO -->
+	<!-- HERO: Tanne mit Höhenlinien und Eck-Kreisen wie auf der Startseite, ohne Video -->
 	<div
-		class="order-1 relative overflow-hidden lg:order-0 lg:col-span-7 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 bg-linear-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-950 p-4 sm:p-6 lg:p-8"
+		class="relative order-1 overflow-hidden rounded-2xl border border-zinc-200/70 bg-tanne p-6 text-white sm:p-8 lg:order-0 lg:col-span-7 lg:p-10 dark:border-zinc-800/70"
 	>
-		<video
-			autoplay
-			muted
-			loop
-			playsinline
-			preload="metadata"
-			poster={`${je_cms_base_url}/uploads/Hero_Video_Teaserimage_a9468bcb38.avif`}
-			class="absolute inset-0 z-0 h-full w-full object-cover motion-reduce:hidden"
+		<svg
+			class="pointer-events-none absolute inset-0 h-full w-full text-white/15"
+			viewBox="0 0 400 400"
+			preserveAspectRatio="xMidYMid slice"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="0.8"
+			aria-hidden="true"
 		>
-			<source src={`${je_cms_base_url}/uploads/herovideo_57c323e489.webm`} type="video/webm" />
-			<source src={`${je_cms_base_url}/uploads/herovideo_05a2d354f6.mp4`} type="video/mp4" />
-			<source src="/home/herovideo.webm" type="video/webm" />
-			<source src="/home/herovideo.mp4" type="video/mp4" />
-		</video>
+			<ellipse cx="300" cy="120" rx="40" ry="26" />
+			<ellipse cx="300" cy="120" rx="80" ry="54" />
+			<ellipse cx="300" cy="120" rx="125" ry="86" />
+			<ellipse cx="300" cy="120" rx="175" ry="120" />
+			<ellipse cx="300" cy="120" rx="230" ry="160" />
+		</svg>
 
-		<div
-			class="absolute inset-0 z-1 bg-black/15 dark:bg-linear-to-b dark:from-zinc-950/85 dark:via-zinc-950/55 dark:to-zinc-950/85"
-		></div>
+		<BubbleBackground ground="tanne" />
 
-		<BubbleBackground preset="hero" className="z-2" />
-
-		<div class="relative z-10 flex flex-col gap-6">
-			<div class="flex items-start justify-between gap-6">
-				<div
-					class="w-full sm:max-w-2xl rounded-2xl p-4 sm:p-5 bg-white/60 backdrop-blur-md border border-white/50 dark:bg-zinc-950/20 dark:backdrop-blur-sm dark:border-white/10"
-				>
-					<div class="eyebrow">
-						<span class="eyebrow-dot"></span>
-						<span>{tagline}</span>
-					</div>
-
-					<h1 class="page-title mt-4 text-zinc-950 dark:text-zinc-50">
-						<span class="text-accent font-bold">{name}</span>
-						<span class="text-zinc-700 dark:text-zinc-300">({pronouns})</span>
-					</h1>
-
-					<h2
-						class="mt-4 text-zinc-900 dark:text-zinc-200 text-xl sm:text-2xl font-medium tracking-tight"
-					>
-						Politik für Klima, Umwelt und Mobilität
-					</h2>
-
-					<p class="mt-3 text-zinc-900/80 dark:text-zinc-400 leading-relaxed">
-						Ich setze mich für eine Stadt ein, die dem Klimawandel entschlossen begegnet und
-						Lebensqualität für alle sichert. Klimaschutz, der Schutz unserer Umwelt und eine
-						nachhaltige Mobilität gehören für mich untrennbar zusammen.
-					</p>
-
-					<p class="mt-3 text-zinc-900/80 dark:text-zinc-400 leading-relaxed">
-						In Braunschweig heißt das: weniger Emissionen, mehr Raum für Menschen und eine
-						Verkehrspolitik, die fair, sicher und zukunftsfähig ist.
-					</p>
-
-					<div class="mt-5 grid grid-cols-1 sm:flex sm:flex-wrap gap-3">
-						<a href="/braunschweig2035" class="btn btn-secondary w-full sm:w-auto">
-							Braunschweig 2035
-						</a>
-						<a href="/contact" class="btn btn-secondary w-full sm:w-auto"> Kontakt </a>
-					</div>
-
-					<div class="mt-6 w-fit">
-						<SocialIcons />
-					</div>
-				</div>
+		<div class="relative flex flex-col gap-6 pb-32 sm:pb-36">
+			<div class="eyebrow-on-image w-fit">
+				<span class="eyebrow-dot"></span>
+				<span>{tagline}</span>
 			</div>
 
-			<div class="grid gap-3 grid-cols-1 sm:grid-cols-3">
-				<div
-					class="w-full sm:max-w-2xl rounded-2xl p-4 sm:p-5 bg-white/60 backdrop-blur-md border border-white/50 dark:bg-zinc-950/20 dark:backdrop-blur-sm dark:border-white/10"
-				>
-					<div class="text-xs text-zinc-500 dark:text-zinc-400">Fokus</div>
-					<div class="mt-1 text-sm font-semibold text-zinc-950 dark:text-zinc-100">
-						Klima · Umwelt · Mobilität
-					</div>
-				</div>
-				<div
-					class="w-full sm:max-w-2xl rounded-2xl p-4 sm:p-5 bg-white/60 backdrop-blur-md border border-white/50 dark:bg-zinc-950/20 dark:backdrop-blur-sm dark:border-white/10"
-				>
-					<div class="text-xs text-zinc-500 dark:text-zinc-400">Ebene</div>
-					<div class="mt-1 text-sm font-semibold text-zinc-950 dark:text-zinc-100">
-						Braunschweig · Kommune
-					</div>
-				</div>
-				<div
-					class="w-full sm:max-w-2xl rounded-2xl p-4 sm:p-5 bg-white/60 backdrop-blur-md border border-white/50 dark:bg-zinc-950/20 dark:backdrop-blur-sm dark:border-white/10"
-				>
-					<div class="text-xs text-zinc-500 dark:text-zinc-400">Ansatz</div>
-					<div class="mt-1 text-sm font-semibold text-zinc-950 dark:text-zinc-100">
-						fair · sicher · zukunftsfähig
-					</div>
-				</div>
+			<div>
+				<h1 class="text-4xl font-extrabold tracking-tight text-balance uppercase sm:text-5xl">
+					{name}
+				</h1>
+				<p class="mt-2 text-lg font-medium text-sand sm:text-xl">{pronouns}</p>
 			</div>
+
+			<div class="max-w-xl">
+				<h2 class="text-xl font-medium tracking-tight sm:text-2xl">
+					Politik für Klima, Umwelt und Mobilität
+				</h2>
+				<p class="mt-3 leading-relaxed text-white/85">
+					Ich setze mich für eine Stadt ein, die dem Klimawandel entschlossen begegnet und
+					Lebensqualität für alle sichert. Klimaschutz, der Schutz unserer Umwelt und eine
+					nachhaltige Mobilität gehören für mich untrennbar zusammen.
+				</p>
+				<p class="mt-3 leading-relaxed text-white/85">
+					In Braunschweig heißt das: weniger Emissionen, mehr Raum für Menschen und eine
+					Verkehrspolitik, die fair, sicher und zukunftsfähig ist.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
+				<a href="/braunschweig2035" class="btn btn-lg bg-white text-tanne hover:bg-sand sm:w-auto">
+					Braunschweig 2035
+				</a>
+				<a
+					href="/contact"
+					class="btn btn-lg text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto"
+				>
+					Kontakt
+				</a>
+			</div>
+
+			<div class="w-fit text-white">
+				<SocialIcons onTanne />
+			</div>
+
+			<dl class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+				{#each [['Fokus', 'Klima · Umwelt · Mobilität'], ['Ebene', 'Braunschweig · Kommune'], ['Ansatz', 'fair · sicher · zukunftsfähig']] as [label, value]}
+					<div class="rounded-2xl border border-white/15 bg-white/5 p-4">
+						<dt class="text-xs text-white/70">{label}</dt>
+						<dd class="mt-1 text-sm font-semibold">{value}</dd>
+					</div>
+				{/each}
+			</dl>
 		</div>
 	</div>
 

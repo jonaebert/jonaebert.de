@@ -265,7 +265,7 @@
 					</div>
 
 					<div class="space-y-3 pt-1">
-						<label class="inline-flex items-center gap-3 select-none">
+						<label class="flex items-center gap-3 select-none">
 							<input
 								type="checkbox"
 								name="barrier"
@@ -280,7 +280,7 @@
 							</span>
 						</label>
 
-						<label class="inline-flex items-center gap-3 select-none">
+						<label class="flex items-center gap-3 select-none">
 							<input
 								type="checkbox"
 								name="privacy"
