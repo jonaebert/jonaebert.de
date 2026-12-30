@@ -458,6 +458,16 @@
 					Union übertragen und verarbeitet werden können.
 				</p>
 
+				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
+					Cloudflare, Inc. hat seinen Sitz in den USA. Nach Angaben von Cloudflare stützt sich die
+					Übermittlung dorthin auf die Zertifizierung unter dem EU-US Data Privacy Framework
+					(Angemessenheitsbeschluss der EU-Kommission). Entfällt diese Zertifizierung, gelten
+					EU-Standardvertragsklauseln. Protokolldaten mit IP-Adressen verarbeitet Cloudflare nach
+					eigenen Angaben für einen begrenzten Zeitraum, Einzelheiten stehen in der verlinkten
+					Datenschutzerklärung. Wir nutzen Cloudflare zur Auslieferung und zur Absicherung der
+					Internetseiten, nicht zur Analyse Ihres Nutzerverhaltens.
+				</p>
+
 				<div class="mt-6 grid gap-4 sm:grid-cols-2">
 					<div
 						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
@@ -556,6 +566,8 @@
 					<p class="mt-3 text-zinc-700 dark:text-zinc-300">
 						<strong>Rechtsgrundlage:</strong> Berechtigtes Interesse an der Sicherung unserer Systeme
 						und dem Schutz vor Missbrauch/Spam, Art. 6 Abs. 1 lit. f DSGVO.
+						Zur Übermittlung in die USA siehe den Hinweis zu Cloudflare im Abschnitt
+						Content-Delivery-Network.
 					</p>
 
 					<p class="mt-3 text-zinc-700 dark:text-zinc-300">
@@ -690,6 +702,18 @@
 					Wir betreiben Onlinepräsenzen innerhalb der nachfolgend aufgelisteten sozialen Netzwerke.
 					Besuchen Sie eine dieser Präsenzen, werden durch den jeweiligen Anbieter Daten erhoben und
 					verarbeitet.
+				</p>
+
+				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
+					Je nach Anbieter können wir mit diesem für die Verarbeitung der Daten der Besucher*innen
+					unserer Präsenz gemeinsam verantwortlich im Sinne von Art. 26 DSGVO sein. Die Verarbeitung
+					auf der Plattform selbst liegt in erster Linie beim Anbieter. Mehrere Anbieter haben ihren
+					Sitz in den USA oder nutzen Dienstleister dort, Ihre Daten können deshalb in Drittländer
+					übermittelt werden. Maßgeblich sind die Angaben der Anbieter in ihren Datenschutzerklärungen
+					(unten verlinkt). Rechtsgrundlage für unsere Öffentlichkeitsarbeit über diese Präsenzen ist
+					unser berechtigtes Interesse an Information und Kommunikation, Art. 6 Abs. 1 lit. f DSGVO.
+					Ihre Rechte können Sie am besten direkt beim jeweiligen Anbieter geltend machen, weil nur
+					dieser Zugriff auf die Daten hat.
 				</p>
 
 				<ul class="mt-5 grid gap-3 sm:grid-cols-2">
