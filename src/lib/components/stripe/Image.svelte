@@ -18,7 +18,7 @@
 	<div class="relative h-auto max-w-lg overflow-hidden rounded-xl">
 		<Image
 			src={getMediaURL(file) ?? ''}
-			srcset={coverSrcset(getMediaURL(file))}
+			srcset={coverSrcset(file?.url ? je_cms_base_url + file.url : undefined)}
 			sizes="(min-width: 512px) 512px, 100vw"
 			loading="lazy"
 			decoding="async"

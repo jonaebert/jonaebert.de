@@ -101,7 +101,7 @@
 					<div class="shrink-0 w-full h-full overflow-hidden">
 						<Image
 							src={getMediaURL(img) ?? ''}
-							srcset={coverSrcset(getMediaURL(img))}
+							srcset={coverSrcset(img?.url ? je_cms_base_url + img.url : undefined)}
 							sizes="(min-width: 512px) 512px, 100vw"
 							alt={img?.alternativeText}
 							classNames="h-full w-full object-cover"
