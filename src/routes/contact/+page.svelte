@@ -10,6 +10,9 @@
 	export let data;
 
 	let turnstileToken: string = '';
+	// Cloudflare Turnstile wird erst nach einem bewussten Klick geladen (Einwilligung).
+	// Vorher geht keine Anfrage an Cloudflare.
+	let spamCheckEnabled = false;
 	let turnstileRef: Turnstile | null = null;
 
 	$: barrierParam = page.url.searchParams.get('barrier');
@@ -303,20 +306,47 @@
 
 							<!-- Row 2: Widget left, Button right (aligned nicely) -->
 							<div class="space-y-2">
-								<Turnstile
-									bind:this={turnstileRef}
-									siteKey={data.turnstileSiteKey}
-									theme="auto"
-									compact
-									on:token={(e) => (turnstileToken = e.detail)}
-									ariaLabel="turnstile-label"
-								/>
+								{#if spamCheckEnabled}
+									<Turnstile
+										bind:this={turnstileRef}
+										siteKey={data.turnstileSiteKey}
+										theme="auto"
+										compact
+										on:token={(e) => (turnstileToken = e.detail)}
+										ariaLabel="turnstile-label"
+									/>
 
-								{#if !turnstileToken}
-									<p id="turnstile-help" class="text-xs text-zinc-600 dark:text-zinc-400">
-										Zum Schutz vor automatisierten Nachrichten. Kein Captcha-Rätsel – nur ein kurzer
-										Check.
-									</p>
+									{#if !turnstileToken}
+										<p id="turnstile-help" class="text-xs text-zinc-600 dark:text-zinc-400">
+											Zum Schutz vor automatisierten Nachrichten. Kein Captcha-Rätsel – nur ein
+											kurzer Check.
+										</p>
+									{/if}
+								{:else}
+									<div
+										class="space-y-3 rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+									>
+										<p id="turnstile-help" class="text-sm text-zinc-800 dark:text-zinc-200">
+											Zum Schutz vor Spam nutze ich den Dienst Cloudflare Turnstile. Er wird erst
+											geladen, wenn du hier klickst. Dabei werden technische Daten wie deine
+											IP-Adresse an Cloudflare in den USA übermittelt. Mehr dazu steht in der
+											<a class="link" href="/legal/privacy#spam-schutz" target="_blank">
+												Datenschutzerklärung
+											</a>.
+										</p>
+										<button
+											type="button"
+											class="btn btn-secondary btn-lg w-full sm:w-auto"
+											aria-describedby="turnstile-help"
+											on:click={() => (spamCheckEnabled = true)}
+										>
+											Sicherheitsbestätigung laden
+										</button>
+										<p class="text-xs text-zinc-600 dark:text-zinc-400">
+											Das möchtest du nicht? Dann schreib mir direkt per E-Mail an
+											<a class="link break-all" href="mailto:{contact.mail}">{contact.mail}</a>.
+										</p>
+									</div>
 								{/if}
 							</div>
 
