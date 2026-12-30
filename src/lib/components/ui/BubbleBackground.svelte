@@ -35,6 +35,27 @@
 	class:bubbles-on-tanne={ground === 'tanne'}
 	aria-hidden={ariaHidden}
 >
+	{#if ground === 'tanne'}
+		<!-- Höhenlinien: Signatur auf allen Tanne-Flächen, laufen hinter Text und Kreisen -->
+		<svg
+			class="absolute inset-0 h-full w-full text-white/15"
+			viewBox="0 0 400 400"
+			preserveAspectRatio="xMidYMid slice"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="0.8"
+			aria-hidden="true"
+		>
+			<ellipse cx="300" cy="120" rx="40" ry="26" />
+			<ellipse cx="300" cy="120" rx="80" ry="54" />
+			<ellipse cx="300" cy="120" rx="125" ry="86" />
+			<ellipse cx="300" cy="120" rx="175" ry="120" />
+			<ellipse cx="300" cy="120" rx="230" ry="160" />
+			<ellipse cx="60" cy="330" rx="36" ry="30" />
+			<ellipse cx="60" cy="330" rx="80" ry="66" />
+			<ellipse cx="60" cy="330" rx="130" ry="104" />
+		</svg>
+	{/if}
 	<div class="bubble bubble-highlight"></div>
 	<div class="bubble bubble-accent"></div>
 	<div class="bubble bubble-dark"></div>

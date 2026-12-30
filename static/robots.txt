@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /calendar/
 Disallow: /blog/category/
 Disallow: /test
 Allow: /

@@ -1,12 +1,12 @@
 import type { PageServerLoad } from './$types';
 import { api } from '#lib/api/index.js';
+import { loadPortraitCopyright } from '#lib/server/portrait.js';
 
 export const load: PageServerLoad = async ({ fetch, params }) => {
 	const client = api(fetch);
 
 	return {
-		posts: client.get('/blog/posts/', { query: { limit: 1 } }),
-		events: client.get('/calendar/events/', { query: { limit: 8 } }),
+		portraitCopyright: loadPortraitCopyright(client),
 		cv: {
 			headings: {
 				main: 'Lebenslauf',
@@ -47,18 +47,18 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 					},
 					{
 						title:
-							'Fraktionsvorsitzende:r der Fraktion BÜNDNIS 90/DIE GRÜNEN im Stadtbezirksrat Nördliche Schunter-/Okeraue (322)',
-						company: 'Stadt Braunschweig',
+							'Fraktionsvorsitzende*r der Fraktion BÜNDNIS 90/DIE GRÜNEN im Stadtbezirksrat Nördliche Schunter-/Okeraue (322)',
+						company: 'BÜNDNIS 90/DIE GRÜNEN Braunschweig',
 						start: '2026-11',
 						end: '',
 						description: [],
 						skills: [],
 						image: 'logo_gruene.svg',
-						link: 'https://braunschweig.de'
+						link: 'https://gruenebs.de/'
 					},
 					{
 						title:
-							'Bürger:inmitglied im Umwelt- und Grünflächenausschuss des Rates der Stadt Braunschweig',
+							'Bürger*inmitglied im Umwelt- und Grünflächenausschuss des Rates der Stadt Braunschweig',
 						company: 'Stadt Braunschweig',
 						start: '2025-04',
 						end: '2026-11',
@@ -133,25 +133,25 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 				],
 				work_experience: [
 					{
-						title: 'IT-Systemadministrator:in (Kommunale Fachanwendungen)',
+						title: 'IT-Systemadministrator*in (Kommunale Fachanwendungen)',
 						company: 'ITEBO GmbH',
 						start: '2024-10',
 						end: '',
 						description: [
 							'Technischer Betrieb und Administration von Web-, Applikations- und Datenbankservern für kommunale Fachanwendungen',
-							'Telefonischer Support für Kund:innen und Anwender:innen der kommunalen Fachanwendungen',
+							'Telefonischer Support für Kund*innen und Anwender*innen der kommunalen Fachanwendungen',
 							'Administration und Installation von Arbeitsplatz- und Serversystemen',
 							'Einspielen von Updates und Patches für kommunale Fachanwendungen',
 							'Überwachung der Systemleistung und -sicherheit sowie Fehlerbehebung bei Störungen',
 							'Optimierung und Automatisierung von Routineaufgaben',
-							'Kommunikation mit Kund:innen, externen Dienstleistern und Lieferanten'
+							'Kommunikation mit Kund*innen, externen Dienstleistern und Lieferanten'
 						],
 						skills: ['Windows', 'Datenbankverwaltung (MSSQL)', 'Kunden-Support', 'VOIS'],
 						image: 'logo_itebo.webp',
 						link: 'https://www.itebo.de'
 					},
 					{
-						title: 'System Administrator:in',
+						title: 'System Administrator*in',
 						company: 'Gingco Systems GmbH',
 						start: '2022-11',
 						end: '2024-10',
@@ -160,7 +160,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 							'Administration Netzwerkumgebung/Firewall',
 							'Administrativer 2nd- und 3rd-Level Support (Remote)',
 							'Performance- und Securitymanagement sowie Analyse und Beseitigung von Störungen',
-							'Kommunikation mit Kund:innen, externen Dienstleistern und Lieferanten',
+							'Kommunikation mit Kund*innen, externen Dienstleistern und Lieferanten',
 							'Verwaltung und Konfiguration von Server-Diensten (Windows, Linux)',
 							'Administration Telefonanlage',
 							'Technische Unterstützung bei der Einführung der ISO 27001',
@@ -179,7 +179,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						link: 'https://gingco.systems'
 					},
 					{
-						title: 'Fachinformatiker:in Anwendungsbetreuung',
+						title: 'Fachinformatiker*in Anwendungsbetreuung',
 						company: 'Luftfahrt-Bundesamt',
 						start: '2021-10',
 						end: '2022-11',
@@ -212,7 +212,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 				],
 				education: [
 					{
-						title: 'Fachinformatiker:in in der Fachrichtung Systemintegration',
+						title: 'Fachinformatiker*in in der Fachrichtung Systemintegration',
 						company: 'STEINEL GmbH',
 						start: '2018-08',
 						end: '2021-06',
@@ -252,7 +252,7 @@ export const load: PageServerLoad = async ({ fetch, params }) => {
 						link: 'https://gruenebs.de'
 					},
 					{
-						title: 'Plakatiermanager:in im Wahlkampfteam Bundestagswahl 2025',
+						title: 'Plakatiermanager*in im Wahlkampfteam Bundestagswahl 2025',
 						company: 'BÜNDNIS 90/DIE GRÜNEN Braunschweig',
 						start: '2024-11',
 						end: '2025-02',

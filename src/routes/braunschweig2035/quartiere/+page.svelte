@@ -60,7 +60,7 @@
 		{
 			titel: 'Nachhaltig bauen und sanieren',
 			beschreibung:
-				'Sanierung und Umnutzung gehen vor Neubau. Wo gebaut wird, setzen wir auf flächensparende Bauweisen, wiederverwendbare und klimaarme Baustoffe sowie auf Modul- und serielles Bauen. Eigentümer:innen sollen durch gute Beratung zu Sanierung, Photovoltaik und neuen Heizungen unterstützt werden, ohne dass Mieten dadurch aus dem Ruder laufen.',
+				'Sanierung und Umnutzung gehen vor Neubau. Wo gebaut wird, setzen wir auf flächensparende Bauweisen, wiederverwendbare und klimaarme Baustoffe sowie auf Modul- und serielles Bauen. Eigentümer*innen sollen durch gute Beratung zu Sanierung, Photovoltaik und neuen Heizungen unterstützt werden, ohne dass Mieten dadurch aus dem Ruder laufen.',
 			icon: 'check',
 			zustaendigkeit: 'rat'
 		}

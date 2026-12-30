@@ -25,7 +25,7 @@
 		{
 			titel: 'Bezahlbar mobil',
 			beschreibung:
-				'Mobilität muss für alle bezahlbar sein. Dafür braucht es günstige Tickets für Schüler:innen, Auszubildende und Studierende, Angebote für Familien, Alleinerziehende und Senior:innen sowie starke Sozialtickets. Langfristig streben wir einen kostenlosen ÖPNV für alle jungen Menschen in Schule, Ausbildung, Studium und Freiwilligendienst an.',
+				'Mobilität muss für alle bezahlbar sein. Dafür braucht es günstige Tickets für Schüler*innen, Auszubildende und Studierende, Angebote für Familien, Alleinerziehende und Senior*innen sowie starke Sozialtickets. Langfristig streben wir einen kostenlosen ÖPNV für alle jungen Menschen in Schule, Ausbildung, Studium und Freiwilligendienst an.',
 			icon: 'donation',
 			zustaendigkeit: 'rat'
 		},

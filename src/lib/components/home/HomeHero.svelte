@@ -13,26 +13,6 @@
 <section
 	class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-tanne text-white dark:border-zinc-800/70"
 >
-	<!-- Höhenlinien -->
-	<svg
-		class="pointer-events-none absolute inset-0 h-full w-full text-white/15"
-		viewBox="0 0 400 400"
-		preserveAspectRatio="xMidYMid slice"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="0.8"
-		aria-hidden="true"
-	>
-		<ellipse cx="300" cy="120" rx="40" ry="26" />
-		<ellipse cx="300" cy="120" rx="80" ry="54" />
-		<ellipse cx="300" cy="120" rx="125" ry="86" />
-		<ellipse cx="300" cy="120" rx="175" ry="120" />
-		<ellipse cx="300" cy="120" rx="230" ry="160" />
-		<ellipse cx="60" cy="330" rx="36" ry="30" />
-		<ellipse cx="60" cy="330" rx="80" ry="66" />
-		<ellipse cx="60" cy="330" rx="130" ry="104" />
-	</svg>
-
 	<BubbleBackground ground="tanne" />
 
 	<div

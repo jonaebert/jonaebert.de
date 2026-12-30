@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { address, contact, name, uri, je_cms_base_url } from '#lib/store.js';
+	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import { page } from '$app/state';
 	import Turnstile from '#lib/components/security/Turnstile.svelte';
@@ -99,22 +100,11 @@
 
 <section>
 	<div
-		class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
-		bg-zinc-950/5 dark:bg-zinc-950"
+		class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-tanne dark:border-zinc-800/70"
 	>
-		<div
-			class="absolute inset-0 bg-cover bg-center"
-			style={`background-image: url(${je_cms_base_url}/uploads/Kontakt_753e525d38.avif);`}
-			aria-hidden="true"
-		></div>
-		<div class="absolute inset-0 bg-zinc-950/45 dark:bg-zinc-950/55" aria-hidden="true"></div>
+		<BubbleBackground ground="tanne" />
 
-		<div
-			class="absolute -top-24 -right-24 h-80 w-80 rounded-full blur-3xl opacity-25 bg-accent"
-			aria-hidden="true"
-		></div>
-
-		<div class="relative p-6 sm:p-10">
+		<div class="relative p-6 pb-24 sm:p-10 sm:pb-24 lg:pb-20">
 			<div class="eyebrow-on-image">
 				<span class="eyebrow-dot"></span>
 				<span>Kontakt</span>
@@ -145,15 +135,7 @@
 				<div class="lg:col-span-4">
 					<div class="flex flex-col gap-3 lg:items-end">
 						<div class="w-fit">
-							<SocialIcons />
-						</div>
-
-						<div
-							class="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full
-							bg-white/10 text-white border border-white/15 backdrop-blur"
-						>
-							<span class="h-2 w-2 rounded-full bg-accent"></span>
-							{submitting === 2 ? 'Versendet' : submitting === 1 ? 'Wird gesendet' : 'Bereit'}
+							<SocialIcons onTanne />
 						</div>
 					</div>
 				</div>
@@ -265,7 +247,7 @@
 					</div>
 
 					<div class="space-y-3 pt-1">
-						<label class="inline-flex items-center gap-3 select-none">
+						<label class="flex items-center gap-3 select-none">
 							<input
 								type="checkbox"
 								name="barrier"
@@ -280,7 +262,7 @@
 							</span>
 						</label>
 
-						<label class="inline-flex items-center gap-3 select-none">
+						<label class="flex items-center gap-3 select-none">
 							<input
 								type="checkbox"
 								name="privacy"
