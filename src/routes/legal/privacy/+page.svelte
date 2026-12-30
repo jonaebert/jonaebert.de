@@ -343,6 +343,7 @@
 					<li>Zeitzonendifferenz zur Greenwich Mean Time (GMT)</li>
 					<li>Zugriffsstatus (HTTP-Status)</li>
 					<li>die übertragene Datenmenge</li>
+					<li>Ihre IP-Adresse</li>
 					<li>der Internet-Service-Provider des zugreifenden Systems</li>
 					<li>der von Ihnen verwendete Browsertyp und dessen Version</li>
 					<li>das von Ihnen verwendete Betriebssystem</li>
@@ -354,6 +355,21 @@
 					protokolliert werden. Die vorgenannten Daten werden als Logfiles auf den Servern unseres
 					Anbieters gespeichert. Dies ist erforderlich, um die Stabilität und Sicherheit des
 					Betriebs unserer Internetseite zu gewährleisten.
+				</p>
+
+				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
+					Auf unserem Server schreibt der vorgeschaltete Proxy Zugriffsprotokolle. Darin stehen
+					Ihre vollständige IP-Adresse, das Herkunftsland, die Kennung Ihres Browsers, die
+					Seite, von der Sie kommen, und die aufgerufene Adresse. Die Protokolle werden nach Größe
+					rotiert: Erreicht die Datei etwa 20 MB, wird sie komprimiert archiviert, wir behalten die
+					fünf neuesten Archive und löschen ältere. Eine feste Zeitspanne gibt es dafür nicht, wie
+					lange Einträge erhalten bleiben, hängt von der Zahl der Besucher ab. Fehlerprotokolle des
+					Proxys bewahren wir 30 Tage auf.
+				</p>
+
+				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
+					Zum Schutz vor Angriffen ist am Proxy zusätzlich ein CrowdSec-Bouncer eingebunden, der
+					eingehende Anfragen anhand der IP-Adresse prüfen kann.
 				</p>
 
 				<div class="mt-6 grid gap-4 sm:grid-cols-2">
