@@ -150,7 +150,7 @@
 				<div class="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
 					<a
 						href="/braunschweig2035"
-						class="btn btn-lg bg-white text-tanne hover:bg-sand sm:w-auto"
+						class="btn btn-lg bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
 					>
 						Braunschweig 2035
 					</a>

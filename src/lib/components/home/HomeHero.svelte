@@ -64,7 +64,10 @@
 			</p>
 
 			<div class="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
-				<a href="/about" class="btn btn-lg bg-white text-tanne hover:bg-sand sm:w-auto">
+				<a
+					href="/about"
+					class="btn btn-lg bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
+				>
 					Über mich
 				</a>
 				<a

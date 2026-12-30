@@ -57,6 +57,7 @@
 	--color-accent-hover: var(--accent-hover);
 	--color-on-accent: var(--on-accent);
 	--color-tanne: var(--tanne);
+	--color-tanne-deep: #003221;
 	--color-klee: var(--klee);
 	--color-grashalm: var(--grashalm);
 	--color-sand: var(--sand);
@@ -105,6 +106,11 @@ body {
 	}
 	.section-title {
 		@apply text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-zinc-50;
+	}
+	/* Grashalm-Balken unter Abschnittsüberschriften */
+	.section-bar::after {
+		content: '';
+		@apply mt-2 block h-1.5 w-14 rounded-full bg-grashalm;
 	}
 	.subsection-title {
 		@apply text-lg font-semibold tracking-tight text-zinc-950 sm:text-xl dark:text-zinc-50;
