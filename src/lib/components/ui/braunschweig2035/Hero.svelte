@@ -3,10 +3,15 @@
 	// Wie der Kopfbereich der Startseite: Tanne mit Eck-Kreisen, die nie unter Text oder Foto liegen.
 	import { je_cms_base_url, name, pronouns } from '#lib/store.js';
 	import Image from '#lib/components/ui/Image.svelte';
+	import { page } from '$app/state';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 
 	// Überschrift der Seite; Standard ist der Seitentitel der Übersicht
 	export let slogan: string = '';
+
+	// Bildnachweis kommt aus dem Layout der Braunschweig-2035-Seiten
+	$: portraitCopyright = page.data.portraitCopyright as
+		Promise<{ label: string; url: string | null } | null> | undefined;
 </script>
 
 <section
@@ -57,6 +62,16 @@
 					classNames="size-full object-cover object-[50%_15%]"
 				/>
 			</div>
+			{#await portraitCopyright then c}
+				{#if c}
+					<p class="text-xs text-white/70">
+						Foto:
+						{#if c.url}<a href={c.url} class="underline underline-offset-2">
+								{c.label}
+							</a>{:else}{c.label}{/if}
+					</p>
+				{/if}
+			{/await}
 			<p class="text-center">
 				<span class="font-bold text-grashalm">{name}</span>
 				<span class="text-sm text-white/80"> ({pronouns})</span>
