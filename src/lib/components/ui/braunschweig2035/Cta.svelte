@@ -14,7 +14,7 @@
 				href="https://gruenebs.de/"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="btn btn-lg bg-sand text-tanne hover:bg-white"
+				class="btn btn-lg bg-grashalm text-tanne-deep hover:bg-grashalm/85"
 			>
 				GRÜNE Braunschweig
 			</a>

@@ -32,7 +32,7 @@
 </script>
 
 <section id="posts" aria-labelledby="posts-title">
-	<h2 id="posts-title" class="section-title">Neueste Beiträge</h2>
+	<h2 id="posts-title" class="section-title section-bar">Neueste Beiträge</h2>
 
 	<Skeleton name="home-posts" {loading}>
 		<div class="mt-5 grid gap-4 sm:grid-cols-2">

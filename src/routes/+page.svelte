@@ -17,7 +17,7 @@
 	<UpcomingEvents {events} />
 
 	<section aria-labelledby="bezirke-title">
-		<h2 id="bezirke-title" class="section-title">Meine Bezirke</h2>
+		<h2 id="bezirke-title" class="section-title section-bar">Meine Bezirke</h2>
 		<div class="mt-5">
 			<BezirksKarte />
 		</div>
@@ -38,7 +38,7 @@
 			</div>
 			<a
 				href="/contact"
-				class="btn btn-primary btn-lg sm:bg-grashalm sm:text-tanne sm:hover:bg-white"
+				class="btn btn-primary btn-lg sm:bg-grashalm sm:text-tanne-deep sm:hover:bg-grashalm/85"
 			>
 				Kontakt aufnehmen
 			</a>
