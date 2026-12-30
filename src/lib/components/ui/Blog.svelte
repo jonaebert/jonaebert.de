@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Image from '#lib/components/ui/Image.svelte';
+	import { coverSrcset } from '#lib/util/cover.js';
 	import Icon from '#lib/components/icons/Icon.svelte';
 	import SocialIcons from './SocialIcons.svelte';
 	import { je_cms_base_url } from '#lib/store.js';
@@ -50,6 +51,8 @@
 							{#if post.copyright !== null}
 								<Image
 									src={coverUrl(post)!}
+									srcset={coverSrcset(coverUrl(post))}
+									sizes="(min-width: 640px) 50vw, 100vw"
 									alt={post.cover?.alternativeText ?? post.title ?? 'Blogbild'}
 									classNames="block w-full aspect-video object-cover"
 									loading="lazy"
@@ -65,6 +68,8 @@
 							{:else}
 								<Image
 									src={coverUrl(post)!}
+									srcset={coverSrcset(coverUrl(post))}
+									sizes="(min-width: 640px) 50vw, 100vw"
 									alt={post.cover?.alternativeText ?? post.title ?? 'Blogbild'}
 									classNames="block w-full aspect-video object-cover"
 									loading="lazy"
