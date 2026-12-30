@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import ThemeToggle from '#lib/components/theme/ThemeToggle.svelte';
 	import { name, pronouns } from '#lib/store.js';
 	import { onMount } from 'svelte';
@@ -6,7 +7,7 @@
 	const navItems = [
 		{ href: '/', label: 'Home' },
 		{ href: '/about', label: 'Über mich' }
-	];
+	] as const;
 
 	let mobileOpen = false;
 
@@ -32,7 +33,7 @@
 	<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 		<!-- Top row -->
 		<div class="h-16 flex items-center justify-between gap-3">
-			<a href="/" class="group flex items-center gap-2 min-w-0" on:click={closeMobile}>
+			<a href={resolve('/')} class="group flex items-center gap-2 min-w-0" on:click={closeMobile}>
 				<img
 					src="/logo/favicon/favicon-96x96.png"
 					width="36"
@@ -61,9 +62,9 @@
 
 				<!-- Desktop nav -->
 				<nav class="hidden md:flex items-center gap-1">
-					{#each navItems as item}
+					{#each navItems as item, idx (idx)}
 						<a
-							href={item.href}
+							href={resolve(item.href)}
 							class="px-3 py-2 rounded-xl text-sm text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100/70 dark:hover:bg-zinc-900/60 transition"
 						>
 							{item.label}
@@ -72,12 +73,14 @@
 				</nav>
 
 				<!-- Mach's Grün -->
-				<a href="/braunschweig2035" class="btn btn-secondary hidden md:inline-flex py-2">
+				<a href={resolve('/braunschweig2035')} class="btn btn-secondary hidden md:inline-flex py-2">
 					Braunschweig 2035
 				</a>
 
 				<!-- Desktop contact -->
-				<a href="/contact" class="btn btn-primary hidden md:inline-flex py-2"> Kontakt </a>
+				<a href={resolve('/contact')} class="btn btn-primary hidden md:inline-flex py-2">
+					Kontakt
+				</a>
 
 				<!-- Mobile menu button -->
 				<button
@@ -127,9 +130,9 @@
 		>
 			<div class="pt-2">
 				<div class="grid gap-1">
-					{#each navItems as item}
+					{#each navItems as item, idx (idx)}
 						<a
-							href={item.href}
+							href={resolve(item.href)}
 							on:click={closeMobile}
 							class="px-3 py-3 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100/70 dark:hover:bg-zinc-900/60 transition"
 						>
@@ -137,11 +140,17 @@
 						</a>
 					{/each}
 
-					<a href="/braunschweig2035" on:click={closeMobile} class="btn btn-secondary mt-1 py-3">
+					<a
+						href={resolve('/braunschweig2035')}
+						on:click={closeMobile}
+						class="btn btn-secondary mt-1 py-3"
+					>
 						Braunschweig 2035
 					</a>
 
-					<a href="/contact" on:click={closeMobile} class="btn btn-primary mt-1 py-3"> Kontakt </a>
+					<a href={resolve('/contact')} on:click={closeMobile} class="btn btn-primary mt-1 py-3">
+						Kontakt
+					</a>
 				</div>
 			</div>
 		</div>

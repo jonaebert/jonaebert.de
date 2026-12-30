@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { je_cms_base_url } from '#lib/store.js';
+	import type { EventWithCopyright } from '#lib/api/models.js';
 	import { FormatDate } from '#lib/util/date.js';
 	import Image from '#lib/components/ui/Image.svelte';
 	import { coverSrcset, THUMB_SIZES } from '#lib/util/cover.js';
@@ -9,7 +11,7 @@
 	import '#lib/bones/index.js';
 	import { isThenable } from '#lib/util/pending.js';
 
-	export let events: any[] | Promise<any[]>;
+	export let events: EventWithCopyright[] | Promise<EventWithCopyright[]>;
 	export let limit: number = 8;
 
 	// Solange die gestreamten Termine noch nicht da sind, zeigt boneyard die Bones.
@@ -25,7 +27,7 @@
 			);
 	}
 
-	function coverUrl(item: any): string | null {
+	function coverUrl(item: EventWithCopyright): string | null {
 		const cover = item?.cover;
 		if (!cover) return null;
 
@@ -54,7 +56,6 @@
 			a.getDate() === b.getDate()
 		);
 	}
-	Promise<any[]>;
 	function isTodayEvent(startIso?: string | null, endIso?: string | null): boolean {
 		if (!startIso) return false;
 		const now = new Date();
@@ -126,7 +127,7 @@
 					{@const today = isTodayEvent(event.start, event.end)}
 					{@const live = isLiveNow(event.start, event.end)}
 					<a
-						href={'/calendar/' + event.documentId}
+						href={resolve('/calendar/[calslug]', { calslug: event.documentId! })}
 						class={`block rounded-xl border transition overflow-hidden
 						${
 							live
@@ -305,7 +306,7 @@
 						</button>
 
 						<a
-							href="/contact"
+							href={resolve('/contact')}
 							class="inline-flex items-center rounded-xl px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition duration-200 ease-in-out"
 						>
 							Problem melden

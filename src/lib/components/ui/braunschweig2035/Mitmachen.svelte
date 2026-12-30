@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	// Gemeinsamer Abschnitt „Machen Sie mit!“ der Braunschweig-2035-Seiten
 	import Icon from '#lib/components/icons/Icon.svelte';
 </script>
@@ -66,7 +67,7 @@
 					Ihre Meinung ist mir wichtig! Teilen Sie mir Ihre Anliegen und Vorschläge für Braunschweig
 					mit.
 				</p>
-				<a href="/contact" class="link font-medium">Kontakt aufnehmen</a>
+				<a href={resolve('/contact')} class="link font-medium">Kontakt aufnehmen</a>
 			</div>
 		</div>
 	</div>

@@ -7,7 +7,7 @@ export type GetJson<
 	Path extends keyof paths,
 	Method extends keyof paths[Path] & string
 > = paths[Path][Method] extends { responses: infer R }
-	? R extends Record<number, any>
+	? R extends Record<number, unknown>
 		? JsonResponse<R[200]> | JsonResponse<R[201]>
 		: never
 	: never;

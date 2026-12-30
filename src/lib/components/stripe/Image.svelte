@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { je_cms_base_url } from '#lib/store.js';
+	import type { Media } from '#lib/api/models.js';
 	import Image from '#lib/components/ui/Image.svelte';
 	import { coverSrcset } from '#lib/util/cover.js';
 
-	export let file: any;
+	export let file: Media;
 
-	function getMediaURL(media: any) {
+	function getMediaURL(media: Media) {
 		if ((media.ext === '.svg' || media.ext === '.avif') && media.url) {
 			return je_cms_base_url + media?.url;
 		} else if (media?.formats?.large?.url) {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { pageTitle } from '#lib/util/title.js';
 	import { je_cms_base_url, uri, img_alte_waage } from '#lib/store.js';
 	import { goto } from '$app/navigation';
@@ -8,10 +9,10 @@
 	import { coverSrcset, COVER_SIZES, THUMB_SIZES } from '#lib/util/cover.js';
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 	import sanitizeHtml from 'sanitize-html';
+	import type { Media } from '#lib/api/models.js';
 
 	export let data;
 	let { event, previousEvent, nextEvent } = data;
-	let sanitizedDescription: string = '';
 	$: sanitizedDescription = sanitizeHtml(String(event?.description ?? ''), {
 		allowedTags: ['b', 'i', 'em', 'strong', 'a', 'p', 'br'],
 		allowedAttributes: {
@@ -25,7 +26,7 @@
 	/* -----------------------------
 	   Event Daten aufbereiten
 	----------------------------- */
-	let badge: any;
+	let badge: ReturnType<typeof stateBadge>;
 
 	$: {
 		const rawEvent = data.event;
@@ -75,7 +76,7 @@
 	/* -----------------------------
 	   Cover Bild
 	----------------------------- */
-	function getCoverUrl(cover: any, highresolution: boolean): string {
+	function getCoverUrl(cover: Media | null | undefined, highresolution: boolean): string {
 		if (!cover) return img_alte_waage;
 
 		if ((cover.ext === '.svg' || cover.ext === '.avif') && cover.url)
@@ -138,7 +139,7 @@
 	   ICS Download
 	----------------------------- */
 	async function downloadICS() {
-		const response = await fetch(`/calendar/${encodeURIComponent(event.documentId)}/ics`);
+		const response = await fetch(`/calendar/${encodeURIComponent(event.documentId!)}/ics`);
 		if (!response.ok) return;
 
 		const blob = await response.blob();
@@ -175,6 +176,7 @@
 	{:else}
 		<meta property="og:image" content={absoluteUrl('/og/default.jpg')} />
 	{/if}
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON-LD mit maskiertem "<" -->
 	{@html jsonLd(eventLd)}
 </svelte:head>
 
@@ -267,8 +269,8 @@
 									copyright={[
 										{
 											enabled: true,
-											name: event.copyright.label,
-											url: event.copyright.url,
+											name: event.copyright?.label,
+											url: event.copyright?.url,
 											size: 'md'
 										}
 									]}
@@ -289,6 +291,7 @@
 
 					{#if event.description}
 						<div class="prose prose-zinc dark:prose-invert max-w-none">
+							<!-- eslint-disable-next-line svelte/no-at-html-tags -- Beschreibung wird mit sanitize-html bereinigt -->
 							{@html sanitizedDescription}
 						</div>
 					{:else}
@@ -306,7 +309,7 @@
 							{#if event.externalEventURL}
 								<button
 									class="btn btn-primary w-full py-2"
-									on:click={() => window.open(event.externalEventURL, '_blank')}
+									on:click={() => window.open(event.externalEventURL as string, '_blank')}
 								>
 									<Icon name="link" classes="h-4 w-4" />
 									<span>Zur Veranstaltungsseite</span>
@@ -396,8 +399,9 @@
 		<div class="grid gap-4 pt-6 sm:pt-8 sm:grid-cols-2">
 			{#if previousEvent && previousEvent?.documentId}
 				<a
-					href={`/calendar/${previousEvent.documentId}`}
-					on:click|preventDefault={() => goto(`/calendar/${previousEvent.documentId}`)}
+					href={resolve('/calendar/[calslug]', { calslug: previousEvent.documentId! })}
+					on:click|preventDefault={() =>
+						goto(resolve('/calendar/[calslug]', { calslug: previousEvent.documentId! }))}
 					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
 				       bg-white dark:bg-zinc-950 p-4 sm:p-5
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
@@ -471,8 +475,9 @@
 
 			{#if nextEvent && nextEvent?.documentId}
 				<a
-					href={`/calendar/${nextEvent.documentId}`}
-					on:click|preventDefault={() => goto(`/calendar/${nextEvent.documentId}`)}
+					href={resolve('/calendar/[calslug]', { calslug: nextEvent.documentId! })}
+					on:click|preventDefault={() =>
+						goto(resolve('/calendar/[calslug]', { calslug: nextEvent.documentId! }))}
 					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
 				       bg-white dark:bg-zinc-950 p-4 sm:p-5
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Image from '#lib/components/ui/Image.svelte';
 	import { img_alte_waage } from '#lib/store.js';
@@ -61,9 +62,11 @@
 					</p>
 
 					<div class="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:gap-3">
-						<a href="/" class="btn btn-neutral w-full sm:w-auto"> Zur Startseite </a>
+						<a href={resolve('/')} class="btn btn-neutral w-full sm:w-auto"> Zur Startseite </a>
 
-						<a href="/contact" class="btn btn-secondary w-full sm:w-auto"> Fehler melden </a>
+						<a href={resolve('/contact')} class="btn btn-secondary w-full sm:w-auto">
+							Fehler melden
+						</a>
 					</div>
 
 					{#if page.status !== 404 && page.error?.message}

@@ -48,7 +48,7 @@
 
 				<nav class="mt-4">
 					<ul class="grid gap-1.5">
-						{#each toc as item}
+						{#each toc as item, idx (idx)}
 							<li>
 								<a
 									href={`#${item.id}`}
@@ -95,7 +95,7 @@
 					>
 						<dt class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">Web</dt>
 						<dd class="mt-1">
-							<a class="link break-all" href={contact.web} rel="me noopener noreferrer">
+							<a class="link break-all" href={contact.web} rel="me noopener noreferrer external">
 								{uri.url.protocol}//{uri.url.host}{contact.web}
 							</a>
 						</dd>
@@ -163,7 +163,7 @@
 				<h2 class="section-title section-bar">Social Media</h2>
 
 				<ul class="mt-5 grid gap-3 sm:grid-cols-2">
-					{#each social as s}
+					{#each social as s, idx (idx)}
 						<li
 							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>

@@ -1,13 +1,15 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	// „Neueste Beiträge“ auf der Startseite: ein großer aktueller Beitrag, zwei kleinere,
 	// auf Wunsch weitere. Die Beiträge kommen gestreamt (Promise); boneyard zeigt bis dahin Bones.
 	import Skeleton from 'boneyard-js/svelte';
 	import '#lib/bones/index.js';
 	import { FormatDate } from '#lib/util/date.js';
 	import Icon from '#lib/components/icons/Icon.svelte';
+	import type { PostWithCopyright } from '#lib/api/models.js';
 	import { isThenable } from '#lib/util/pending.js';
 
-	export let posts: any[] | Promise<any[]>;
+	export let posts: PostWithCopyright[] | Promise<PostWithCopyright[]>;
 
 	let loading = isThenable(posts);
 	let showAll = false;
@@ -25,7 +27,7 @@
 	const label = (type?: string) =>
 		type === 'article' ? 'Artikel' : type === 'comment' ? 'Kommentar' : 'Beitrag';
 
-	const byNewest = (list: any[]) =>
+	const byNewest = (list: PostWithCopyright[]) =>
 		[...list]
 			.filter(Boolean)
 			.sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime());
@@ -48,7 +50,7 @@
 				{#each sorted as post, i (post.id ?? post.documentId)}
 					{#if i === 0}
 						<a
-							href={`/blog/${post.documentId}`}
+							href={resolve('/blog/[blogslug]', { blogslug: post.documentId! })}
 							class="group relative block overflow-hidden rounded-2xl bg-tanne p-6 text-white sm:col-span-2 sm:p-8"
 						>
 							<span
@@ -58,7 +60,7 @@
 							<div class="relative max-w-xl pb-10 sm:pb-4">
 								<div class="eyebrow-on-image">
 									<span class="eyebrow-dot"></span>
-									{label(post.type)} · {FormatDate(post.createdAt, 'date')}
+									{label(post.type as string | undefined)} · {FormatDate(post.createdAt, 'date')}
 								</div>
 								<h3 class="mt-4 text-2xl font-extrabold tracking-tight text-balance sm:text-4xl">
 									{post.title}
@@ -74,11 +76,11 @@
 						</a>
 					{:else if i < 3 || showAll}
 						<a
-							href={`/blog/${post.documentId}`}
+							href={resolve('/blog/[blogslug]', { blogslug: post.documentId! })}
 							class="card group block p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
 						>
 							<div class="text-xs text-zinc-600 dark:text-zinc-400">
-								{label(post.type)} · {FormatDate(post.createdAt, 'date')}
+								{label(post.type as string | undefined)} · {FormatDate(post.createdAt, 'date')}
 							</div>
 							<h3 class="card-title mt-2 line-clamp-2">{post.title}</h3>
 							{#if post.description}

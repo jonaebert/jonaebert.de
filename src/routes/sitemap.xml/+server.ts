@@ -1,5 +1,6 @@
 // Imports
 import { apiBaseUrl } from '#lib/server/env.js';
+import type { CalendarEvent, Post } from '#lib/api/models.js';
 
 const site = 'https://jonaebert.de';
 
@@ -19,7 +20,7 @@ const pages_08 = [
 // Building sitemap
 export async function GET() {
 	// Posts bei jeder Anfrage laden (die URL kommt erst zur Laufzeit aus der Umgebung)
-	let posts: any[] = [];
+	let posts: Post[] = [];
 
 	try {
 		const postsRes = await fetch(`${apiBaseUrl()}/blog/posts/?limit=8`);
@@ -33,7 +34,7 @@ export async function GET() {
 		console.error('Error fetching posts:', error);
 	}
 
-	let events: any[] = [];
+	let events: CalendarEvent[] = [];
 
 	try {
 		const eventsRes = await fetch(`${apiBaseUrl()}/calendar/events/?limit=50`);
@@ -56,8 +57,8 @@ export async function GET() {
 const sitemap = (
 	pages_10: string[],
 	pages_08: string[],
-	posts: any[],
-	events: any[]
+	posts: Post[],
+	events: CalendarEvent[]
 ) => `<?xml version="1.0" encoding="UTF-8" ?>
 <urlset
     xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"

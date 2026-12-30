@@ -2,7 +2,7 @@ import type { PageServerLoad } from './$types';
 import { api } from '#lib/api/index.js';
 import { loadPortraitCopyright } from '#lib/server/portrait.js';
 
-export const load: PageServerLoad = async ({ fetch, params }) => {
+export const load: PageServerLoad = async ({ fetch }) => {
 	const client = api(fetch);
 
 	return {

@@ -15,7 +15,7 @@ function line(value: unknown, max: number): string | null {
 }
 
 // Prüft die Eingaben und übernimmt nur die bekannten Felder. null = ungültig.
-function parsePayload(data: any) {
+function parsePayload(data: Record<string, unknown> | null | undefined) {
 	const barrier = data?.barrier === 'true';
 	const name = line(data?.name, CONTACT_LIMITS.name);
 	const pronouns = line(data?.pronouns ?? '', CONTACT_LIMITS.pronouns);

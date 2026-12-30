@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { name, pronouns, tagline } from '#lib/store.js';
 	import SocialIcons from '#lib/components/ui/SocialIcons.svelte';
 	import Icon from '#lib/components/icons/Icon.svelte';
@@ -8,7 +9,7 @@
 		{ href: '/legal/imprint', label: 'Impressum' },
 		{ href: '/legal/privacy', label: 'Datenschutzerklärung' },
 		{ href: '/contact?barrier=true', label: 'Barriere melden' }
-	];
+	] as const;
 
 	const recLinks = [
 		{ href: 'https://gruenebs.de/', label: 'GRÜNE Braunschweig' },
@@ -45,14 +46,14 @@
 
 					<div class="mt-6 flex flex-wrap gap-3">
 						<a
-							href="/about"
+							href={resolve('/about')}
 							class="btn w-full bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
 						>
 							Über mich
 						</a>
 
 						<a
-							href="/contact"
+							href={resolve('/contact')}
 							class="btn w-full text-sand ring-1 ring-sand/50 ring-inset hover:bg-white/10 sm:w-auto"
 						>
 							Kontakt
@@ -69,10 +70,10 @@
 							</div>
 
 							<nav class="mt-3 flex flex-col">
-								{#each legalLinks as item}
+								{#each legalLinks as item, idx (idx)}
 									<a
 										class="block py-1.5 text-sm text-sand/80 transition hover:text-white hover:underline underline-offset-4"
-										href={item.href}
+										href={resolve(item.href)}
 									>
 										{item.label}
 									</a>
@@ -87,7 +88,7 @@
 							</div>
 
 							<nav class="mt-3 flex flex-col">
-								{#each recLinks as item}
+								{#each recLinks as item, idx (idx)}
 									<a
 										class="block py-1.5 text-sm text-sand/80 transition hover:text-white hover:underline underline-offset-4"
 										href={item.href}

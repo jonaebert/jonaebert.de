@@ -1,12 +1,18 @@
 <script lang="ts">
+	import type { Component } from 'svelte';
 	import { components } from './components';
 
-	export let blocks: Array<any> = [];
+	export let blocks: Array<Record<string, unknown>> = [];
+
+	// Die Blöcke bringen jeweils eigene Props mit; die Komponente wird über __component gewählt.
+	const blockComponent = (block: Record<string, unknown>) =>
+		components[String(block.__component)] as Component<Record<string, unknown>> | undefined;
 </script>
 
-{#each blocks as block}
-	{#if components[block.__component]}
-		<svelte:component this={components[block.__component]} {...block} />
+{#each blocks as block, idx (idx)}
+	{@const Block = blockComponent(block)}
+	{#if Block}
+		<svelte:component this={Block} {...block} />
 	{:else}
 		<div class="my-4">
 			<div

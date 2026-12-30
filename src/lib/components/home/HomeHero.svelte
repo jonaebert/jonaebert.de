@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	// Kopfbereich der Startseite (Neugestaltung 12/2026): Name groß auf Tanne, Höhenlinien und
 	// Eck-Kreise, dazu das runde Portrait. Kreise liegen nie unter Text, Buttons oder dem Foto:
 	// unten bleibt Platz frei (pb-40), das Portrait sitzt oben.
@@ -21,7 +22,7 @@
 	>
 		<div class="flex shrink-0 flex-col items-start gap-2 lg:mr-6 lg:items-center">
 			<a
-				href="/about"
+				href={resolve('/about')}
 				class="block size-28 shrink-0 overflow-hidden rounded-full bg-sand ring-4 ring-sand/90 transition-transform duration-500 hover:scale-105 motion-reduce:transition-none sm:size-36 lg:size-60"
 				aria-label="Über {name}"
 			>
@@ -39,7 +40,7 @@
 				{#if c}
 					<p class="text-xs text-white/70">
 						Foto:
-						{#if c.url}<a href={c.url} class="underline underline-offset-2">
+						{#if c.url}<a href={c.url} rel="external" class="underline underline-offset-2">
 								{c.label}
 							</a>{:else}{c.label}{/if}
 					</p>
@@ -68,19 +69,19 @@
 
 			<div class="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
 				<a
-					href="/about"
+					href={resolve('/about')}
 					class="btn btn-lg bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
 				>
 					Über mich
 				</a>
 				<a
-					href="/braunschweig2035"
+					href={resolve('/braunschweig2035')}
 					class="btn btn-lg text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto"
 				>
 					Braunschweig 2035
 				</a>
 				<a
-					href="/contact"
+					href={resolve('/contact')}
 					class="btn btn-lg text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto"
 				>
 					Kontakt

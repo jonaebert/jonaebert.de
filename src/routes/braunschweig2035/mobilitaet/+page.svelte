@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import Mitmachen from '#lib/components/ui/braunschweig2035/Mitmachen.svelte';
 	import Cta from '#lib/components/ui/braunschweig2035/Cta.svelte';
 	import Hero from '#lib/components/ui/braunschweig2035/Hero.svelte';
@@ -106,7 +107,7 @@
 		</p>
 
 		<div class="grid gap-8 md:grid-cols-2">
-			{#each themenbereiche as bereich}
+			{#each themenbereiche as bereich, idx (idx)}
 				<div class="card-muted p-6">
 					<div
 						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
@@ -130,7 +131,7 @@
 				Beispielprojekte in <span class="text-accent">Braunschweig</span>
 			</h2>
 			<div class="grid gap-8 md:grid-cols-2">
-				{#each beispiele as beispiel}
+				{#each beispiele as beispiel, idx (idx)}
 					<div class="card p-6">
 						<div class="flex flex-wrap items-center gap-2 mb-3">
 							<h3 class="subsection-title">{beispiel.titel}</h3>
@@ -155,7 +156,7 @@
 
 	<!-- Zurück zu den Themen -->
 	<div class="px-4 sm:px-6 lg:px-8">
-		<a href="/braunschweig2035#themen" class="btn btn-secondary btn-lg">
+		<a href={resolve('/braunschweig2035#themen')} class="btn btn-secondary btn-lg">
 			<Icon name="arrow-left" classes="h-5 w-5" />
 			Alle Themen ansehen
 		</a>

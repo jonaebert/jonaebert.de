@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import Mitmachen from '#lib/components/ui/braunschweig2035/Mitmachen.svelte';
 	import Cta from '#lib/components/ui/braunschweig2035/Cta.svelte';
 	import Hero from '#lib/components/ui/braunschweig2035/Hero.svelte';
@@ -38,7 +39,7 @@
 						Bis 2035 soll Braunschweig klimaneutral werden – mit sozialem Ausgleich und innovativen
 						Lösungen für die Bereiche Energie, Verkehr und Bauen.
 					</p>
-					<a href="/braunschweig2035/climate" class="link inline-block py-1 font-medium">
+					<a href={resolve('/braunschweig2035/climate')} class="link inline-block py-1 font-medium">
 						Mehr erfahren
 					</a>
 				</div>
@@ -55,7 +56,10 @@
 						Entsiegelung vorantreiben, Grünflächen erhalten und lebendige Nachbarschaften für alle
 						Generationen fördern. Für eine klimaresiliente Stadt, in der alle gut leben können!
 					</p>
-					<a href="/braunschweig2035/quartiere" class="link inline-block py-1 font-medium">
+					<a
+						href={resolve('/braunschweig2035/quartiere')}
+						class="link inline-block py-1 font-medium"
+					>
 						Mehr erfahren
 					</a>
 				</div>
@@ -72,7 +76,10 @@
 						Sichere Rad- und Fußwege, ein attraktiver ÖPNV und mehr Verkehrsberuhigung sind wichtig,
 						damit sich alle gut und sicher in der Stadt fortbewegen können.
 					</p>
-					<a href="/braunschweig2035/mobilitaet" class="link inline-block py-1 font-medium">
+					<a
+						href={resolve('/braunschweig2035/mobilitaet')}
+						class="link inline-block py-1 font-medium"
+					>
 						Mehr erfahren
 					</a>
 				</div>
@@ -104,7 +111,7 @@
 			<Blog {posts} limit={4} />
 
 			<div class="text-center mt-12">
-				<a href="/#posts" class="btn btn-lg btn-secondary"> Alle Beiträge anzeigen </a>
+				<a href={resolve('/#posts')} class="btn btn-lg btn-secondary"> Alle Beiträge anzeigen </a>
 			</div>
 		</div>
 	</section>

@@ -1,14 +1,17 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import Image from '#lib/components/ui/Image.svelte';
 	import { coverSrcset } from '#lib/util/cover.js';
 	import Icon from '#lib/components/icons/Icon.svelte';
+	import type { IconName } from '#lib/components/icons/Icon.svelte';
 	import SocialIcons from './SocialIcons.svelte';
 	import { je_cms_base_url } from '#lib/store.js';
+	import type { PostWithCopyright } from '#lib/api/models.js';
 	import Skeleton from 'boneyard-js/svelte';
 	import '#lib/bones/index.js';
 	import { isThenable } from '#lib/util/pending.js';
 
-	export let posts: any[] | Promise<any[]>;
+	export let posts: PostWithCopyright[] | Promise<PostWithCopyright[]>;
 	export let limit: number = 4;
 
 	// Solange die gestreamten Beiträge noch nicht da sind, zeigt boneyard die Bones.
@@ -24,7 +27,7 @@
 			);
 	}
 
-	function coverUrl(item: any): string | null {
+	function coverUrl(item: PostWithCopyright): string | null {
 		const cover = item?.cover;
 		if (!cover) return null;
 
@@ -43,7 +46,7 @@
 		{:then ps}
 			{#each ps.slice(0, limit) as post (post.id ?? post.documentId)}
 				<a
-					href={`/blog/${post.documentId}`}
+					href={resolve('/blog/[blogslug]', { blogslug: post.documentId! })}
 					class="group block rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 overflow-hidden bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 hover:dark:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
 				>
 					{#if coverUrl(post)}
@@ -90,7 +93,7 @@
 						<div
 							class="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full bg-accent/10 text-accent border border-accent/30"
 						>
-							<Icon name={post.type} classes="h-4 w-4" />
+							<Icon name={post.type as IconName} classes="h-4 w-4" />
 							{#if post.type == 'article'}
 								Artikel
 							{:else if post.type == 'comment'}
@@ -145,7 +148,7 @@
 							</button>
 
 							<a
-								href="/contact"
+								href={resolve('/contact')}
 								class="inline-flex items-center rounded-xl px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition duration-200 ease-in-out"
 							>
 								Problem melden

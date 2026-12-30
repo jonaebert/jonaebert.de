@@ -73,7 +73,6 @@
 			{#each ordered as b, i (b.num)}
 				{@const mine = meine.get(b.num)}
 				{#if mine}
-					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 					<path
 						d={b.d}
 						role="button"

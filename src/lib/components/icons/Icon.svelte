@@ -198,5 +198,6 @@
 		<title>{title}</title>
 	{/if}
 
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- feste SVG-Pfade aus dem Icon-Katalog -->
 	{@html d}
 </svg>
