@@ -23,14 +23,14 @@
 	</section>
 
 	<section
-		class="card-muted flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+		class="flex flex-col items-start gap-4 rounded-2xl bg-tanne p-6 text-sand sm:flex-row sm:items-center sm:justify-between sm:p-8"
 	>
 		<div>
-			<h2 class="section-title">Sprechen Sie mich an</h2>
-			<p class="mt-1 text-zinc-600 dark:text-zinc-400">
-				Ich habe ein offenes Ohr für Ihre Anliegen.
-			</p>
+			<h2 class="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+				Sprechen Sie mich an
+			</h2>
+			<p class="mt-1 text-sand/90">Ich habe ein offenes Ohr für Ihre Anliegen.</p>
 		</div>
-		<a href="/contact" class="btn btn-primary btn-lg">Kontakt aufnehmen</a>
+		<a href="/contact" class="btn btn-lg bg-sand text-tanne hover:bg-white">Kontakt aufnehmen</a>
 	</section>
 </div>

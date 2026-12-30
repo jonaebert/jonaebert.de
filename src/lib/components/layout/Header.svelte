@@ -28,7 +28,7 @@
 </script>
 
 <header
-	class="sticky top-0 z-50 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-white/70 dark:bg-zinc-950/60 backdrop-blur"
+	class="sticky top-0 z-50 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-sand/70 dark:bg-zinc-950/60 backdrop-blur"
 >
 	<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 		<!-- Top row -->
@@ -78,7 +78,7 @@
 				</a>
 
 				<!-- Desktop contact -->
-				<a href="/contact" class="btn btn-neutral hidden md:inline-flex py-2"> Kontakt </a>
+				<a href="/contact" class="btn btn-primary hidden md:inline-flex py-2"> Kontakt </a>
 
 				<!-- Mobile menu button -->
 				<button
@@ -142,7 +142,7 @@
 						Braunschweig 2035
 					</a>
 
-					<a href="/contact" on:click={closeMobile} class="btn btn-neutral mt-1 py-3"> Kontakt </a>
+					<a href="/contact" on:click={closeMobile} class="btn btn-primary mt-1 py-3"> Kontakt </a>
 				</div>
 			</div>
 		</div>

@@ -12,6 +12,9 @@
 	} from '@fortawesome/free-brands-svg-icons'; // For new Icons: https://fontawesome.com/search
 	import { faRss } from '@fortawesome/free-solid-svg-icons';
 
+	/** Auf Tanne-Grund (z. B. Footer): helle, zurückhaltende Kreise statt Akzentfarbe. */
+	export let onTanne = false;
+
 	type SocialLink = {
 		href: string;
 		icon: any;
@@ -35,7 +38,7 @@
 	];
 </script>
 
-<div class="grid grid-cols-4 sm:grid-cols-5 gap-3">
+<div class="grid grid-cols-5 gap-2 sm:gap-3">
 	{#each socialLinks as { href, icon, label }}
 		<a
 			{href}
@@ -43,7 +46,9 @@
 			rel="noopener noreferrer"
 			aria-label={label}
 			title={label}
-			class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-accent text-on-accent transition-all duration-300 hover:scale-110 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+			class="inline-flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 {onTanne
+				? 'bg-white/10 text-sand ring-1 ring-sand/40 hover:bg-white/20 focus-visible:ring-sand focus-visible:ring-offset-tanne'
+				: 'bg-accent text-on-accent hover:bg-accent-hover focus-visible:ring-accent'}"
 		>
 			<Fa {icon} size="lg" />
 		</a>

@@ -11,7 +11,7 @@
 </script>
 
 <section
-	class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-tanne text-white dark:border-zinc-800/70 dark:bg-zinc-900"
+	class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-tanne text-white dark:border-zinc-800/70"
 >
 	<!-- Höhenlinien -->
 	<svg
@@ -73,7 +73,7 @@
 			<h1 class="mt-4 text-5xl font-extrabold tracking-tight text-balance uppercase sm:text-6xl">
 				{name}
 			</h1>
-			<p class="mt-2 text-lg font-medium text-grashalm sm:text-xl">
+			<p class="mt-2 text-lg font-medium text-sand sm:text-xl">
 				{pronouns} · Rat und Stadtbezirksrat Braunschweig
 			</p>
 

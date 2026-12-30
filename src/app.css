@@ -144,10 +144,10 @@ body {
 	}
 	/* Kleiner Kasten, z. B. in Sidebars */
 	.box {
-		@apply rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40;
+		@apply rounded-xl border border-zinc-200/70 bg-white/60 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40;
 	}
 	.card-muted {
-		@apply rounded-2xl border border-zinc-200/70 bg-zinc-50 dark:border-zinc-800/70 dark:bg-zinc-900/40;
+		@apply rounded-2xl border border-zinc-200/70 bg-white/60 dark:border-zinc-800/70 dark:bg-zinc-900/40;
 	}
 
 	/* Buttons */

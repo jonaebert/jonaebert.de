@@ -49,7 +49,7 @@
 					{#if i === 0}
 						<a
 							href={`/blog/${post.documentId}`}
-							class="group relative block overflow-hidden rounded-2xl bg-tanne p-6 text-white sm:col-span-2 sm:p-8 dark:bg-zinc-900 dark:ring-1 dark:ring-zinc-800"
+							class="group relative block overflow-hidden rounded-2xl bg-tanne p-6 text-white sm:col-span-2 sm:p-8"
 						>
 							<span
 								class="pointer-events-none absolute -right-16 -bottom-16 size-44 rounded-full bg-grashalm opacity-80 sm:size-56"
