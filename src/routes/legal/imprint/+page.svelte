@@ -66,7 +66,7 @@
 		<!-- Content -->
 		<div class="grid gap-6 min-w-0">
 			<section id="tmg" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Angaben gemäß § 5 Digitale-Dienste-Gesetz</h2>
+				<h2 class="section-title section-bar">Angaben gemäß § 5 Digitale-Dienste-Gesetz</h2>
 
 				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
@@ -77,7 +77,7 @@
 			</section>
 
 			<section id="contact" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Kontakt</h2>
+				<h2 class="section-title section-bar">Kontakt</h2>
 
 				<dl class="mt-5 grid gap-4 sm:grid-cols-2">
 					<div
@@ -114,7 +114,7 @@
 			</section>
 
 			<section id="responsible" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+				<h2 class="section-title section-bar">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
 
 				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
@@ -125,7 +125,7 @@
 			</section>
 
 			<section id="disclaimer" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Haftungsausschluss</h2>
+				<h2 class="section-title section-bar">Haftungsausschluss</h2>
 
 				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
@@ -157,7 +157,7 @@
 			</section>
 
 			<section id="social" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Social Media</h2>
+				<h2 class="section-title section-bar">Social Media</h2>
 
 				<ul class="mt-5 grid gap-3 sm:grid-cols-2">
 					{#each social as s}

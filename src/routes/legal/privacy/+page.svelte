@@ -121,7 +121,7 @@
 
 			<!-- Controller -->
 			<section id="controller" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Wer bei uns für die Datenverarbeitung verantwortlich ist</h2>
+				<h2 class="section-title section-bar">Wer bei uns für die Datenverarbeitung verantwortlich ist</h2>
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Verantwortlich für die Datenverarbeitung ist:
@@ -153,7 +153,7 @@
 			<!-- Rights -->
 			<section id="rights" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
 				<div class="flex items-start justify-between gap-4">
-					<h2 class="section-title">Ihre Rechte nach der DSGVO</h2>
+					<h2 class="section-title section-bar">Ihre Rechte nach der DSGVO</h2>
 					<span
 						class="hidden sm:inline-flex rounded-full px-3 py-1 text-xs ring-1 ring-inset ring-accent/40 text-accent"
 					>
@@ -267,7 +267,7 @@
 
 			<!-- Deletion -->
 			<section id="deletion" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Wann löschen wir Ihre Daten?</h2>
+				<h2 class="section-title section-bar">Wann löschen wir Ihre Daten?</h2>
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Wir löschen Ihre Daten dann, wenn wir diese nicht mehr brauchen oder Sie uns dies
@@ -318,7 +318,7 @@
 
 			<!-- Hosting -->
 			<section id="hosting" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Webhosting</h2>
+				<h2 class="section-title section-bar">Webhosting</h2>
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Wir bedienen uns zum Vorhalten unserer Internetseiten eines Anbieters, auf dessen Server
@@ -360,6 +360,22 @@
 					wird die IP-Adresse für einige Stunden gesperrt. Die zugehörigen Alarme mit IP-Adresse
 					liegen in einer Datenbank auf einem weiteren eigenen Server. Dort bleibt eine begrenzte
 					Anzahl von Alarmen (5.000) erhalten, danach wird der jeweils älteste gelöscht.
+				</p>
+
+				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
+					Zusätzlich meldet CrowdSec auffällige IP-Adressen (mit Zeitpunkt und Art des Vorfalls) an
+					den zentralen Dienst der CrowdSec SAS, 20 rue Maurice Arnoux, 92120 Montrouge, Frankreich.
+					Damit schützen wir unsere Systeme und tragen zum Schutz anderer Betreiber bei. Rechtsgrundlage
+					ist unser berechtigtes Interesse an der Sicherheit des Betriebs (Art. 6 Abs. 1 lit. f
+					DSGVO). Nach Angaben von CrowdSec werden gemeldete IP-Adressen bis zu drei Monate
+					identifizierbar gespeichert und danach schrittweise unkenntlich gemacht. Weitere
+					Informationen finden Sie in der
+					<a
+						class="link"
+						href="https://crowdsec.net/privacy-policy"
+						target="_blank"
+						rel="noopener noreferrer">Datenschutzerklärung von CrowdSec</a
+					>.
 				</p>
 
 				<div class="mt-6 grid gap-4 sm:grid-cols-2">
@@ -424,7 +440,7 @@
 
 			<!-- CDN -->
 			<section id="cdn" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Content-Delivery-Network</h2>
+				<h2 class="section-title section-bar">Content-Delivery-Network</h2>
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Wir benutzen zum Ausspielen unserer Internetseiten ein Content-Delivery-Network (CDN). Ein
@@ -505,7 +521,7 @@
 
 			<!-- Contact -->
 			<section id="contact" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Kontaktaufnahme</h2>
+				<h2 class="section-title section-bar">Kontaktaufnahme</h2>
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Soweit Sie uns über E-Mail, Soziale Medien, Telefon, Fax, Post, unser Kontaktformular oder
@@ -636,7 +652,7 @@
 
 			<!-- Content services -->
 			<section id="content-services" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Content-Dienste</h2>
+				<h2 class="section-title section-bar">Content-Dienste</h2>
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Bilder, Schriftarten und die Karte der Stadtbezirke werden von unseren eigenen Servern
@@ -663,7 +679,7 @@
 
 			<!-- Social -->
 			<section id="social" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Unsere Onlinepräsenzen bei sozialen Netzwerken</h2>
+				<h2 class="section-title section-bar">Unsere Onlinepräsenzen bei sozialen Netzwerken</h2>
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Wir betreiben Onlinepräsenzen innerhalb der nachfolgend aufgelisteten sozialen Netzwerke.
@@ -695,7 +711,7 @@
 
 			<!-- Local storage -->
 			<section id="local-storage" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Lokale Speicherung im Browser</h2>
+				<h2 class="section-title section-bar">Lokale Speicherung im Browser</h2>
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Wenn Sie über den Umschalter zwischen hellem und dunklem Design wählen, speichert Ihr
 					Browser diese Auswahl lokal auf Ihrem Gerät (localStorage, Eintrag „theme“). Die Auswahl
@@ -706,7 +722,7 @@
 
 			<!-- Security -->
 			<section id="security" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Sicherheitsmaßnahmen</h2>
+				<h2 class="section-title section-bar">Sicherheitsmaßnahmen</h2>
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Wir treffen technische und organisatorische Sicherheitsmaßnahmen nach dem Stand der
 					Technik, um die Vorschriften der Datenschutzgesetze einzuhalten und Ihre Daten gegen
@@ -716,7 +732,7 @@
 
 			<!-- Updates -->
 			<section id="updates" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
-				<h2 class="section-title">Aktualität und Änderung dieser Datenschutzerklärung</h2>
+				<h2 class="section-title section-bar">Aktualität und Änderung dieser Datenschutzerklärung</h2>
 
 				<p class="mt-4 text-zinc-700 dark:text-zinc-300">
 					Diese Datenschutzerklärung ist aktuell gültig und hat den Stand <strong
