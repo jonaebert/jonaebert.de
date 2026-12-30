@@ -1,7 +1,6 @@
 <script lang="ts">
 	import ThemeToggle from '#lib/components/theme/ThemeToggle.svelte';
-	import Image from '#lib/components/ui/Image.svelte';
-	import { logo_small_clear, name, pronouns } from '#lib/store.js';
+	import { name, pronouns } from '#lib/store.js';
 	import { onMount } from 'svelte';
 
 	const navItems = [
@@ -34,13 +33,15 @@
 		<!-- Top row -->
 		<div class="h-16 flex items-center justify-between gap-3">
 			<a href="/" class="group flex items-center gap-2 min-w-0" on:click={closeMobile}>
-				<div class="h-9 w-9 shrink-0 rounded-xl bg-accent flex items-center justify-center">
-					<Image
-						src={logo_small_clear}
-						alt="Logo von {name}"
-						classNames="h-full w-full rounded-full cover object-center"
-					/>
-				</div>
+				<img
+					src="/logo/favicon/favicon-96x96.png"
+					srcset="/logo/favicon/favicon-96x96.png 96w, /logo/favicon/favicon-256x256.png 256w"
+					sizes="36px"
+					width="36"
+					height="36"
+					alt=""
+					class="h-9 w-9 shrink-0"
+				/>
 
 				<!-- Title block -->
 				<div class="min-w-0 leading-tight">
