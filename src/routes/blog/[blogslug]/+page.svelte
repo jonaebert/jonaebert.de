@@ -5,6 +5,7 @@
 	import { je_cms_base_url, uri } from '#lib/store.js';
 	import { FormatDate } from '#lib/util/date.js';
 	import Image from '#lib/components/ui/Image.svelte';
+	import { coverSrcset, COVER_SIZES, THUMB_SIZES } from '#lib/util/cover.js';
 	import Renderer from '#lib/components/stripe/Renderer.svelte';
 	import { Icon } from '#lib/components/icons/index.js';
 	import SharePanel from '#lib/components/ui/SharePanel.svelte';
@@ -203,6 +204,9 @@
 						>
 							<Image
 								src={getCoverUrl(post.cover, true) ?? ''}
+								srcset={coverSrcset(getCoverUrl(post.cover, true))}
+								sizes={COVER_SIZES}
+								fetchpriority="high"
 								alt={post.cover.alternativeText ?? ''}
 								classNames="w-full h-auto"
 								copyright={post?.copyright
@@ -281,6 +285,8 @@
 							{#if previousPost?.copyright !== null}
 								<Image
 									src={getCoverUrl(previousPost.cover, false)!}
+									srcset={coverSrcset(getCoverUrl(previousPost.cover, false))}
+									sizes={THUMB_SIZES}
 									alt={previousPost.cover?.alternativeText ?? previousPost.title}
 									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
@@ -296,6 +302,8 @@
 							{:else}
 								<Image
 									src={getCoverUrl(previousPost.cover, false)!}
+									srcset={coverSrcset(getCoverUrl(previousPost.cover, false))}
+									sizes={THUMB_SIZES}
 									alt={previousPost.cover?.alternativeText ?? previousPost.title}
 									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
@@ -346,6 +354,8 @@
 							{#if nextPost?.copyright !== null}
 								<Image
 									src={getCoverUrl(nextPost.cover, false)!}
+									srcset={coverSrcset(getCoverUrl(nextPost.cover, false))}
+									sizes={THUMB_SIZES}
 									alt={nextPost.cover?.alternativeText ?? nextPost.title}
 									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
@@ -361,6 +371,8 @@
 							{:else}
 								<Image
 									src={getCoverUrl(nextPost.cover, false)!}
+									srcset={coverSrcset(getCoverUrl(nextPost.cover, false))}
+									sizes={THUMB_SIZES}
 									alt={nextPost.cover?.alternativeText ?? nextPost.title}
 									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"

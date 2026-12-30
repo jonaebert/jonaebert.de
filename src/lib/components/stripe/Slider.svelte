@@ -96,12 +96,13 @@
 				class="flex transition-transform duration-1000 ease-in-out w-full h-full"
 				style:transform={`translateX(-${currentImage * 100}%)`}
 			>
-				{#each files as img}
+				{#each files as img, i}
 					<div class="shrink-0 w-full h-full overflow-hidden">
 						<Image
 							src={getMediaURL(img) ?? ''}
 							alt={img?.alternativeText}
 							classNames="h-full w-full object-cover"
+							loading={i === 0 ? undefined : 'lazy'}
 							copyright={[{ enabled: false, name: '', url: '', size: '' }]}
 						/>
 					</div>

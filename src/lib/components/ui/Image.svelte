@@ -15,6 +15,8 @@
 		| null
 		| undefined = [];
 	export let fill: boolean = false;
+	export let srcset: string | undefined = undefined;
+	export let sizes: string | undefined = undefined;
 
 	export let loading: 'eager' | 'lazy' | null | undefined = undefined;
 	export let decoding: 'sync' | 'async' | 'auto' | null | undefined = undefined;
@@ -30,6 +32,8 @@
 	<div class={`overflow-hidden ${fill ? 'w-full h-full' : ''}`}>
 		<img
 			{src}
+			{srcset}
+			{sizes}
 			{alt}
 			class={`block ${fill ? 'w-full h-full' : 'max-w-full'} ${classNames}`}
 			{loading}

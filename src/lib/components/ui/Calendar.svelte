@@ -2,6 +2,7 @@
 	import { je_cms_base_url } from '#lib/store.js';
 	import { FormatDate } from '#lib/util/date.js';
 	import Image from '#lib/components/ui/Image.svelte';
+	import { coverSrcset, THUMB_SIZES } from '#lib/util/cover.js';
 	import Icon from '#lib/components/icons/Icon.svelte';
 	import SocialIcons from './SocialIcons.svelte';
 	import Skeleton from 'boneyard-js/svelte';
@@ -152,6 +153,8 @@
 									{#if event.copyright !== null}
 										<Image
 											src={coverUrl(event)!}
+											srcset={coverSrcset(coverUrl(event))}
+											sizes={THUMB_SIZES}
 											alt={event.cover?.alternativeText ?? event.subject}
 											classNames="h-16 w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 											loading="lazy"
@@ -167,6 +170,8 @@
 									{:else}
 										<Image
 											src={coverUrl(event)!}
+											srcset={coverSrcset(coverUrl(event))}
+											sizes={THUMB_SIZES}
 											alt={event.cover?.alternativeText ?? event.subject}
 											classNames="h-16 w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 											loading="lazy"
