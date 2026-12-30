@@ -45,6 +45,12 @@
 		return rel ? (rel.startsWith('http') ? rel : je_cms_base_url + rel) : null;
 	}
 
+	// Originalbild für Vorschauen (og:image, JSON-LD); die Anzeige nutzt getCoverUrl
+	function metaImage(cover: Media | null | undefined): string | undefined {
+		if (!cover?.url) return absoluteUrl(getCoverUrl(cover, false));
+		return absoluteUrl(ogImageSrc(je_cms_base_url + cover.url));
+	}
+
 	function absoluteUrl(u: string | null | undefined): string | undefined {
 		if (!u) return undefined;
 		return u.startsWith('http') ? u : uri.url.origin + u;
@@ -60,7 +66,7 @@
 		'@type': 'Article',
 		headline: post?.title,
 		description,
-		image: ogImageSrc(absoluteUrl(getCoverUrl(post?.cover, false))),
+		image: metaImage(post?.cover),
 		datePublished: post?.publishedAt ?? post?.createdAt,
 		dateModified: post?.updatedAt,
 		mainEntityOfPage: uri.url.href,
@@ -113,7 +119,7 @@
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={uri.url.href} />
 	{#if post?.cover}
-		<meta property="og:image" content={ogImageSrc(absoluteUrl(getCoverUrl(post.cover, false)))} />
+		<meta property="og:image" content={metaImage(post.cover)} />
 	{:else}
 		<meta property="og:image" content={absoluteUrl('/og/default.jpg')} />
 	{/if}

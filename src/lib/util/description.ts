@@ -3,12 +3,12 @@ import { defaultDescription } from '#lib/util/title.js';
 const MAX_LENGTH = 155;
 
 /** Text auf Suchergebnis-Länge kürzen, am Wortende und mit "…". */
-function shorten(text: string): string {
+function shorten(text: string, max = MAX_LENGTH): string {
 	const clean = text.replace(/\s+/g, ' ').trim();
-	if (clean.length <= MAX_LENGTH) return clean;
-	const cut = clean.slice(0, MAX_LENGTH - 1);
+	if (clean.length <= max) return clean;
+	const cut = clean.slice(0, max - 1);
 	const lastSpace = cut.lastIndexOf(' ');
-	const base = lastSpace > MAX_LENGTH * 0.6 ? cut.slice(0, lastSpace) : cut;
+	const base = lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut;
 	return `${base.replace(/[\s,.;:–-]+$/, '')}…`;
 }
 
@@ -55,6 +55,7 @@ type EventLike = {
 	description?: string | null;
 	location?: string | null;
 	start?: string | null;
+	datetype?: string | null;
 };
 
 const dateFormat = new Intl.DateTimeFormat('de-DE', {
@@ -70,12 +71,19 @@ const timeFormat = new Intl.DateTimeFormat('de-DE', {
 	minute: '2-digit'
 });
 
-/** Beschreibung eines Termins: Datum, Uhrzeit und Ort; mit eigenem Text davor, falls vorhanden. */
+/**
+ * Beschreibung eines Termins: zuerst Datum, Uhrzeit (nicht bei ganztägigen Terminen) und Ort,
+ * danach, soweit Platz ist, der eigene Text.
+ */
 export function eventDescription(event: EventLike | null | undefined): string {
 	const when = event?.start ? new Date(event.start) : null;
 	const parts: string[] = [];
 	if (when && !Number.isNaN(when.getTime())) {
-		parts.push(`${dateFormat.format(when)}, ${timeFormat.format(when)} Uhr`);
+		parts.push(
+			event?.datetype === 'date'
+				? dateFormat.format(when)
+				: `${dateFormat.format(when)}, ${timeFormat.format(when)} Uhr`
+		);
 	}
 	const place = event?.location?.trim();
 	if (place) parts.push(place);
@@ -84,12 +92,15 @@ export function eventDescription(event: EventLike | null | undefined): string {
 	const own = stripHtml(event?.description ?? '')
 		.replace(/\s+/g, ' ')
 		.trim();
-	const text = [
-		own && /[.!?]$/.test(own) ? own : own && `${own}.`,
-		facts,
-		'Mit Jona Ebert (they/them).'
-	]
-		.filter(Boolean)
-		.join(' ');
+	const ownSentence = own && /[.!?]$/.test(own) ? own : own && `${own}.`;
+
+	// Die Fakten bleiben immer vollständig, der Rest füllt den verbleibenden Platz.
+	let text = facts;
+	for (const extra of [ownSentence, 'Mit Jona Ebert (they/them).']) {
+		if (!extra) continue;
+		const room = MAX_LENGTH - (text ? text.length + 1 : 0);
+		if (extra.length <= room) text = text ? `${text} ${extra}` : extra;
+		else if (extra === ownSentence && room > 40) text = `${text} ${shorten(extra, room)}`.trim();
+	}
 	return text ? shorten(text) : defaultDescription;
 }

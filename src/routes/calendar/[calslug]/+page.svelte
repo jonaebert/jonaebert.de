@@ -53,6 +53,13 @@
 		return u.startsWith('http') ? u : uri.url.origin + u;
 	}
 
+	// Originalbild für Vorschauen (og:image, JSON-LD); die Anzeige nutzt getCoverUrl
+	function metaImage(cover: Media | null | undefined): string | undefined {
+		if (!cover) return undefined;
+		if (!cover.url) return absoluteUrl(getCoverUrl(cover, false));
+		return absoluteUrl(ogImageSrc(je_cms_base_url + cover.url));
+	}
+
 	// Strukturierte Daten (Schema.org Event)
 	function jsonLd(obj: unknown): string {
 		return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</${'script'}>`;
@@ -71,7 +78,7 @@
 				: 'https://schema.org/EventScheduled',
 		eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
 		location: data.event.location ? { '@type': 'Place', name: data.event.location } : undefined,
-		image: ogImageSrc(absoluteUrl(event.cover ? getCoverUrl(event.cover, false) : null)),
+		image: metaImage(event.cover),
 		url: uri.url.href,
 		organizer: { '@type': 'Person', name: 'Jona Ebert' }
 	};
@@ -177,7 +184,7 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={uri.url.href} />
 	{#if event.cover}
-		<meta property="og:image" content={ogImageSrc(absoluteUrl(getCoverUrl(event.cover, false)))} />
+		<meta property="og:image" content={metaImage(event.cover)} />
 	{:else}
 		<meta property="og:image" content={absoluteUrl('/og/default.jpg')} />
 	{/if}
