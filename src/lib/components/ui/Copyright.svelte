@@ -208,7 +208,9 @@
 
 <div class="relative block w-full h-full" bind:this={rootEl}>
 	{#if show}
-		<div class="absolute right-fib-5 bottom-fib-5 z-20">
+		<div
+			class="absolute right-fib-5 bottom-fib-5 z-20 pointer-coarse:right-fib-21 pointer-coarse:bottom-fib-21"
+		>
 			<button
 				bind:this={triggerEl}
 				type="button"

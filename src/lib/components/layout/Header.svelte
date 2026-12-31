@@ -32,7 +32,7 @@
 >
 	<div class="mx-auto max-w-6xl px-fib-21 lg:px-fib-34">
 		<!-- Top row -->
-		<div class="h-fib-55 flex items-center justify-between gap-fib-13">
+		<div class="min-h-fib-55 flex items-center justify-between gap-fib-13">
 			<a
 				href={resolve('/')}
 				class="group tap-y flex items-center gap-fib-8 min-w-0"
@@ -48,7 +48,7 @@
 
 				<!-- Title block -->
 				<div class="min-w-0 leading-tight">
-					<div class="font-semibold tracking-tight text-fib-16">
+					<div class="truncate font-semibold tracking-tight text-fib-16">
 						{name}
 						<span class="hidden sm:inline text-zinc-600 dark:text-zinc-400 font-medium">
 							({pronouns})
@@ -65,7 +65,7 @@
 				</div>
 
 				<!-- Desktop nav -->
-				<nav aria-label="Hauptnavigation" class="hidden md:flex items-center gap-fib-5">
+				<nav aria-label="Hauptnavigation" class="hidden lg:flex items-center gap-fib-5">
 					{#each navItems as item, idx (idx)}
 						<a
 							href={resolve(item.href)}
@@ -79,20 +79,20 @@
 				<!-- Mach's Grün -->
 				<a
 					href={resolve('/braunschweig2035')}
-					class="btn btn-secondary hidden md:inline-flex py-fib-8"
+					class="btn btn-secondary hidden lg:inline-flex py-fib-8"
 				>
 					Braunschweig 2035
 				</a>
 
 				<!-- Desktop contact -->
-				<a href={resolve('/contact')} class="btn btn-primary hidden md:inline-flex py-fib-8">
+				<a href={resolve('/contact')} class="btn btn-primary hidden lg:inline-flex py-fib-8">
 					Kontakt
 				</a>
 
 				<!-- Mobile menu button -->
 				<button
 					type="button"
-					class="md:hidden inline-flex items-center justify-center h-fib-34 w-fib-34 pointer-coarse:size-11 rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70 bg-white/60 dark:bg-zinc-950/40 hover:bg-zinc-100/70 dark:hover:bg-zinc-900/60 transition"
+					class="lg:hidden inline-flex items-center justify-center h-fib-34 w-fib-34 pointer-coarse:size-11 rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70 bg-white/60 dark:bg-zinc-950/40 hover:bg-zinc-100/70 dark:hover:bg-zinc-900/60 transition"
 					aria-label="Menü öffnen"
 					aria-expanded={mobileOpen}
 					aria-controls="mobile-nav"
@@ -132,7 +132,7 @@
 		<!-- Mobile dropdown -->
 		<div
 			id="mobile-nav"
-			class="md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out
+			class="lg:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out
 				{mobileOpen ? 'max-h-96 opacity-100 pb-fib-21' : 'max-h-0 opacity-0 pb-0'}"
 		>
 			<div class="pt-fib-8">
