@@ -28,6 +28,53 @@
 	const mandate = aktuell(officesPositions);
 	const gremien = aktuell(supervisoryBoard);
 
+	type Entschaedigung = { mandat: string; posten: [string, string][] };
+
+	// Stand der Zahlen: 31.12.2026 (Entschädigungssatzung der Stadt Braunschweig)
+	const monatlich: Entschaedigung[] = [
+		{
+			mandat: 'Rat der Stadt Braunschweig',
+			posten: [
+				['Aufwandsentschädigung', '480,00 €'],
+				['Fahrkostenpauschale ab Januar 2027', '66,80 €'],
+				['Fahrkostenpauschale November und Dezember 2026', '18,00 €']
+			]
+		},
+		{
+			mandat: 'Stadtbezirksrat Nördliche Schunter-/Okeraue (322)',
+			posten: [
+				['Aufwandsentschädigung', '68,00 €'],
+				['Zuschlag für den Fraktionsvorsitz', '67,00 €'],
+				['Fahrkostenpauschale', '3,50 €']
+			]
+		}
+	];
+
+	const erhalten: Entschaedigung[] = [
+		{
+			mandat: 'Rat der Stadt Braunschweig',
+			posten: [
+				['Aufwandsentschädigung', '960,00 €'],
+				['Fahrkosten', '36,00 €']
+			]
+		},
+		{
+			mandat: 'Stadtbezirksrat Nördliche Schunter-/Okeraue (322)',
+			posten: [
+				['Aufwandsentschädigung (darin 134,00 € Fraktionsvorsitz)', '270,00 €'],
+				['Fahrkosten', '7,00 €']
+			]
+		},
+		{
+			mandat: 'Gesellschafterversammlung der Hafenbetriebsgesellschaft Braunschweig mbH',
+			posten: [['Aufwandsentschädigung für das Jahr 2026', '93,75 €']]
+		},
+		{
+			mandat: 'Aufsichtsrat der Flughafen Braunschweig-Wolfsburg GmbH',
+			posten: [['Sitzungsgeld, anteilig für 2026', '66,66 €']]
+		}
+	];
+
 	const toc = [
 		{ id: 'mandate', label: 'Mandate und Funktionen' },
 		{ id: 'gremien', label: 'Gremien und Beteiligungen' },
@@ -142,11 +189,51 @@
 
 			<section id="einnahmen" class="card min-w-0 scroll-mt-28 overflow-hidden p-5 sm:p-6">
 				<h2 class="section-title section-bar">Einnahmen aus den Mandaten</h2>
-				<!-- TODO(Jona): Aufwandsentschädigung und Sitzungsgelder eintragen, sobald die Zahlen vorliegen -->
 				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
-					Aufwandsentschädigung und Sitzungsgelder für meine Mandate lege ich hier offen. Die
-					Angaben folgen.
+					Das sind die Entschädigungen für meine Mandate nach der Entschädigungssatzung der Stadt
+					Braunschweig. Alle Beträge sind brutto.
 				</p>
+
+				<h3 class="subsection-title mt-6">Monatlich</h3>
+				<ul class="mt-3 grid gap-3">
+					{#each monatlich as e (e.mandat)}
+						<li
+							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						>
+							<p class="font-medium text-zinc-950 dark:text-zinc-50">{e.mandat}</p>
+							<dl class="mt-2 grid gap-1 text-sm text-zinc-700 dark:text-zinc-300">
+								{#each e.posten as [label, betrag] (label)}
+									<div class="flex justify-between gap-4">
+										<dt>{label}</dt>
+										<dd class="shrink-0 font-medium tabular-nums">{betrag}</dd>
+									</div>
+								{/each}
+							</dl>
+						</li>
+					{/each}
+				</ul>
+
+				<h3 class="subsection-title mt-8">Erhalten im Jahr 2026</h3>
+				<p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+					Meine Mandate haben im November 2026 begonnen.
+				</p>
+				<ul class="mt-3 grid gap-3">
+					{#each erhalten as e (e.mandat)}
+						<li
+							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						>
+							<p class="font-medium text-zinc-950 dark:text-zinc-50">{e.mandat}</p>
+							<dl class="mt-2 grid gap-1 text-sm text-zinc-700 dark:text-zinc-300">
+								{#each e.posten as [label, betrag] (label)}
+									<div class="flex justify-between gap-4">
+										<dt>{label}</dt>
+										<dd class="shrink-0 font-medium tabular-nums">{betrag}</dd>
+									</div>
+								{/each}
+							</dl>
+						</li>
+					{/each}
+				</ul>
 			</section>
 
 			<section id="webseite" class="card min-w-0 scroll-mt-28 overflow-hidden p-5 sm:p-6">
