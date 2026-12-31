@@ -67,10 +67,10 @@
 	});
 </script>
 
-<div class="prose max-w-none mb-6">
+<div class="prose max-w-none mb-fib-21">
 	{#if files?.length > 0}
 		<div
-			class="relative max-w-lg overflow-hidden rounded-xl aspect-3/2"
+			class="relative max-w-lg overflow-hidden rounded-fib-13 aspect-3/2"
 			role="region"
 			aria-roledescription="carousel"
 			aria-label="Bildergalerie"
@@ -114,24 +114,24 @@
 			<!-- Steuerung -->
 			<button
 				on:click={previousImage}
-				class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/40 text-white p-1.5 sm:p-2 rounded-full hover:bg-black/70 transition-all duration-500 ease-in-out hover:scale-110"
+				class="absolute left-fib-13 top-1/2 -translate-y-1/2 z-20 bg-black/40 text-white p-fib-5 sm:p-fib-8 rounded-full hover:bg-black/70 transition-all duration-500 ease-in-out hover:scale-110"
 				aria-label="Vorheriges Bild"
 			>
-				<Icon name="arrow-left" classes="w-5 h-5" />
+				<Icon name="arrow-left" classes="w-fib-21 h-fib-21" />
 			</button>
 
 			<button
 				on:click={nextImage}
-				class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/40 text-white p-1.5 sm:p-2 rounded-full hover:bg-black/70 transition-all duration-500 ease-in-out hover:scale-110"
+				class="absolute right-fib-13 top-1/2 -translate-y-1/2 z-20 bg-black/40 text-white p-fib-5 sm:p-fib-8 rounded-full hover:bg-black/70 transition-all duration-500 ease-in-out hover:scale-110"
 				aria-label="Nächstes Bild"
 			>
-				<Icon name="arrow-right" classes="w-5 h-5" />
+				<Icon name="arrow-right" classes="w-fib-21 h-fib-21" />
 			</button>
 
-			<div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+			<div class="absolute bottom-fib-13 left-1/2 -translate-x-1/2 z-20 flex gap-fib-8">
 				{#each [...files.keys()] as index (index)}
 					<button
-						class={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-all duration-500 ${
+						class={`w-fib-8 h-fib-8 sm:w-fib-13 sm:h-fib-13 rounded-full transition-all duration-500 ${
 							index === currentImage ? 'bg-white/90 scale-110' : 'bg-white/40 hover:bg-white/70'
 						}`}
 						aria-label={`Bild ${index + 1}`}
@@ -141,13 +141,13 @@
 			</div>
 		</div>
 	{:else}
-		<div class="my-4">
+		<div class="my-fib-21">
 			<div
-				class="flex items-center gap-3 rounded-2xl border border-zinc-200/70 bg-zinc-50/80 px-4 py-3 text-sm text-zinc-700 backdrop-blur-sm dark:border-zinc-800/70 dark:bg-zinc-900/50 dark:text-zinc-300"
+				class="flex items-center gap-fib-13 rounded-fib-21 border border-zinc-200/70 bg-zinc-50/80 px-fib-21 py-fib-13 text-fib-16 text-zinc-700 backdrop-blur-sm dark:border-zinc-800/70 dark:bg-zinc-900/50 dark:text-zinc-300"
 			>
 				<!-- Icon -->
 				<svg
-					class="h-5 w-5 shrink-0 text-zinc-400 dark:text-zinc-500"
+					class="h-fib-21 w-fib-21 shrink-0 text-zinc-400 dark:text-zinc-500"
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"

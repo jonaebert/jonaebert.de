@@ -34,7 +34,7 @@
 	{@html `<script type="application/ld+json">${personLd}</${'script'}>`}
 </svelte:head>
 
-<div class="grid gap-12">
+<div class="grid gap-fib-55">
 	<HomeHero {portraitCopyright} />
 
 	<LatestPosts {posts} failed={data.postsFailed} />
@@ -43,18 +43,18 @@
 
 	<section class="reveal" aria-labelledby="bezirke-title">
 		<h2 id="bezirke-title" class="section-title section-bar">Meine Bezirke</h2>
-		<div class="mt-5">
+		<div class="mt-fib-21">
 			<BezirksKarte />
 		</div>
 	</section>
 
 	<section
-		class="reveal relative overflow-hidden rounded-2xl bg-grashalm p-6 text-tanne-deep sm:p-8"
+		class="reveal relative overflow-hidden rounded-fib-21 bg-grashalm p-fib-21 text-tanne-deep sm:p-fib-34"
 	>
-		<div class="relative flex flex-col items-start gap-4 sm:max-w-[65%]">
+		<div class="relative flex flex-col items-start gap-fib-21 sm:max-w-[65%]">
 			<div>
-				<h2 class="text-xl font-semibold tracking-tight sm:text-2xl">Sprechen Sie mich an</h2>
-				<p class="mt-1">Ich habe ein offenes Ohr für Ihre Anliegen.</p>
+				<h2 class="text-fib-21 font-semibold tracking-tight">Sprechen Sie mich an</h2>
+				<p class="mt-fib-5">Ich habe ein offenes Ohr für Ihre Anliegen.</p>
 			</div>
 			<a
 				href={resolve('/contact')}

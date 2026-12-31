@@ -112,7 +112,7 @@
 		iconName?: IconName;
 	} {
 		const base =
-			'inline-flex max-w-full items-center gap-1.5 text-xs px-2 py-1 rounded-full border';
+			'inline-flex max-w-full items-center gap-fib-5 text-fib-13 px-fib-8 py-fib-5 rounded-full border';
 
 		switch (state) {
 			case 'confirmed':
@@ -194,27 +194,31 @@
 </svelte:head>
 
 <section>
-	<div class="space-y-6">
+	<div class="space-y-fib-21">
 		<!-- HEADER / HERO -->
 		<div
-			class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
+			class="relative overflow-hidden rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70"
 		>
 			<div class="absolute inset-0 bg-tanne" aria-hidden="true"></div>
 			<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
 			<BubbleBackground ground="tanne" />
 
-			<div class="relative z-10 flex min-h-[18rem] flex-col gap-6 p-6 pb-20 sm:p-8 sm:pb-20">
-				<div class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between">
+			<div
+				class="relative z-10 flex min-h-[18rem] flex-col gap-fib-21 p-fib-21 pb-fib-89 sm:p-fib-34"
+			>
+				<div
+					class="flex flex-col items-start gap-fib-21 sm:flex-row sm:items-start sm:justify-between"
+				>
 					<button
 						type="button"
 						on:click={goBack}
-						class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-sm text-white/90 backdrop-blur-sm transition hover:bg-white/15 hover:text-white hover:cursor-pointer"
+						class="tap-y inline-flex items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-16 text-white/90 backdrop-blur-sm transition hover:bg-white/15 hover:text-white hover:cursor-pointer"
 					>
 						<Icon name="arrow-left" classes="h-4 w-4" />
 						<span>Zurück</span>
 					</button>
 
-					<div class="flex w-full flex-wrap gap-2 sm:w-auto sm:justify-end">
+					<div class="flex w-full flex-wrap gap-fib-8 sm:w-auto sm:justify-end">
 						<span class={badge.class}>
 							{#if badge.iconName}
 								<Icon name={badge.iconName} classes="h-4 w-4" />
@@ -223,7 +227,7 @@
 						</span>
 
 						<span
-							class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs sm:text-sm text-white/90 backdrop-blur-sm"
+							class="inline-flex max-w-full items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-13 sm:text-fib-16 text-white/90 backdrop-blur-sm"
 						>
 							<Icon name="calendar" classes="h-4 w-4 shrink-0" />
 							<span class="min-w-0 wrap-break-word">
@@ -234,7 +238,7 @@
 
 						{#if event.datetype !== 'date'}
 							<span
-								class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs sm:text-sm text-white/90 backdrop-blur-sm"
+								class="inline-flex max-w-full items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-13 sm:text-fib-16 text-white/90 backdrop-blur-sm"
 							>
 								<Icon name="clock" classes="h-4 w-4 shrink-0" />
 								<span class="min-w-0 wrap-break-word">{event.startTime} – {event.endTime} Uhr</span>
@@ -243,7 +247,7 @@
 
 						{#if event.location}
 							<span
-								class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs sm:text-sm text-white/90 backdrop-blur-sm"
+								class="inline-flex max-w-full items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-13 sm:text-fib-16 text-white/90 backdrop-blur-sm"
 							>
 								<Icon name="pin" classes="h-4 w-4 shrink-0" />
 								<span class="min-w-0 wrap-break-word truncate">{event.location}</span>
@@ -262,14 +266,14 @@
 
 		<!-- Content -->
 		<div
-			class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-6 sm:p-8"
+			class="rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-fib-21 sm:p-fib-34"
 		>
-			<div class="grid gap-8 lg:grid-cols-12">
-				<div class="lg:col-span-8 space-y-6">
+			<div class="grid gap-fib-34 lg:grid-cols-12">
+				<div class="lg:col-span-8 space-y-fib-21">
 					<!-- Event image -->
 					{#if event.cover}
 						<div
-							class="overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
+							class="overflow-hidden rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
 							{#if event.copyright !== null}
 								<Image
@@ -313,15 +317,15 @@
 				</div>
 
 				<!-- Right column -->
-				<div class="lg:col-span-4 space-y-4 lg:sticky lg:top-24 self-start">
+				<div class="lg:col-span-4 space-y-fib-21 lg:sticky lg:top-fib-89 self-start">
 					<!-- Actions -->
 					<div class="box">
 						<h2 class="box-title">Aktionen</h2>
 
-						<div class="mt-3 grid gap-3">
+						<div class="mt-fib-13 grid gap-fib-13">
 							{#if event.externalEventURL}
 								<button
-									class="btn btn-primary w-full py-2"
+									class="btn btn-primary w-full py-fib-8"
 									on:click={() => window.open(event.externalEventURL as string, '_blank')}
 								>
 									<Icon name="link" classes="h-4 w-4" />
@@ -330,14 +334,16 @@
 							{/if}
 
 							{#if event.documentId}
-								<button class="btn btn-secondary w-full py-2" on:click={downloadICS}>
+								<button class="btn btn-secondary w-full py-fib-8" on:click={downloadICS}>
 									<Icon name="calendar" classes="h-4 w-4" />
 									<span>Zum Kalender hinzufügen</span>
 								</button>
 							{/if}
 
 							{#if !event.externalEventURL && !event.documentId}
-								<p class="text-sm text-zinc-600 dark:text-zinc-400">Keine Aktionen verfügbar.</p>
+								<p class="text-fib-16 text-zinc-600 dark:text-zinc-400">
+									Keine Aktionen verfügbar.
+								</p>
 							{/if}
 						</div>
 					</div>
@@ -346,11 +352,11 @@
 					<div class="box">
 						<h2 class="box-title">Details</h2>
 
-						<dl class="mt-3 space-y-3 text-sm">
+						<dl class="mt-fib-13 space-y-fib-13 text-fib-16">
 							<div
-								class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between"
+								class="flex flex-col items-start gap-fib-21 sm:flex-row sm:items-start sm:justify-between"
 							>
-								<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
+								<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-fib-8">
 									<Icon name="calendar" classes="h-4 w-4" />
 									<span>Datum</span>
 								</dt>
@@ -366,9 +372,9 @@
 
 							{#if event.datetype !== 'date'}
 								<div
-									class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between"
+									class="flex flex-col items-start gap-fib-21 sm:flex-row sm:items-start sm:justify-between"
 								>
-									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
+									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-fib-8">
 										<Icon name="clock" classes="h-4 w-4" />
 										<span>Uhrzeit</span>
 									</dt>
@@ -378,9 +384,9 @@
 								</div>
 							{:else}
 								<div
-									class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between"
+									class="flex flex-col items-start gap-fib-21 sm:flex-row sm:items-start sm:justify-between"
 								>
-									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
+									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-fib-8">
 										<Icon name="clock" classes="h-4 w-4" />
 										<span>Uhrzeit</span>
 									</dt>
@@ -390,9 +396,9 @@
 
 							{#if event.location}
 								<div
-									class="flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between"
+									class="flex flex-col items-start gap-fib-21 sm:flex-row sm:items-start sm:justify-between"
 								>
-									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
+									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-fib-8">
 										<Icon name="pin" classes="h-4 w-4" />
 										<span>Ort</span>
 									</dt>
@@ -409,21 +415,21 @@
 	</div>
 
 	{#if previousEvent || nextEvent}
-		<div class="grid gap-4 pt-6 sm:pt-8 sm:grid-cols-2">
+		<div class="grid gap-fib-21 pt-fib-21 sm:pt-fib-34 sm:grid-cols-2">
 			{#if previousEvent && previousEvent?.documentId}
 				<a
 					href={resolve('/calendar/[calslug]', { calslug: previousEvent.documentId! })}
 					on:click|preventDefault={() =>
 						goto(resolve('/calendar/[calslug]', { calslug: previousEvent.documentId! }))}
-					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
-				       bg-white dark:bg-zinc-950 p-4 sm:p-5
+					class="group rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70
+				       bg-white dark:bg-zinc-950 p-fib-21 sm:p-fib-21
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
 				       min-w-0"
 				>
-					<div class="grid min-w-0 grid-cols-[auto_auto_1fr] items-center gap-3">
+					<div class="grid min-w-0 grid-cols-[auto_auto_1fr] items-center gap-fib-13">
 						<Icon
 							name="arrow-left"
-							classes="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400
+							classes="h-fib-21 w-fib-21 shrink-0 text-zinc-600 dark:text-zinc-400
 						         group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition"
 						/>
 
@@ -434,7 +440,7 @@
 									srcset={coverSrcset(getCoverUrl(previousEvent.cover, false))}
 									sizes={THUMB_SIZES}
 									alt={previousEvent.cover?.alternativeText ?? previousEvent.subject}
-									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
+									classNames="h-fib-55 w-fib-55 sm:h-fib-55 sm:w-fib-55 rounded-fib-21 object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
 									copyright={[
 										{
@@ -451,7 +457,7 @@
 									srcset={coverSrcset(getCoverUrl(previousEvent.cover, false))}
 									sizes={THUMB_SIZES}
 									alt={previousEvent.cover?.alternativeText ?? previousEvent.subject}
-									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
+									classNames="h-fib-55 w-fib-55 sm:h-fib-55 sm:w-fib-55 rounded-fib-21 object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
 									copyright={[
 										{
@@ -466,17 +472,17 @@
 						{/if}
 
 						<div class="min-w-0">
-							<div class="text-xs text-zinc-600 dark:text-zinc-400">Vorheriger Termin</div>
+							<div class="text-fib-13 text-zinc-600 dark:text-zinc-400">Vorheriger Termin</div>
 
 							<div
-								class="mt-1 font-semibold text-zinc-900 dark:text-zinc-100
+								class="mt-fib-5 font-semibold text-zinc-900 dark:text-zinc-100
 							       group-hover:underline
 							       min-w-0 wrap-break-word line-clamp-2"
 							>
 								{previousEvent.subject}
 							</div>
 
-							<div class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+							<div class="mt-fib-5 text-fib-16 text-zinc-600 dark:text-zinc-400">
 								{FormatDate(previousEvent.start, 'date')}
 							</div>
 						</div>
@@ -491,12 +497,12 @@
 					href={resolve('/calendar/[calslug]', { calslug: nextEvent.documentId! })}
 					on:click|preventDefault={() =>
 						goto(resolve('/calendar/[calslug]', { calslug: nextEvent.documentId! }))}
-					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
-				       bg-white dark:bg-zinc-950 p-4 sm:p-5
+					class="group rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70
+				       bg-white dark:bg-zinc-950 p-fib-21 sm:p-fib-21
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
 				       min-w-0"
 				>
-					<div class="grid min-w-0 grid-cols-[auto_auto_1fr_auto] items-center gap-3">
+					<div class="grid min-w-0 grid-cols-[auto_auto_1fr_auto] items-center gap-fib-13">
 						{#if getCoverUrl(nextEvent.cover, false)}
 							{#if nextEvent?.copyright !== null}
 								<Image
@@ -504,7 +510,7 @@
 									srcset={coverSrcset(getCoverUrl(nextEvent.cover, false))}
 									sizes={THUMB_SIZES}
 									alt={nextEvent.cover?.alternativeText ?? nextEvent.subject}
-									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
+									classNames="h-fib-55 w-fib-55 sm:h-fib-55 sm:w-fib-55 rounded-fib-21 object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
 									copyright={[
 										{
@@ -521,7 +527,7 @@
 									srcset={coverSrcset(getCoverUrl(nextEvent.cover, false))}
 									sizes={THUMB_SIZES}
 									alt={nextEvent.cover?.alternativeText ?? nextEvent.subject}
-									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
+									classNames="h-fib-55 w-fib-55 sm:h-fib-55 sm:w-fib-55 rounded-fib-21 object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
 									copyright={[
 										{
@@ -536,24 +542,24 @@
 						{/if}
 
 						<div class="min-w-0">
-							<div class="text-xs text-zinc-600 dark:text-zinc-400">Nächster Termin</div>
+							<div class="text-fib-13 text-zinc-600 dark:text-zinc-400">Nächster Termin</div>
 
 							<div
-								class="mt-1 font-semibold text-zinc-900 dark:text-zinc-100
+								class="mt-fib-5 font-semibold text-zinc-900 dark:text-zinc-100
 							       group-hover:underline
 							       min-w-0 wrap-break-word line-clamp-2"
 							>
 								{nextEvent.subject}
 							</div>
 
-							<div class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+							<div class="mt-fib-5 text-fib-16 text-zinc-600 dark:text-zinc-400">
 								{FormatDate(nextEvent.start, 'date')}
 							</div>
 						</div>
 
 						<Icon
 							name="arrow-right"
-							classes="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400
+							classes="h-fib-21 w-fib-21 shrink-0 text-zinc-600 dark:text-zinc-400
 						         group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition"
 						/>
 					</div>

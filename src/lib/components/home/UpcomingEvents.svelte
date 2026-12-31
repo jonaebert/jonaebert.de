@@ -88,46 +88,51 @@
 <section class="reveal" id="events" aria-labelledby="events-title">
 	<h2 id="events-title" class="section-title section-bar">Termine</h2>
 
-	<div class="mt-5 grid gap-3">
+	<div class="mt-fib-21 grid gap-fib-13">
 		{#if failed}
-			<p role="status" class="card-muted p-5 text-sm text-zinc-600 dark:text-zinc-400">
+			<p role="status" class="card-muted p-fib-21 text-fib-16 text-zinc-600 dark:text-zinc-400">
 				Die Termine konnten gerade nicht geladen werden. Bitte lade die Seite später neu.
 			</p>
 		{:else}
 			{#if sel.items.length === 0}
-				<p class="card-muted p-5 text-sm text-zinc-600 dark:text-zinc-400">Keine Termine.</p>
+				<p class="card-muted p-fib-21 text-fib-16 text-zinc-600 dark:text-zinc-400">
+					Keine Termine.
+				</p>
 			{/if}
 			{#each sel.items as e, i (e.id ?? e.documentId)}
 				{#if i < visible}
 					<a
 						href={resolve('/calendar/[calslug]', { calslug: e.documentId! })}
-						class="card flex items-center gap-4 p-3 pr-5 transition-colors hover:bg-zinc-50 sm:p-4 dark:hover:bg-zinc-900/60"
+						class="card flex items-center gap-fib-13 p-fib-21 transition-colors sm:gap-fib-21 hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
 					>
+						<!-- 64 px: bewusste Zwischenstufe, 55 px ist für Zahl und Monat zu knapp -->
 						<span
 							class={`flex size-16 shrink-0 flex-col items-center justify-center rounded-full leading-none ${circle[i % 3]}`}
 							aria-hidden="true"
 						>
-							<span class="text-2xl font-extrabold tabular-nums" use:countUp>
+							<span class="text-fib-21 font-extrabold tabular-nums" use:countUp>
 								{new Date(e.start as string).getDate()}
 							</span>
-							<span class="mt-0.5 text-xs font-semibold uppercase">
+							<span class="mt-fib-2 text-fib-13 font-semibold uppercase">
 								{new Date(e.start as string)
 									.toLocaleDateString('de-DE', { month: 'short' })
 									.replace('.', '')}
 							</span>
 						</span>
 						<span class="min-w-0 flex-1">
-							<span class="card-title line-clamp-2 block">{e.subject}</span>
-							<span class="mt-0.5 block text-sm text-zinc-600 dark:text-zinc-400">
+							<span class="card-title line-clamp-2 block text-fib-16 sm:text-fib-21">
+								{e.subject}
+							</span>
+							<span class="mt-fib-2 block text-fib-16 text-zinc-600 dark:text-zinc-400">
 								{FormatDate(e.start, 'date')} · {FormatDate(e.start, 'time')}{#if e.location}
 									· {e.location}{/if}
 							</span>
 						</span>
 						{#if live(e, now)}
 							<span
-								class="inline-flex shrink-0 items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs text-accent"
+								class="inline-flex shrink-0 items-center gap-fib-8 rounded-full border border-accent/30 bg-accent/10 px-fib-13 py-fib-5 text-fib-13 text-accent"
 							>
-								<span class="h-2 w-2 rounded-full bg-accent"></span>
+								<span class="h-fib-8 w-fib-8 rounded-full bg-accent"></span>
 								jetzt
 							</span>
 						{/if}
@@ -135,7 +140,7 @@
 				{/if}
 			{/each}
 			{#if sel.items.length > SHOWN || !done}
-				<div class="mt-1 flex flex-wrap items-center gap-3">
+				<div class="mt-fib-5 flex flex-wrap items-center gap-fib-13">
 					{#if sel.items.length > visible || !done}
 						<button
 							type="button"
@@ -151,7 +156,7 @@
 						</button>
 					{/if}
 					{#if moreFailed}
-						<p role="alert" class="text-sm text-zinc-600 dark:text-zinc-400">
+						<p role="alert" class="text-fib-16 text-zinc-600 dark:text-zinc-400">
 							Weitere Termine konnten gerade nicht geladen werden.
 						</p>
 					{/if}
