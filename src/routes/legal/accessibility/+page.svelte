@@ -15,7 +15,7 @@
 		'Ein Link „Zum Inhalt springen“ am Seitenanfang.',
 		'Eine eigene Seitenstruktur mit Landmarken (Kopfbereich, Hauptbereich, Fußbereich, benannte Navigationsbereiche).',
 		'Hell- und Dunkelmodus, wahlweise nach Systemeinstellung.',
-		'Bei der Systemeinstellung „Bewegung reduzieren“ werden die Bewegungen der Seite ausgeschaltet: driftende Kreise, Einblenden beim Scrollen, Seitenübergänge, zählende Datumskreise, Aufbau der Karte und das Vergrößern von Buttons.',
+		'Bei der Systemeinstellung „Bewegung reduzieren“ werden die Bewegungen der Seite ausgeschaltet: das Zeichnen der Höhenlinien, Einblenden beim Scrollen, Seitenübergänge, zählende Datumskreise, Aufbau der Karte und das Vergrößern von Buttons.',
 		'Kontraste der Texte, die die automatische Prüfung abdeckt, liegen im Hell- und im Dunkelmodus über den Mindestwerten der Stufe AA.'
 	];
 
