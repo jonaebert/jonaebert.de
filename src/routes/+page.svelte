@@ -56,7 +56,7 @@
 			</div>
 			<a
 				href={resolve('/contact')}
-				class="btn btn-lg bg-tanne text-white hover:bg-tanne-deep focus-visible:ring-tanne-deep dark:focus-visible:ring-white"
+				class="btn btn-lg bg-tanne text-white hover:bg-tanne-deep focus-visible:ring-tanne-deep"
 			>
 				Kontakt aufnehmen
 			</a>
