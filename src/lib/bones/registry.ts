@@ -3,12 +3,12 @@ import { registerBones } from 'boneyard-js/svelte'
 
 import _blog_grid from './blog-grid.bones.json'
 import _calendar_list from './calendar-list.bones.json'
-import _hero_events from './hero-events.bones.json'
-import _hero_posts from './hero-posts.bones.json'
+import _home_events from './home-events.bones.json'
+import _home_posts from './home-posts.bones.json'
 
 registerBones({
   "blog-grid": _blog_grid,
   "calendar-list": _calendar_list,
-  "hero-events": _hero_events,
-  "hero-posts": _hero_posts,
+  "home-events": _home_events,
+  "home-posts": _home_posts,
 })
