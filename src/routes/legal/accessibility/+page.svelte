@@ -30,7 +30,7 @@
 <div>
 	<PageHeader eyebrow="Rechtliches" title="Erklärung zur Barrierefreiheit" />
 
-	<div class="mt-6 grid max-w-3xl gap-6">
+	<div class="mx-auto mt-6 grid max-w-3xl gap-6">
 		<section class="card p-5 sm:p-6">
 			<h2 class="section-title section-bar">Ziel und Stand</h2>
 			<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">

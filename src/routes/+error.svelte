@@ -62,7 +62,7 @@
 					</p>
 
 					<div class="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:gap-3">
-						<a href={resolve('/')} class="btn btn-neutral w-full sm:w-auto"> Zur Startseite </a>
+						<a href={resolve('/')} class="btn btn-primary w-full sm:w-auto"> Zur Startseite </a>
 
 						<a href={resolve('/contact')} class="btn btn-secondary w-full sm:w-auto">
 							Fehler melden
