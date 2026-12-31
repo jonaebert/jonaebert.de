@@ -25,7 +25,7 @@
 	export let ground: 'default' | 'tanne' = 'default';
 	export let className = '';
 	export let ariaHidden = true;
-	/** Höhenlinien atmen sehr langsam (nur Hero, nur auf Tanne). Aus bei „Bewegung reduzieren“. */
+	/** Höhenlinien zeichnen sich beim Laden einmal von innen nach außen (nur Hero, nur auf Tanne). Aus bei „Bewegung reduzieren“. */
 	export let drift = false;
 
 	$: large = size ? size === 'lg' : preset === 'hero';
@@ -49,14 +49,14 @@
 			stroke-width="0.8"
 			aria-hidden="true"
 		>
-			<ellipse cx="300" cy="120" rx="40" ry="26" />
-			<ellipse cx="300" cy="120" rx="80" ry="54" />
-			<ellipse cx="300" cy="120" rx="125" ry="86" />
-			<ellipse cx="300" cy="120" rx="175" ry="120" />
-			<ellipse cx="300" cy="120" rx="230" ry="160" />
-			<ellipse cx="60" cy="330" rx="36" ry="30" />
-			<ellipse cx="60" cy="330" rx="80" ry="66" />
-			<ellipse cx="60" cy="330" rx="130" ry="104" />
+			<ellipse cx="300" cy="120" rx="40" ry="26" pathLength="1" />
+			<ellipse cx="300" cy="120" rx="80" ry="54" pathLength="1" />
+			<ellipse cx="300" cy="120" rx="125" ry="86" pathLength="1" />
+			<ellipse cx="300" cy="120" rx="175" ry="120" pathLength="1" />
+			<ellipse cx="300" cy="120" rx="230" ry="160" pathLength="1" />
+			<ellipse cx="60" cy="330" rx="36" ry="30" pathLength="1" />
+			<ellipse cx="60" cy="330" rx="80" ry="66" pathLength="1" />
+			<ellipse cx="60" cy="330" rx="130" ry="104" pathLength="1" />
 		</svg>
 	{/if}
 	<div class="bubble bubble-highlight"></div>
@@ -108,34 +108,45 @@
 		background: var(--klee);
 	}
 
-	/* Höhenlinien fließen: jeder Ring dreht sich langsam um seine Mitte, die Ringe abwechselnd links und
-	   rechtsherum und unterschiedlich schnell. Weil die Ringe länglich sind, wandern Ausbuchtungen
-	   wie Wellen um die Mitte und kreuzen sich. Nur transform, liegt hinter dem Text. */
-	@keyframes contour-cw {
-		to {
-			transform: rotate(360deg);
+	/* Höhenlinien zeichnen sich einmal von innen nach außen, wie Höhenlinien auf einer Karte, und
+	   stehen danach still. Ohne Animation (oder mit „Bewegung reduzieren“) sind sie sofort fertig. */
+	@keyframes contour-draw {
+		from {
+			stroke-dashoffset: 1;
 		}
-	}
-	@keyframes contour-ccw {
 		to {
-			transform: rotate(-360deg);
+			stroke-dashoffset: 0;
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.bubbles-drift .contours ellipse {
-			transform-box: fill-box;
-			transform-origin: center;
-			animation: contour-cw 40s linear infinite;
+			stroke-dasharray: 1;
+			animation: contour-draw 2.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+			animation-delay: calc(var(--n, 0) * 0.22s + 0.15s);
 		}
-		.bubbles-drift .contours ellipse:nth-child(2n) {
-			animation-name: contour-ccw;
-			animation-duration: 52s;
+		.bubbles-drift .contours ellipse:nth-child(1) {
+			--n: 0;
 		}
-		.bubbles-drift .contours ellipse:nth-child(3n) {
-			animation-duration: 34s;
+		.bubbles-drift .contours ellipse:nth-child(2) {
+			--n: 1;
 		}
-		.bubbles-drift .contours ellipse:nth-child(5n) {
-			animation-duration: 64s;
+		.bubbles-drift .contours ellipse:nth-child(3) {
+			--n: 2;
+		}
+		.bubbles-drift .contours ellipse:nth-child(4) {
+			--n: 3;
+		}
+		.bubbles-drift .contours ellipse:nth-child(5) {
+			--n: 4;
+		}
+		.bubbles-drift .contours ellipse:nth-child(6) {
+			--n: 1;
+		}
+		.bubbles-drift .contours ellipse:nth-child(7) {
+			--n: 2;
+		}
+		.bubbles-drift .contours ellipse:nth-child(8) {
+			--n: 3;
 		}
 	}
 	@container (max-width: 159.98px) or (max-height: 159.98px) {
