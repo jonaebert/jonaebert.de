@@ -15,7 +15,7 @@ Erstellt mit **SvelteKit** und **Tailwind CSS**, selbst gehostet auf einem **Het
 - **Styling**: Tailwind CSS 4 (Farben und Schriften nach dem GRÜNEN CI)
 - **CMS**: Strapi (selbst gehostet), Inhalte und Medien kommen per API; Medien laufen über den Proxy unter `/cms`, der Bilder (AVIF, PNG, JPEG, GIF, TIFF) als WebP ausliefert
 - **Kontaktformular**: n8n-Webhook, geschützt mit Cloudflare Turnstile
-- **Features**: Blog, Kalender mit ICS-Export, RSS-Feed, Sitemap, Dark Mode, Skeleton-Ladezustände (boneyard)
+- **Features**: Blog, Kalender mit ICS-Export, RSS-Feed, Sitemap, Dark Mode
 
 ## ⚙️ Konfiguration
 

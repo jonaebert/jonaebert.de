@@ -38,9 +38,9 @@
 <div class="grid gap-12">
 	<HomeHero {portraitCopyright} />
 
-	<LatestPosts {posts} />
+	<LatestPosts {posts} failed={data.postsFailed} />
 
-	<UpcomingEvents {events} />
+	<UpcomingEvents {events} failed={data.eventsFailed} />
 
 	<section class="reveal" aria-labelledby="bezirke-title">
 		<h2 id="bezirke-title" class="section-title section-bar">Meine Bezirke</h2>
