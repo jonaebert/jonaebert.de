@@ -24,33 +24,35 @@
 	}
 </script>
 
-<section class="grid gap-5 sm:grid-cols-2">
+<section class="grid gap-fib-21 sm:grid-cols-2">
 	{#if failed}
-		<div class="sm:col-span-2 rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-6">
-			<div class="flex items-start gap-3">
-				<div class="mt-0.5 text-zinc-600 dark:text-zinc-400">
+		<div
+			class="sm:col-span-2 rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70 p-fib-21"
+		>
+			<div class="flex items-start gap-fib-13">
+				<div class="mt-fib-2 text-zinc-600 dark:text-zinc-400">
 					<Icon name="info" />
 				</div>
 				<div>
-					<div class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+					<div class="text-fib-16 font-medium text-zinc-900 dark:text-zinc-100">
 						Beiträge sind aktuell nicht verfügbar
 					</div>
-					<div class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+					<div class="mt-fib-5 text-fib-16 text-zinc-600 dark:text-zinc-400">
 						Der Blog konnte gerade nicht geladen werden. Bitte versuche es in ein paar Minuten
 						erneut oder lade die Seite neu.
 					</div>
-					<div class="mt-4 flex flex-wrap gap-2">
+					<div class="mt-fib-13 flex flex-wrap gap-fib-8">
 						<a
 							href={resolve('/contact')}
-							class="inline-flex items-center rounded-xl px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition duration-200 ease-in-out"
+							class="inline-flex items-center rounded-fib-13 px-fib-13 py-fib-5 text-fib-13 font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition duration-200 ease-in-out"
 						>
 							Problem melden
 						</a>
 					</div>
-					<div class="mt-4 text-xs text-zinc-600 dark:text-zinc-400">
+					<div class="mt-fib-13 text-fib-13 text-zinc-600 dark:text-zinc-400">
 						Du findest aktuelle Updates auch auf meinen Social-Media-Kanälen.
 					</div>
-					<div class="mt-2 max-w-fit">
+					<div class="mt-fib-8 max-w-fit">
 						<SocialIcons />
 					</div>
 				</div>
@@ -60,7 +62,7 @@
 		{#each posts.slice(0, limit) as post (post.id ?? post.documentId)}
 			<a
 				href={resolve('/blog/[blogslug]', { blogslug: post.documentId! })}
-				class="group block rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 overflow-hidden bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 hover:dark:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+				class="group block rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70 overflow-hidden bg-zinc-50 dark:bg-zinc-900 hover:bg-zinc-100 hover:dark:bg-zinc-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
 			>
 				{#if coverUrl(post)}
 					<div class="relative">
@@ -102,9 +104,9 @@
 					</div>
 				{/if}
 
-				<div class="p-5">
+				<div class="p-fib-21">
 					<div
-						class="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full bg-accent/10 text-accent border border-accent/30"
+						class="inline-flex items-center gap-fib-8 text-fib-13 px-fib-13 py-fib-5 rounded-full bg-accent/10 text-accent border border-accent/30"
 					>
 						<Icon name={post.type as IconName} classes="h-4 w-4" />
 						{#if post.type == 'article'}
@@ -116,15 +118,17 @@
 						{/if}
 					</div>
 
-					<h2 class="mt-3 text-lg font-semibold tracking-tight line-clamp-2">{post.title}</h2>
+					<h2 class="mt-fib-13 text-fib-21 font-semibold tracking-tight line-clamp-2">
+						{post.title}
+					</h2>
 
-					<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
+					<p class="mt-fib-8 text-fib-16 text-zinc-600 dark:text-zinc-400 line-clamp-2">
 						{post.description}
 					</p>
 
-					<div class="mt-4">
+					<div class="mt-fib-13">
 						<span
-							class="inline-flex items-center gap-1 text-sm font-medium text-accent group-hover:underline"
+							class="inline-flex items-center gap-fib-5 text-fib-16 font-medium text-accent group-hover:underline"
 						>
 							Weiterlesen
 							<Icon name="arrow-right" classes="w-4 h-4" />

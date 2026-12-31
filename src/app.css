@@ -48,6 +48,44 @@
 }
 
 @theme {
+	/* ----------------------------------------------------------
+	   Fibonacci-Raster (Designregel 12/2026)
+	   Abstände, Größen, Radien und Schriftstufen kommen aus der Reihe
+	   2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377 (Klassen p-fib-13, gap-fib-8 usw.).
+	   Bewusste Zwischenstufen, weil Lesbarkeit und Bedienbarkeit vorgehen:
+	   - 16 px Schrift und Icons (Körpergröße; 13 und 21 sind für Fließtext zu klein bzw. groß)
+	   - 44 px Tippfläche (min-h-11 / min-w-11 am Handy; die Reihe hat nur 34 und 55)
+	   Layout: große Flächen im Goldenen Schnitt (61,8 : 38,2).
+	   ---------------------------------------------------------- */
+	--spacing-fib-2: 2px;
+	--spacing-fib-3: 3px;
+	--spacing-fib-5: 5px;
+	--spacing-fib-8: 8px;
+	--spacing-fib-13: 13px;
+	--spacing-fib-21: 21px;
+	--spacing-fib-34: 34px;
+	--spacing-fib-55: 55px;
+	--spacing-fib-89: 89px;
+	--spacing-fib-144: 144px;
+	--spacing-fib-233: 233px;
+	--spacing-fib-377: 377px;
+
+	--radius-fib-8: 8px;
+	--radius-fib-13: 13px;
+	--radius-fib-21: 21px;
+	--radius-fib-34: 34px;
+
+	--text-fib-13: 13px;
+	--text-fib-13--line-height: 21px;
+	--text-fib-16: 16px;
+	--text-fib-16--line-height: 26px;
+	--text-fib-21: 21px;
+	--text-fib-21--line-height: 29px;
+	--text-fib-34: 34px;
+	--text-fib-34--line-height: 40px;
+	--text-fib-55: 55px;
+	--text-fib-55--line-height: 60px;
+
 	/* Fonts */
 	--font-sans: 'Ubuntu Sans', Ubuntu, system-ui, sans-serif;
 	--font-ubuntu: 'Ubuntu Sans', Ubuntu, system-ui, sans-serif;
@@ -102,26 +140,26 @@ body {
 @layer components {
 	/* Überschriften */
 	.page-title {
-		@apply text-3xl font-semibold tracking-tight text-balance sm:text-4xl;
+		@apply text-fib-34 font-semibold tracking-tight text-balance;
 	}
 	.section-title {
-		@apply text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-zinc-50;
+		@apply text-fib-21 font-semibold tracking-tight text-zinc-950 dark:text-zinc-50;
 	}
 	/* Grashalm-Balken unter Abschnittsüberschriften */
 	.section-bar::after {
 		content: '';
-		@apply mt-2 block h-1.5 w-14 rounded-full bg-grashalm;
+		@apply mt-fib-8 block h-fib-5 w-fib-55 rounded-full bg-grashalm;
 	}
 	.subsection-title {
-		@apply text-lg font-semibold tracking-tight text-zinc-950 sm:text-xl dark:text-zinc-50;
+		@apply text-fib-21 font-semibold tracking-tight text-zinc-950 dark:text-zinc-50;
 	}
 	/* Titel von Blog- und Terminkarten */
 	.card-title {
-		@apply text-lg font-semibold tracking-tight;
+		@apply text-fib-21 font-semibold tracking-tight;
 	}
 	/* Überschrift kleiner Kästen (Sidebar, Infoboxen) */
 	.box-title {
-		@apply text-sm font-semibold text-zinc-900 dark:text-zinc-100;
+		@apply text-fib-16 font-semibold text-zinc-900 dark:text-zinc-100;
 	}
 
 	/* Links im Fließtext */
@@ -131,13 +169,13 @@ body {
 
 	/* Eyebrow-Label (Pille mit Punkt) */
 	.eyebrow {
-		@apply inline-flex w-fit items-center gap-2 rounded-full border border-zinc-200/70 bg-white/70 px-3 py-1 text-xs text-zinc-700 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-900/60 dark:text-zinc-200;
+		@apply inline-flex w-fit items-center gap-fib-8 rounded-full border border-zinc-200/70 bg-white/70 px-fib-13 py-fib-5 text-fib-13 text-zinc-700 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-900/60 dark:text-zinc-200;
 	}
 	.eyebrow-on-image {
-		@apply inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs text-white/90 backdrop-blur;
+		@apply inline-flex w-fit items-center gap-fib-8 rounded-full border border-white/20 bg-white/10 px-fib-13 py-fib-5 text-fib-13 text-white/90 backdrop-blur;
 	}
 	.eyebrow-dot {
-		@apply h-2 w-2 rounded-full bg-accent;
+		@apply h-fib-8 w-fib-8 rounded-full bg-accent;
 	}
 	/* Auf Bild-/Tannen-Bannern ist accent zu dunkel – dort Grashalm verwenden */
 	.eyebrow-on-image .eyebrow-dot {
@@ -146,19 +184,19 @@ body {
 
 	/* Karten */
 	.card {
-		@apply rounded-2xl border border-zinc-200/70 bg-white dark:border-zinc-800/70 dark:bg-zinc-950;
+		@apply rounded-fib-21 border border-zinc-200/70 bg-white dark:border-zinc-800/70 dark:bg-zinc-950;
 	}
 	/* Kleiner Kasten, z. B. in Sidebars */
 	.box {
-		@apply rounded-xl border border-zinc-200/70 bg-white/60 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40;
+		@apply rounded-fib-13 border border-zinc-200/70 bg-white/60 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40;
 	}
 	.card-muted {
-		@apply rounded-2xl border border-zinc-200/70 bg-white/60 dark:border-zinc-800/70 dark:bg-zinc-900/40;
+		@apply rounded-fib-21 border border-zinc-200/70 bg-white/60 dark:border-zinc-800/70 dark:bg-zinc-900/40;
 	}
 
 	/* Buttons */
 	.btn {
-		@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-[transform,background-color] duration-300 ease-in-out hover:scale-105 active:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:active:scale-100 motion-reduce:hover:scale-100 motion-reduce:active:scale-100;
+		@apply inline-flex cursor-pointer items-center justify-center gap-fib-8 rounded-fib-13 px-fib-13 py-fib-8 min-h-11 pointer-fine:min-h-fib-34 text-fib-16 font-medium transition-[transform,background-color] duration-300 ease-in-out hover:scale-105 active:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:active:scale-100 motion-reduce:hover:scale-100 motion-reduce:active:scale-100;
 	}
 	.btn-primary {
 		@apply bg-accent text-on-accent hover:bg-accent-hover;
@@ -170,7 +208,21 @@ body {
 		@apply bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white;
 	}
 	.btn-lg {
-		@apply px-6 py-3;
+		@apply min-h-fib-55 px-fib-21 py-fib-13 pointer-fine:min-h-11;
+	}
+}
+
+/* Tippfläche: am Handy (grobe Zeigereinrichtung) mindestens 44 x 44 px, am Desktop bleibt die
+   Fibonacci-Größe. 44 ist die bewusste Zwischenstufe außerhalb der Reihe (34 zu klein, 55 zu groß). */
+@utility tap {
+	@media (pointer: coarse) {
+		min-height: 44px;
+		min-width: 44px;
+	}
+}
+@utility tap-y {
+	@media (pointer: coarse) {
+		min-height: 44px;
 	}
 }
 

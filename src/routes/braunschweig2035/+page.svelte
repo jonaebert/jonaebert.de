@@ -10,75 +10,80 @@
 	const { posts } = data;
 </script>
 
-<div class="space-y-5">
+<div class="space-y-fib-21">
 	<!-- HERO SECTION -->
 	<Hero />
 
 	<!-- THEMEN SECTION -->
-	<section id="themen" class="reveal card scroll-mt-24 py-12">
-		<div class="px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-12">
+	<section id="themen" class="reveal card scroll-mt-24 py-fib-55">
+		<div class="px-fib-13 sm:px-fib-21 lg:px-fib-34">
+			<div class="text-center mb-fib-55">
 				<h2 class="section-title">
 					Wofür ich mich <span class="text-accent">einsetze</span>
 				</h2>
-				<p class="mt-4 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
+				<p
+					class="mt-fib-13 text-fib-16 sm:text-fib-21 text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto"
+				>
 					Drei zentrale Themen, die unsere Stadt bewegen – und meine Lösungsansätze
 				</p>
 			</div>
 
-			<div class="grid md:grid-cols-3 gap-8">
+			<div class="grid md:grid-cols-3 gap-fib-34">
 				<!-- Thema 1 -->
-				<div class="card p-6">
+				<div class="card p-fib-21">
 					<div
-						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
+						class="w-fib-55 h-fib-55 bg-accent/10 text-accent rounded-fib-13 flex items-center justify-center mb-fib-13"
 					>
-						<Icon name="earth" classes="h-6 w-6 stroke-20" />
+						<Icon name="earth" classes="h-fib-21 w-fib-21 stroke-20" />
 					</div>
-					<h3 class="subsection-title mb-3">Klimaneutrale Stadt</h3>
-					<p class="text-zinc-600 dark:text-zinc-400 mb-4">
+					<h3 class="subsection-title mb-fib-13">Klimaneutrale Stadt</h3>
+					<p class="text-zinc-600 dark:text-zinc-400 mb-fib-13">
 						Bis 2035 soll Braunschweig klimaneutral werden – mit sozialem Ausgleich und innovativen
 						Lösungen für die Bereiche Energie, Verkehr und Bauen.
 					</p>
-					<a href={resolve('/braunschweig2035/climate')} class="link inline-block py-1 font-medium">
+					<a
+						href={resolve('/braunschweig2035/climate')}
+						class="link tap-y inline-flex items-center py-fib-5 font-medium"
+					>
 						Mehr erfahren
 					</a>
 				</div>
 
 				<!-- Thema 2 -->
-				<div class="card p-6">
+				<div class="card p-fib-21">
 					<div
-						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
+						class="w-fib-55 h-fib-55 bg-accent/10 text-accent rounded-fib-13 flex items-center justify-center mb-fib-13"
 					>
-						<Icon name="pin" classes="h-6 w-6" />
+						<Icon name="pin" classes="h-fib-21 w-fib-21" />
 					</div>
-					<h3 class="subsection-title mb-3">Lebenswerte Quartiere</h3>
-					<p class="text-zinc-600 dark:text-zinc-400 mb-4">
+					<h3 class="subsection-title mb-fib-13">Lebenswerte Quartiere</h3>
+					<p class="text-zinc-600 dark:text-zinc-400 mb-fib-13">
 						Entsiegelung vorantreiben, Grünflächen erhalten und lebendige Nachbarschaften für alle
 						Generationen fördern. Für eine klimaresiliente Stadt, in der alle gut leben können!
 					</p>
 					<a
 						href={resolve('/braunschweig2035/quartiere')}
-						class="link inline-block py-1 font-medium"
+						class="link tap-y inline-flex items-center py-fib-5 font-medium"
 					>
 						Mehr erfahren
 					</a>
 				</div>
 
 				<!-- Thema 3 -->
-				<div class="card p-6">
+				<div class="card p-fib-21">
 					<div
-						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
+						class="w-fib-55 h-fib-55 bg-accent/10 text-accent rounded-fib-13 flex items-center justify-center mb-fib-13"
 					>
-						<Icon name="lightning" classes="h-6 w-6" />
+						<Icon name="lightning" classes="h-fib-21 w-fib-21" />
 					</div>
-					<h3 class="subsection-title mb-3">Moderne Mobilität</h3>
-					<p class="text-zinc-600 dark:text-zinc-400 mb-4">
+					<h3 class="subsection-title mb-fib-13">Moderne Mobilität</h3>
+					<p class="text-zinc-600 dark:text-zinc-400 mb-fib-13">
 						Sichere Rad- und Fußwege, ein attraktiver ÖPNV und mehr Verkehrsberuhigung sind wichtig,
 						damit sich alle gut und sicher in der Stadt fortbewegen können.
 					</p>
 					<a
 						href={resolve('/braunschweig2035/mobilitaet')}
-						class="link inline-block py-1 font-medium"
+						class="link tap-y inline-flex items-center py-fib-5 font-medium"
 					>
 						Mehr erfahren
 					</a>
@@ -88,14 +93,14 @@
 	</section>
 
 	<!-- AKTUELLES SECTION -->
-	<section class="reveal py-8">
-		<div class="px-4 sm:px-6 lg:px-8">
-			<div class="flex justify-between items-center mb-12">
+	<section class="reveal py-fib-34">
+		<div class="px-fib-13 sm:px-fib-21 lg:px-fib-34">
+			<div class="flex justify-between items-center mb-fib-55">
 				<div>
 					<h2 class="section-title">
 						Aktuelles <span class="text-accent">aus Braunschweig</span>
 					</h2>
-					<p class="mt-2 text-lg text-zinc-600 dark:text-zinc-400">
+					<p class="mt-fib-8 text-fib-16 sm:text-fib-21 text-zinc-600 dark:text-zinc-400">
 						Neuigkeiten, Veranstaltungen und meine Positionen zu aktuellen Themen
 					</p>
 				</div>
@@ -108,7 +113,7 @@
 			{/if}
 			<Blog {posts} failed={data.postsFailed} limit={4} />
 
-			<div class="text-center mt-12">
+			<div class="text-center mt-fib-55">
 				<a href={resolve('/#posts')} class="btn btn-lg btn-secondary"> Alle Beiträge anzeigen </a>
 			</div>
 		</div>

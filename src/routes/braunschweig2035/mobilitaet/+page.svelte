@@ -94,27 +94,29 @@
 	];
 </script>
 
-<div class="space-y-5">
+<div class="space-y-fib-21">
 	<!-- HERO SECTION -->
 	<Hero {slogan} />
 
 	<!-- Themenbereiche -->
-	<section class="my-12 px-4 sm:px-6 lg:px-8 space-y-8">
-		<p class="max-w-3xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">
+	<section class="my-fib-55 px-fib-13 sm:px-fib-21 lg:px-fib-34 space-y-fib-34">
+		<p
+			class="max-w-3xl text-fib-16 sm:text-fib-21 leading-relaxed text-zinc-600 dark:text-zinc-300"
+		>
 			Gute Mobilität entscheidet darüber, wie lebenswert unsere Stadt ist. Ich möchte, dass alle
 			sicher, bezahlbar und klimafreundlich ans Ziel kommen, unabhängig von Alter, Einkommen oder
 			Wohnort, und dass der öffentliche Raum fair aufgeteilt wird.
 		</p>
 
-		<div class="grid gap-8 md:grid-cols-2">
+		<div class="grid gap-fib-34 md:grid-cols-2">
 			{#each themenbereiche as bereich, idx (idx)}
-				<div class="reveal card-muted p-6">
+				<div class="reveal card-muted p-fib-21">
 					<div
-						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
+						class="w-fib-55 h-fib-55 bg-accent/10 text-accent rounded-fib-13 flex items-center justify-center mb-fib-13"
 					>
-						<Icon name={bereich.icon} classes="h-6 w-6" />
+						<Icon name={bereich.icon} classes="h-fib-21 w-fib-21" />
 					</div>
-					<div class="flex flex-wrap items-center gap-2 mb-3">
+					<div class="flex flex-wrap items-center gap-fib-8 mb-fib-13">
 						<h2 class="subsection-title">
 							{bereich.titel}
 						</h2>
@@ -126,18 +128,18 @@
 				</div>
 			{/each}
 		</div>
-		<div class="space-y-4 pt-4">
+		<div class="space-y-fib-13 pt-fib-13">
 			<h2 class="section-title">
 				Beispielprojekte in <span class="text-accent">Braunschweig</span>
 			</h2>
-			<div class="grid gap-8 md:grid-cols-2">
+			<div class="grid gap-fib-34 md:grid-cols-2">
 				{#each beispiele as beispiel, idx (idx)}
-					<div class="card p-6">
-						<div class="flex flex-wrap items-center gap-2 mb-3">
+					<div class="card p-fib-21">
+						<div class="flex flex-wrap items-center gap-fib-8 mb-fib-13">
 							<h3 class="subsection-title">{beispiel.titel}</h3>
 							<Gremium zustaendigkeit={beispiel.zustaendigkeit} />
 						</div>
-						<p class="text-zinc-600 dark:text-zinc-300 leading-relaxed mb-4">
+						<p class="text-zinc-600 dark:text-zinc-300 leading-relaxed mb-fib-13">
 							{beispiel.beschreibung}
 						</p>
 						<a
@@ -155,9 +157,9 @@
 	</section>
 
 	<!-- Zurück zu den Themen -->
-	<div class="px-4 sm:px-6 lg:px-8">
+	<div class="px-fib-13 sm:px-fib-21 lg:px-fib-34">
 		<a href={resolve('/braunschweig2035#themen')} class="btn btn-secondary btn-lg">
-			<Icon name="arrow-left" classes="h-5 w-5" />
+			<Icon name="arrow-left" classes="h-fib-21 w-fib-21" />
 			Alle Themen ansehen
 		</a>
 	</div>

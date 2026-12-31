@@ -33,26 +33,26 @@
 <div>
 	<PageHeader eyebrow="Rechtliches" title="Impressum" />
 
-	<div class="mt-6 grid w-full gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
+	<div class="mt-fib-21 grid w-full gap-fib-21 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
 		<!-- TOC -->
-		<aside class="lg:sticky lg:top-24 min-w-0">
-			<details class="card w-full min-w-0 p-4 lg:open" open>
+		<aside class="lg:sticky lg:top-fib-89 min-w-0">
+			<details class="card w-full min-w-0 p-fib-13 lg:open" open>
 				<summary class="cursor-pointer select-none list-none">
 					<div>
-						<p class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
+						<p class="text-fib-13 uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 							Impressum
 						</p>
-						<p class="mt-0.5 font-semibold text-zinc-950 dark:text-zinc-50">Inhalt</p>
+						<p class="mt-fib-2 font-semibold text-zinc-950 dark:text-zinc-50">Inhalt</p>
 					</div>
 				</summary>
 
-				<nav aria-label="Inhaltsverzeichnis" class="mt-4">
-					<ul class="grid gap-1.5">
+				<nav aria-label="Inhaltsverzeichnis" class="mt-fib-13">
+					<ul class="grid gap-fib-5">
 						{#each toc as item, idx (idx)}
 							<li>
 								<a
 									href={`#${item.id}`}
-									class="block rounded-xl px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-100/70 dark:text-zinc-300 dark:hover:bg-zinc-900/40 transition"
+									class="block rounded-fib-13 px-fib-13 py-fib-8 text-fib-16 text-zinc-700 hover:bg-zinc-100/70 dark:text-zinc-300 dark:hover:bg-zinc-900/40 transition"
 								>
 									<span class="text-accent">#</span>
 									{item.label}
@@ -65,11 +65,11 @@
 		</aside>
 
 		<!-- Content -->
-		<div class="grid gap-6 min-w-0">
-			<section id="tmg" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+		<div class="grid gap-fib-21 min-w-0">
+			<section id="tmg" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Angaben gemäß § 5 Digitale-Dienste-Gesetz</h2>
 
-				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
+				<div class="mt-fib-21 grid gap-fib-13 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
 					<p>{address.street}</p>
 					<p>{address.zipcode} {address.city}</p>
@@ -77,24 +77,26 @@
 				</div>
 			</section>
 
-			<section id="contact" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+			<section id="contact" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Kontakt</h2>
 
-				<dl class="mt-5 grid gap-4 sm:grid-cols-2">
+				<dl class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
 					<div
-						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
-						<dt class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
+						<dt class="text-fib-13 uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 							Telefax
 						</dt>
-						<dd class="mt-1 text-zinc-900 dark:text-zinc-100">{contact.fax}</dd>
+						<dd class="mt-fib-5 text-zinc-900 dark:text-zinc-100">{contact.fax}</dd>
 					</div>
 
 					<div
-						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
-						<dt class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">Web</dt>
-						<dd class="mt-1">
+						<dt class="text-fib-13 uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
+							Web
+						</dt>
+						<dd class="mt-fib-5">
 							<a class="link break-all" href={contact.web} rel="me noopener noreferrer external">
 								{uri.url.protocol}//{uri.url.host}{contact.web}
 							</a>
@@ -102,10 +104,12 @@
 					</div>
 
 					<div
-						class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:col-span-2"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:col-span-2"
 					>
-						<dt class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">Mail</dt>
-						<dd class="mt-1">
+						<dt class="text-fib-13 uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
+							Mail
+						</dt>
+						<dd class="mt-fib-5">
 							<a class="link" href={`mailto:${contact.mail}`}>
 								{contact.mail}
 							</a>
@@ -114,12 +118,12 @@
 				</dl>
 			</section>
 
-			<section id="responsible" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+			<section id="responsible" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">
 					Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 				</h2>
 
-				<div class="mt-5 grid gap-3 text-zinc-700 dark:text-zinc-300">
+				<div class="mt-fib-21 grid gap-fib-13 text-zinc-700 dark:text-zinc-300">
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
 					<p>{address.street}</p>
 					<p>{address.zipcode} {address.city}</p>
@@ -127,10 +131,10 @@
 				</div>
 			</section>
 
-			<section id="disclaimer" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+			<section id="disclaimer" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Haftungsausschluss</h2>
 
-				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-13 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
 					Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als
 					Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen
@@ -145,9 +149,9 @@
 				</p>
 			</section>
 
-			<section id="links" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+			<section id="links" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h3 class="subsection-title">Haftung für Links</h3>
-				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-13 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen
 					Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.
 					Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der
@@ -159,18 +163,18 @@
 				</p>
 			</section>
 
-			<section id="social" class="card scroll-mt-28 p-5 sm:p-6 min-w-0 overflow-hidden">
+			<section id="social" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Social Media</h2>
 
-				<ul class="mt-5 grid gap-3 sm:grid-cols-2">
+				<ul class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
 					{#each social as s, idx (idx)}
 						<li
-							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+							class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
-							<div class="text-xs uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
+							<div class="text-fib-13 uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 								{s.label}
 							</div>
-							<div class="mt-1 font-medium text-zinc-950 dark:text-zinc-50">{s.handle}</div>
+							<div class="mt-fib-5 font-medium text-zinc-950 dark:text-zinc-50">{s.handle}</div>
 						</li>
 					{/each}
 				</ul>

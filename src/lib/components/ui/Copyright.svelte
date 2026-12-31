@@ -31,10 +31,10 @@
 
 	$: sizeCls =
 		copyrightItem?.size === 'xs'
-			? 'h-4 w-4 text-[10px]'
+			? 'h-4 w-4 text-fib-13'
 			: copyrightItem?.size === 'sm'
-				? 'h-5 w-5 text-[10px]'
-				: 'h-6 w-6 text-xs';
+				? 'h-fib-21 w-fib-21 text-fib-13'
+				: 'h-fib-21 w-fib-21 text-fib-13';
 
 	// eindeutige ID pro Komponenten-Instanz
 	const uid =
@@ -208,7 +208,7 @@
 
 <div class="relative block w-full h-full" bind:this={rootEl}>
 	{#if show}
-		<div class="absolute right-1.5 bottom-1.5 z-20">
+		<div class="absolute right-fib-5 bottom-fib-5 z-20">
 			<button
 				bind:this={triggerEl}
 				type="button"
@@ -255,13 +255,13 @@
 				on:pointerleave|stopPropagation={() => scheduleCloseFromHover()}
 			>
 				<div
-					class="rounded-xl border border-zinc-200/70 dark:border-zinc-800/70
+					class="rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70
 					       bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100
-					       px-3 py-2 text-xs leading-snug
+					       px-fib-13 py-fib-8 text-fib-13 leading-snug
 					       w-fit max-w-[min(22rem,calc(100vw-2rem))]"
 				>
 					<div class="font-medium">Copyright</div>
-					<div class="mt-1 wrap-break-word">
+					<div class="mt-fib-5 wrap-break-word">
 						{#if hasUrl}
 							<a
 								href={copyrightItem?.url}
@@ -274,7 +274,7 @@
 								<!-- Link icon -->
 								<svg
 									viewBox="0 0 24 24"
-									class="ml-1 inline-block h-3.5 w-3.5 align-text-bottom"
+									class="ml-fib-5 inline-block h-fib-13 w-fib-13 align-text-bottom"
 									fill="none"
 									stroke="currentColor"
 									stroke-width="2"
@@ -291,7 +291,7 @@
 							<span>© {copyrightItem?.name}</span>
 						{/if}
 					</div>
-					<div class="mt-2 flex justify-end">
+					<div class="mt-fib-8 flex justify-end">
 						<button
 							type="button"
 							class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"

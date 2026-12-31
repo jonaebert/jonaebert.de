@@ -6,14 +6,14 @@
 	import { resolve } from '$app/paths';
 </script>
 
-<section class="rounded-2xl bg-tanne px-4 py-16 text-sand sm:px-6 lg:px-8">
+<section class="rounded-fib-21 bg-tanne px-fib-13 py-fib-55 text-sand sm:px-fib-21 lg:px-fib-34">
 	<div class="text-center">
-		<h2 class="mb-6 text-4xl font-bold md:text-5xl text-grashalm">Mach's Grün</h2>
-		<p class="mx-auto mb-8 max-w-2xl text-lg text-sand">
+		<h2 class="mb-fib-21 text-fib-34 font-bold md:text-fib-55 text-grashalm">Mach's Grün</h2>
+		<p class="mx-auto mb-fib-34 max-w-2xl text-fib-16 sm:text-fib-21 text-sand">
 			Lassen Sie uns gemeinsam Braunschweig zukunftsfähig gestalten – sozial, klimagerecht und
 			lebenswert für alle.
 		</p>
-		<div class="flex flex-wrap justify-center gap-4">
+		<div class="flex flex-wrap justify-center gap-fib-13">
 			<a
 				href="https://gruenebs.de/"
 				target="_blank"
