@@ -33,29 +33,29 @@
 		<div class="rounded-2xl border border-white/15 bg-white/5 p-4 sm:p-6 lg:p-8">
 			<div class="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-12">
 				<div class="lg:col-span-5">
-					<div class="eyebrow-on-image scale-105">
+					<div class="eyebrow-on-image hidden scale-105 sm:inline-flex">
 						<span class="eyebrow-dot"></span>
 						<span>{tagline}</span>
 					</div>
 
-					<div class="mt-4">
-						<h2 class="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+					<div class="sm:mt-4">
+						<h2 class="text-2xl sm:mt-4 font-semibold tracking-tight text-white sm:text-3xl">
 							<span class="font-bold text-grashalm">{name}</span>
 							<span class="ml-2 text-sand/80">({pronouns})</span>
 						</h2>
 					</div>
 
-					<div class="mt-6 flex flex-wrap gap-3">
+					<div class="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:flex sm:flex-wrap">
 						<a
 							href={resolve('/about')}
-							class="btn w-full bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
+							class="btn bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
 						>
 							Über mich
 						</a>
 
 						<a
 							href={resolve('/contact')}
-							class="btn w-full text-sand ring-1 ring-sand/50 ring-inset hover:bg-white/10 sm:w-auto"
+							class="btn text-sand ring-1 ring-sand/50 ring-inset hover:bg-white/10 sm:w-auto"
 						>
 							Kontakt
 						</a>
@@ -64,7 +64,7 @@
 
 				<div class="lg:col-span-7">
 					<div class="grid gap-3 sm:grid-cols-2 sm:gap-5">
-						<div class="rounded-2xl border border-white/15 bg-white/5 p-5">
+						<div class="sm:rounded-2xl sm:border sm:border-white/15 sm:bg-white/5 sm:p-5">
 							<div class="inline-flex items-center gap-2 text-sm font-semibold text-white">
 								<Icon name="scale" classes="h-4 w-4 text-grashalm" />
 								<span>Rechtliches</span>
@@ -82,7 +82,7 @@
 							</nav>
 						</div>
 
-						<div class="rounded-2xl border border-white/15 bg-white/5 p-5">
+						<div class="sm:rounded-2xl sm:border sm:border-white/15 sm:bg-white/5 sm:p-5">
 							<div class="inline-flex items-center gap-2 text-sm font-semibold text-white">
 								<Icon name="compass" classes="h-4 w-4 text-grashalm" />
 								<span>Empfehlungen</span>
