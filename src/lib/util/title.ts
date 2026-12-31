@@ -21,6 +21,7 @@ export const routeTitles: Record<string, string> = {
 	'/braunschweig2035/climate': 'Klimaneutrales Braunschweig – Braunschweig 2035',
 	'/braunschweig2035/quartiere': 'Lebenswerte Quartiere – Braunschweig 2035',
 	'/braunschweig2035/mobilitaet': 'Moderne Mobilität – Braunschweig 2035',
+	'/transparenz': 'Transparenz',
 	'/legal/imprint': 'Impressum',
 	'/legal/privacy': 'Datenschutzerklärung'
 };
@@ -43,6 +44,8 @@ export const routeDescriptions: Record<string, string> = {
 		'Lebenswerte Quartiere in Braunschweig: Vorschläge für Braunschweig 2035.',
 	'/braunschweig2035/mobilitaet':
 		'Moderne Mobilität in Braunschweig: Vorschläge für Braunschweig 2035.',
+	'/transparenz':
+		'Transparenz: Mandate, Funktionen und Gremien von Jona Ebert (they/them) sowie Angaben zum Betrieb dieser Webseite.',
 	'/legal/imprint': 'Impressum von jonaebert.de.',
 	'/legal/privacy': 'Datenschutzerklärung von jonaebert.de.'
 };
