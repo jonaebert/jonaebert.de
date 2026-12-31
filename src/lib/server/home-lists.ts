@@ -66,31 +66,33 @@ export async function withCopyright<T extends { cover?: { documentId?: string | 
 	return source.map((item, index) => ({ ...item, copyright: copyrights[index] }));
 }
 
+// Die API kennt keinen Offset. Darum wird je Liste einmal die volle Liste (höchstens MAX Einträge)
+// geholt und zwischengespeichert; alle Ausschnitte stammen so aus demselben Stand, und es gibt nur
+// wenige Zwischenspeicher-Einträge (einer je Liste). Nur das Copyright kommt je Ausschnitt dazu.
 export function loadEvents(fetch: Fetch, limit: number, skip = 0) {
-	return cached(`events:${limit}:${skip}`, async () => {
-		const f = withTimeout(fetch);
-		const source: CalendarEvent[] = await api(f).get('/calendar/events/', { query: { limit } });
-		return withCopyright(source.slice(skip), f);
-	});
+	return cached('events', async () => {
+		const source: CalendarEvent[] = await api(withTimeout(fetch)).get('/calendar/events/', {
+			query: { limit: MAX }
+		});
+		return source;
+	}).then((source) => withCopyright(source.slice(skip, limit), withTimeout(fetch)));
 }
 
 export function loadPosts(fetch: Fetch, limit: number, skip = 0) {
-	return cached(`posts:${limit}:${skip}`, async () => {
-		const f = withTimeout(fetch);
-		const source: Post[] = await api(f).get('/blog/posts/', {
-			query: { limit, categories: 'allgemein' }
+	return cached('posts:allgemein', async () => {
+		const source: Post[] = await api(withTimeout(fetch)).get('/blog/posts/', {
+			query: { limit: MAX, categories: 'allgemein' }
 		});
-		return withCopyright(source.slice(skip), f);
-	});
+		return source;
+	}).then((source) => withCopyright(source.slice(skip, limit), withTimeout(fetch)));
 }
 
 // Beiträge einer Kategorie (z. B. Braunschweig 2035) samt Copyright.
 export function loadCategoryPosts(fetch: Fetch, category: string, limit: number) {
-	return cached(`cat:${category}:${limit}`, async () => {
-		const f = withTimeout(fetch);
-		const source: Post[] = await api(f).get('/blog/posts/', {
-			query: { limit, categories: category }
+	return cached(`posts:${category}`, async () => {
+		const source: Post[] = await api(withTimeout(fetch)).get('/blog/posts/', {
+			query: { limit: MAX, categories: category }
 		});
-		return withCopyright(source, f);
-	});
+		return source;
+	}).then((source) => withCopyright(source.slice(0, limit), withTimeout(fetch)));
 }
