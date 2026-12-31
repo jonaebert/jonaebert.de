@@ -6,6 +6,7 @@
 	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 
 	const legalLinks = [
+		{ href: '/transparenz', label: 'Transparenz' },
 		{ href: '/legal/imprint', label: 'Impressum' },
 		{ href: '/legal/privacy', label: 'Datenschutzerklärung' },
 		{ href: '/legal/accessibility', label: 'Barrierefreiheit' },

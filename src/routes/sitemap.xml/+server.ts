@@ -13,6 +13,7 @@ const pages_08 = [
 	'braunschweig2035/mobilitaet',
 	'braunschweig2035/quartiere',
 	'contact',
+	'transparenz',
 	'legal/imprint',
 	'legal/privacy',
 	'legal/accessibility'
