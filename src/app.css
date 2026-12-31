@@ -177,12 +177,13 @@ body {
 /* Bewegung (Stufe 1 und 3 im Plan): alles dezent, nur Transparenz und Verschiebung,
    und mit „Bewegung reduzieren“ komplett aus. */
 
-/* Inhalte blenden beim Einscrollen kurz ein. Reines CSS (Scroll-Timeline): ohne Unterstützung
-   oder ohne JavaScript bleibt alles einfach sichtbar. */
+/* Inhalte blenden beim Einscrollen kurz ein. Reines CSS (Scroll-Timeline); Browser ohne
+   Unterstützung bekommen denselben Effekt per IntersectionObserver (src/lib/actions/reveal.ts).
+   Ohne JavaScript oder ohne beides bleibt alles einfach sichtbar. */
 @keyframes reveal-in {
 	from {
 		opacity: 0;
-		translate: 0 1.25rem;
+		translate: 0 2.25rem;
 	}
 	to {
 		opacity: 1;
@@ -195,13 +196,42 @@ body {
 		.reveal {
 			animation: reveal-in linear both;
 			animation-timeline: view();
-			animation-range: cover 0px cover 200px;
+			animation-range: cover 0px cover 260px;
 		}
 	}
 
-	/* Seitenübergänge (View Transitions): kurzes Überblenden */
-	::view-transition-old(root),
+	.reveal-js {
+		opacity: 0;
+		translate: 0 2.25rem;
+		transition:
+			opacity 0.7s ease-out,
+			translate 0.7s ease-out;
+	}
+	.reveal-js-in {
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	/* Seitenübergänge (View Transitions): Kopfzeile bleibt stehen, der Inhalt blendet ab und
+	   die neue Seite gleitet leicht von unten ein. */
+	header {
+		view-transition-name: site-header;
+	}
+	@keyframes page-out {
+		to {
+			opacity: 0;
+		}
+	}
+	@keyframes page-in {
+		from {
+			opacity: 0;
+			translate: 0 1.5rem;
+		}
+	}
+	::view-transition-old(root) {
+		animation: page-out 160ms ease-in both;
+	}
 	::view-transition-new(root) {
-		animation-duration: 180ms;
+		animation: page-in 380ms ease-out both;
 	}
 }

@@ -1,7 +1,8 @@
 <script lang="ts">
 	// Importe
 	import { onMount } from 'svelte';
-	import { onNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
+	import { setupRevealFallback } from '#lib/actions/reveal.js';
 	import '../app.css';
 
 	// Import von Layout-Komponenten
@@ -45,6 +46,13 @@
 				await navigation.complete;
 			});
 		});
+	});
+
+	// Einblenden beim Scrollen: Ersatz für Browser ohne CSS-Scroll-Timeline (bei jeder Seite neu)
+	let stopReveal = () => {};
+	afterNavigate(() => {
+		stopReveal();
+		stopReveal = setupRevealFallback();
 	});
 
 	// Theme Toggle
