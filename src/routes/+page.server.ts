@@ -29,13 +29,13 @@ async function withCopyright<T extends { cover?: { documentId?: string | null } 
 }
 
 async function loadEvents(client: Client, fetch: Fetch) {
-	const source: CalendarEvent[] = await client.get('/calendar/events/', { query: { limit: 8 } });
+	const source: CalendarEvent[] = await client.get('/calendar/events/', { query: { limit: 100 } });
 	return withCopyright(source, fetch);
 }
 
 async function loadPosts(client: Client, fetch: Fetch) {
 	const source: Post[] = await client.get('/blog/posts/', {
-		query: { limit: 8, categories: 'allgemein' }
+		query: { limit: 100, categories: 'allgemein' }
 	});
 	return withCopyright(source, fetch);
 }
