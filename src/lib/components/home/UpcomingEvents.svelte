@@ -103,10 +103,11 @@
 				{#if i < visible}
 					<a
 						href={resolve('/calendar/[calslug]', { calslug: e.documentId! })}
-						class="card flex items-center gap-fib-21 p-fib-21 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
+						class="card flex items-center gap-fib-13 p-fib-21 transition-colors sm:gap-fib-21 hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
 					>
+						<!-- 64 px: bewusste Zwischenstufe, 55 px ist für Zahl und Monat zu knapp -->
 						<span
-							class={`flex size-fib-55 shrink-0 flex-col items-center justify-center rounded-full leading-none ${circle[i % 3]}`}
+							class={`flex size-16 shrink-0 flex-col items-center justify-center rounded-full leading-none ${circle[i % 3]}`}
 							aria-hidden="true"
 						>
 							<span class="text-fib-21 font-extrabold tabular-nums" use:countUp>
@@ -119,7 +120,9 @@
 							</span>
 						</span>
 						<span class="min-w-0 flex-1">
-							<span class="card-title line-clamp-2 block">{e.subject}</span>
+							<span class="card-title line-clamp-2 block text-fib-16 sm:text-fib-21">
+								{e.subject}
+							</span>
 							<span class="mt-fib-2 block text-fib-16 text-zinc-600 dark:text-zinc-400">
 								{FormatDate(e.start, 'date')} · {FormatDate(e.start, 'time')}{#if e.location}
 									· {e.location}{/if}

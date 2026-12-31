@@ -155,7 +155,7 @@ body {
 	}
 	/* Titel von Blog- und Terminkarten */
 	.card-title {
-		@apply text-fib-21 font-semibold tracking-tight hyphens-auto [overflow-wrap:anywhere];
+		@apply text-fib-21 font-semibold tracking-tight [overflow-wrap:anywhere];
 	}
 	/* Überschrift kleiner Kästen (Sidebar, Infoboxen) */
 	.box-title {
