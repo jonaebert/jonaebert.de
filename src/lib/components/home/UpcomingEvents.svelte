@@ -6,6 +6,7 @@
 	import { onDestroy, onMount } from 'svelte';
 	import { FormatDate } from '#lib/util/date.js';
 	import type { EventWithCopyright } from '#lib/api/models.js';
+	import { countUp } from '#lib/actions/countUp.js';
 	import { isThenable } from '#lib/util/pending.js';
 
 	export let events: EventWithCopyright[] | Promise<EventWithCopyright[]>;
@@ -60,7 +61,7 @@
 	];
 </script>
 
-<section id="events" aria-labelledby="events-title">
+<section class="reveal" id="events" aria-labelledby="events-title">
 	<h2 id="events-title" class="section-title section-bar">Termine</h2>
 
 	<Skeleton name="home-events" {loading}>
@@ -82,7 +83,9 @@
 								class={`flex size-16 shrink-0 flex-col items-center justify-center rounded-full leading-none ${circle[i % 3]}`}
 								aria-hidden="true"
 							>
-								<span class="text-2xl font-extrabold">{new Date(e.start as string).getDate()}</span>
+								<span class="text-2xl font-extrabold tabular-nums" use:countUp>
+									{new Date(e.start as string).getDate()}
+								</span>
 								<span class="mt-0.5 text-xs font-semibold uppercase">
 									{new Date(e.start as string)
 										.toLocaleDateString('de-DE', { month: 'short' })

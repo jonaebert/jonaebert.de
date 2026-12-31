@@ -42,7 +42,7 @@
 
 	<UpcomingEvents {events} />
 
-	<section aria-labelledby="bezirke-title">
+	<section class="reveal" aria-labelledby="bezirke-title">
 		<h2 id="bezirke-title" class="section-title section-bar">Meine Bezirke</h2>
 		<div class="mt-5">
 			<BezirksKarte />
@@ -50,7 +50,7 @@
 	</section>
 
 	<section
-		class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-white p-6 text-zinc-900 sm:border-0 sm:bg-tanne sm:p-8 sm:text-sand dark:border-zinc-800/70 dark:bg-zinc-950 dark:text-zinc-100 sm:dark:bg-tanne sm:dark:text-sand"
+		class="reveal relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-white p-6 text-zinc-900 sm:border-0 sm:bg-tanne sm:p-8 sm:text-sand dark:border-zinc-800/70 dark:bg-zinc-950 dark:text-zinc-100 sm:dark:bg-tanne sm:dark:text-sand"
 	>
 		<BubbleBackground className="hidden sm:block" ground="tanne" />
 		<div class="relative flex flex-col items-start gap-4 sm:max-w-[65%]">

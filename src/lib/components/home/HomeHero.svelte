@@ -15,7 +15,7 @@
 <section
 	class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-tanne text-white dark:border-zinc-800/70"
 >
-	<BubbleBackground ground="tanne" />
+	<BubbleBackground ground="tanne" drift />
 
 	<div
 		class="relative flex flex-col gap-6 p-6 pb-40 sm:p-10 sm:pb-40 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-10 lg:pb-24"

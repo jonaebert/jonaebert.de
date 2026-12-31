@@ -33,7 +33,7 @@
 			.sort((a, b) => new Date(b.createdAt ?? 0).getTime() - new Date(a.createdAt ?? 0).getTime());
 </script>
 
-<section id="posts" aria-labelledby="posts-title">
+<section class="reveal" id="posts" aria-labelledby="posts-title">
 	<h2 id="posts-title" class="section-title section-bar">Neueste Beiträge</h2>
 
 	<Skeleton name="home-posts" {loading}>

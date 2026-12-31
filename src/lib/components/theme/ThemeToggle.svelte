@@ -29,14 +29,14 @@
 	<div
 		class="pointer-events-none absolute left-1 top-1 h-9 w-9 sm:h-7 sm:w-9 rounded-lg
 			bg-zinc-100 dark:bg-zinc-800/90
-			transition-transform duration-200 ease-[cubic-bezier(.4,0,.2,1)]"
+			transition-transform duration-200 motion-reduce:transition-none ease-[cubic-bezier(.4,0,.2,1)]"
 		style="transform: translateX(calc({idx} * 2.25rem));"
 	></div>
 
 	<button
 		type="button"
 		class="relative z-10 flex h-9 w-9 sm:h-7 sm:w-9 items-center justify-center rounded-lg
-			text-zinc-500 transition-colors duration-200
+			text-zinc-500 transition-colors duration-200 motion-reduce:transition-none
 			hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100
 			focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/80
 			dark:focus-visible:ring-zinc-700/80"
@@ -52,7 +52,7 @@
 	<button
 		type="button"
 		class="relative z-10 flex h-9 w-9 sm:h-7 sm:w-9 items-center justify-center rounded-lg
-			text-zinc-500 transition-colors duration-200
+			text-zinc-500 transition-colors duration-200 motion-reduce:transition-none
 			hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100
 			focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/80
 			dark:focus-visible:ring-zinc-700/80"
@@ -68,7 +68,7 @@
 	<button
 		type="button"
 		class="relative z-10 flex h-9 w-9 sm:h-7 sm:w-9 items-center justify-center rounded-lg
-			text-zinc-500 transition-colors duration-200
+			text-zinc-500 transition-colors duration-200 motion-reduce:transition-none
 			hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100
 			focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300/80
 			dark:focus-visible:ring-zinc-700/80"
