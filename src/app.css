@@ -155,7 +155,7 @@ body {
 	}
 	/* Titel von Blog- und Terminkarten */
 	.card-title {
-		@apply text-fib-21 font-semibold tracking-tight;
+		@apply text-fib-21 font-semibold tracking-tight hyphens-auto [overflow-wrap:anywhere];
 	}
 	/* Überschrift kleiner Kästen (Sidebar, Infoboxen) */
 	.box-title {
@@ -188,7 +188,7 @@ body {
 	}
 	/* Kleiner Kasten, z. B. in Sidebars */
 	.box {
-		@apply rounded-fib-13 border border-zinc-200/70 bg-white/60 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40;
+		@apply rounded-fib-13 border border-zinc-200/70 bg-white/60 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40;
 	}
 	.card-muted {
 		@apply rounded-fib-21 border border-zinc-200/70 bg-white/60 dark:border-zinc-800/70 dark:bg-zinc-900/40;
@@ -196,7 +196,7 @@ body {
 
 	/* Buttons */
 	.btn {
-		@apply inline-flex cursor-pointer items-center justify-center gap-fib-8 rounded-fib-13 px-fib-13 py-fib-8 min-h-11 pointer-fine:min-h-fib-34 text-fib-16 font-medium transition-[transform,background-color] duration-300 ease-in-out hover:scale-105 active:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:active:scale-100 motion-reduce:hover:scale-100 motion-reduce:active:scale-100;
+		@apply inline-flex cursor-pointer items-center justify-center gap-fib-8 rounded-fib-13 px-fib-21 py-fib-8 min-h-11 pointer-fine:min-h-fib-34 text-fib-16 font-medium transition-[transform,background-color] duration-300 ease-in-out hover:scale-105 active:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:active:scale-100 motion-reduce:hover:scale-100 motion-reduce:active:scale-100;
 	}
 	.btn-primary {
 		@apply bg-accent text-on-accent hover:bg-accent-hover;

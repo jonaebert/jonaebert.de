@@ -207,12 +207,12 @@
 				class="relative z-10 flex min-h-[18rem] flex-col gap-fib-21 p-fib-21 pb-fib-89 sm:p-fib-34"
 			>
 				<div
-					class="flex flex-col items-start gap-fib-13 sm:flex-row sm:items-start sm:justify-between"
+					class="flex flex-col items-start gap-fib-21 sm:flex-row sm:items-start sm:justify-between"
 				>
 					<button
 						type="button"
 						on:click={goBack}
-						class="inline-flex items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-16 text-white/90 backdrop-blur-sm transition hover:bg-white/15 hover:text-white hover:cursor-pointer"
+						class="tap-y inline-flex items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-16 text-white/90 backdrop-blur-sm transition hover:bg-white/15 hover:text-white hover:cursor-pointer"
 					>
 						<Icon name="arrow-left" classes="h-4 w-4" />
 						<span>Zurück</span>
@@ -317,7 +317,7 @@
 				</div>
 
 				<!-- Right column -->
-				<div class="lg:col-span-4 space-y-fib-13 lg:sticky lg:top-fib-89 self-start">
+				<div class="lg:col-span-4 space-y-fib-21 lg:sticky lg:top-fib-89 self-start">
 					<!-- Actions -->
 					<div class="box">
 						<h2 class="box-title">Aktionen</h2>
@@ -354,7 +354,7 @@
 
 						<dl class="mt-fib-13 space-y-fib-13 text-fib-16">
 							<div
-								class="flex flex-col items-start gap-fib-13 sm:flex-row sm:items-start sm:justify-between"
+								class="flex flex-col items-start gap-fib-21 sm:flex-row sm:items-start sm:justify-between"
 							>
 								<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-fib-8">
 									<Icon name="calendar" classes="h-4 w-4" />
@@ -372,7 +372,7 @@
 
 							{#if event.datetype !== 'date'}
 								<div
-									class="flex flex-col items-start gap-fib-13 sm:flex-row sm:items-start sm:justify-between"
+									class="flex flex-col items-start gap-fib-21 sm:flex-row sm:items-start sm:justify-between"
 								>
 									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-fib-8">
 										<Icon name="clock" classes="h-4 w-4" />
@@ -384,7 +384,7 @@
 								</div>
 							{:else}
 								<div
-									class="flex flex-col items-start gap-fib-13 sm:flex-row sm:items-start sm:justify-between"
+									class="flex flex-col items-start gap-fib-21 sm:flex-row sm:items-start sm:justify-between"
 								>
 									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-fib-8">
 										<Icon name="clock" classes="h-4 w-4" />
@@ -396,7 +396,7 @@
 
 							{#if event.location}
 								<div
-									class="flex flex-col items-start gap-fib-13 sm:flex-row sm:items-start sm:justify-between"
+									class="flex flex-col items-start gap-fib-21 sm:flex-row sm:items-start sm:justify-between"
 								>
 									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-fib-8">
 										<Icon name="pin" classes="h-4 w-4" />
@@ -415,14 +415,14 @@
 	</div>
 
 	{#if previousEvent || nextEvent}
-		<div class="grid gap-fib-13 pt-fib-21 sm:pt-fib-34 sm:grid-cols-2">
+		<div class="grid gap-fib-21 pt-fib-21 sm:pt-fib-34 sm:grid-cols-2">
 			{#if previousEvent && previousEvent?.documentId}
 				<a
 					href={resolve('/calendar/[calslug]', { calslug: previousEvent.documentId! })}
 					on:click|preventDefault={() =>
 						goto(resolve('/calendar/[calslug]', { calslug: previousEvent.documentId! }))}
 					class="group rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70
-				       bg-white dark:bg-zinc-950 p-fib-13 sm:p-fib-21
+				       bg-white dark:bg-zinc-950 p-fib-21 sm:p-fib-21
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
 				       min-w-0"
 				>
@@ -498,7 +498,7 @@
 					on:click|preventDefault={() =>
 						goto(resolve('/calendar/[calslug]', { calslug: nextEvent.documentId! }))}
 					class="group rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70
-				       bg-white dark:bg-zinc-950 p-fib-13 sm:p-fib-21
+				       bg-white dark:bg-zinc-950 p-fib-21 sm:p-fib-21
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
 				       min-w-0"
 				>

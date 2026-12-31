@@ -98,7 +98,7 @@
 <div class="flex min-h-dvh flex-col bg-sand text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
 	<a
 		href="#main"
-		class="sr-only rounded-fib-13 bg-tanne px-fib-13 py-fib-8 text-fib-16 font-medium text-white focus:not-sr-only focus:fixed focus:top-fib-13 focus:left-fib-13 focus:z-50 dark:bg-accent dark:text-on-accent"
+		class="sr-only rounded-fib-13 bg-tanne px-fib-21 py-fib-8 text-fib-16 font-medium text-white focus:not-sr-only focus:fixed focus:top-fib-13 focus:left-fib-13 focus:z-50 dark:bg-accent dark:text-on-accent"
 	>
 		Zum Inhalt springen
 	</a>
@@ -106,7 +106,7 @@
 	<main
 		id="main"
 		tabindex="-1"
-		class="mx-auto w-full flex-1 max-w-6xl px-fib-13 sm:px-fib-21 lg:px-fib-34 py-fib-34"
+		class="mx-auto w-full flex-1 max-w-6xl px-fib-21 lg:px-fib-34 py-fib-34"
 	>
 		{@render children()}
 	</main>

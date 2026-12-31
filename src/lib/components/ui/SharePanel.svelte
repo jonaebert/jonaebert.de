@@ -139,7 +139,7 @@
 					rel="noopener noreferrer external"
 					aria-label={it.mode === 'share' ? `Teilen auf ${it.label}` : `${it.label} Profil öffnen`}
 					title={it.mode === 'share' ? `Teilen auf ${it.label}` : `${it.label} (öffnet Profil)`}
-					class="inline-flex h-fib-34 w-fib-34 items-center justify-center rounded-full
+					class="inline-flex h-fib-34 w-fib-34 pointer-coarse:size-11 items-center justify-center rounded-full
 					       bg-accent text-on-accent transition-all duration-300
 					       hover:scale-110 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
 				>

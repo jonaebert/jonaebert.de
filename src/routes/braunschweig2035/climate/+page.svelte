@@ -54,7 +54,7 @@
 	<Hero {slogan} />
 
 	<!-- Themenbereiche -->
-	<section class="my-fib-55 px-fib-13 sm:px-fib-21 lg:px-fib-34 space-y-fib-55">
+	<section class="my-fib-55 px-fib-21 lg:px-fib-34 space-y-fib-55">
 		{#each themenbereiche as bereich, index (index)}
 			<div
 				class="reveal card-muted flex flex-col md:flex-row gap-fib-34 items-center p-fib-21"
@@ -72,7 +72,7 @@
 
 				<!-- Text mit Titel + Badge -->
 				<div class="w-full md:w-1/2">
-					<div class="flex items-center gap-fib-8 mb-fib-13">
+					<div class="flex items-center gap-fib-8 mb-fib-21">
 						<h2 class="section-title">
 							{bereich.titel}
 						</h2>
@@ -87,7 +87,7 @@
 	</section>
 
 	<!-- Zurück zu den Themen -->
-	<div class="px-fib-13 sm:px-fib-21 lg:px-fib-34">
+	<div class="px-fib-21 lg:px-fib-34">
 		<a href={resolve('/braunschweig2035#themen')} class="btn btn-secondary btn-lg">
 			<Icon name="arrow-left" classes="h-fib-21 w-fib-21" />
 			Alle Themen ansehen

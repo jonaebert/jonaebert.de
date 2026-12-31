@@ -80,7 +80,7 @@
 	<div class="mt-fib-21 grid w-full gap-fib-21 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
 		<!-- TOC -->
 		<aside class="lg:sticky lg:top-fib-89 min-w-0">
-			<details class="card w-full min-w-0 p-fib-13 lg:open" open>
+			<details class="card w-full min-w-0 p-fib-21 lg:open" open>
 				<summary class="cursor-pointer select-none list-none">
 					<div class="flex items-center justify-between gap-fib-13">
 						<div>
@@ -92,7 +92,7 @@
 					</div>
 				</summary>
 
-				<nav aria-label="Inhaltsverzeichnis" class="mt-fib-13">
+				<nav aria-label="Inhaltsverzeichnis" class="mt-fib-21">
 					<ul class="grid gap-fib-5">
 						{#each toc as item, idx (idx)}
 							<li>
@@ -129,12 +129,12 @@
 			<section id="controller" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Wer bei uns für die Datenverarbeitung verantwortlich ist</h2>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Verantwortlich für die Datenverarbeitung ist:
 				</p>
 
 				<div
-					class="mt-fib-21 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+					class="mt-fib-21 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 				>
 					<p class="font-medium text-zinc-950 dark:text-zinc-50">{name}</p>
 					<p class="mt-fib-8 text-zinc-700 dark:text-zinc-300">
@@ -144,12 +144,12 @@
 						{address.country}
 					</p>
 
-					<div class="mt-fib-13 flex flex-wrap gap-x-fib-21 gap-y-fib-8 text-fib-16">
-						<a class="link break-all" href={`mailto:${contact.mail}`}>
+					<div class="mt-fib-21 flex flex-wrap gap-x-fib-21 gap-y-fib-8 text-fib-16">
+						<a class="link tap-y inline-flex items-center break-all" href={`mailto:${contact.mail}`}>
 							{contact.mail}
 						</a>
 
-						<a class="link break-all" href={resolve('/legal/imprint')}>
+						<a class="link tap-y inline-flex items-center break-all" href={resolve('/legal/imprint')}>
 							{uri.url.protocol}//{uri.url.host}/legal/imprint
 						</a>
 					</div>
@@ -158,7 +158,7 @@
 
 			<!-- Rights -->
 			<section id="rights" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
-				<div class="flex items-start justify-between gap-fib-13">
+				<div class="flex items-start justify-between gap-fib-21">
 					<h2 class="section-title section-bar">Ihre Rechte nach der DSGVO</h2>
 					<span
 						class="hidden sm:inline-flex rounded-full px-fib-13 py-fib-5 text-fib-13 ring-1 ring-inset ring-accent/40 text-accent"
@@ -167,7 +167,7 @@
 					</span>
 				</div>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Nach der DSGVO stehen Ihnen die nachfolgend aufgeführten Rechte zu, die Sie jederzeit bei
 					dem unter <a href="#controller" class="link">Verantwortliche Stelle</a> genannten Verantwortlichen
 					geltend machen können:
@@ -175,7 +175,7 @@
 
 				<ul class="mt-fib-21 grid gap-fib-13">
 					<li
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="font-semibold text-zinc-950 dark:text-zinc-50">Recht auf Auskunft</div>
 						<div class="mt-fib-5 text-zinc-700 dark:text-zinc-300">
@@ -184,7 +184,7 @@
 						</div>
 					</li>
 					<li
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="font-semibold text-zinc-950 dark:text-zinc-50">Recht auf Berichtigung</div>
 						<div class="mt-fib-5 text-zinc-700 dark:text-zinc-300">
@@ -193,7 +193,7 @@
 						</div>
 					</li>
 					<li
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="font-semibold text-zinc-950 dark:text-zinc-50">Recht auf Löschung</div>
 						<div class="mt-fib-5 text-zinc-700 dark:text-zinc-300">
@@ -201,7 +201,7 @@
 						</div>
 					</li>
 					<li
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="font-semibold text-zinc-950 dark:text-zinc-50">Recht auf Einschränkung</div>
 						<div class="mt-fib-5 text-zinc-700 dark:text-zinc-300">
@@ -210,7 +210,7 @@
 						</div>
 					</li>
 					<li
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="font-semibold text-zinc-950 dark:text-zinc-50">
 							Recht auf Datenübertragbarkeit
@@ -221,7 +221,7 @@
 						</div>
 					</li>
 					<li
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="font-semibold text-zinc-950 dark:text-zinc-50">Beschwerderecht</div>
 						<div class="mt-fib-5 text-zinc-700 dark:text-zinc-300">
@@ -233,9 +233,9 @@
 					</li>
 				</ul>
 
-				<div class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
+				<div class="mt-fib-21 grid gap-fib-21 sm:grid-cols-2">
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<h3 class="subsection-title">Widerrufsrecht</h3>
 						<p class="mt-fib-8 text-zinc-700 dark:text-zinc-300">
@@ -245,7 +245,7 @@
 					</div>
 
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<h3 class="subsection-title">Widerspruchsrecht</h3>
 						<p class="mt-fib-8 text-zinc-700 dark:text-zinc-300">
@@ -258,7 +258,7 @@
 				</div>
 
 				<div
-					class="mt-fib-21 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+					class="mt-fib-21 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 				>
 					<p class="font-semibold text-zinc-950 dark:text-zinc-50">
 						Unabhängig vom vorstehend Gesagten haben Sie jederzeit das Recht, der Verarbeitung Ihrer
@@ -275,7 +275,7 @@
 			<section id="deletion" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Wann löschen wir Ihre Daten?</h2>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Wir löschen Ihre Daten dann, wenn wir diese nicht mehr brauchen oder Sie uns dies
 					vorgeben. Das bedeutet, dass – sofern sich aus den einzelnen Datenschutzhinweisen dieser
 					Datenschutzerklärung nichts anderes ergibt – wir Ihre Daten löschen,
@@ -283,7 +283,7 @@
 
 				<ul class="mt-fib-21 grid gap-fib-13">
 					<li
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<p class="text-zinc-700 dark:text-zinc-300">
 							wenn der Zweck der Datenverarbeitung weggefallen ist und damit die jeweilige
@@ -302,7 +302,7 @@
 					</li>
 
 					<li
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<p class="text-zinc-700 dark:text-zinc-300">
 							wenn Sie von Ihrem Widerrufsrecht Gebrauch machen und keine anderweitige gesetzliche
@@ -312,7 +312,7 @@
 					</li>
 
 					<li
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<p class="text-zinc-700 dark:text-zinc-300">
 							wenn Sie von Ihrem Widerspruchsrecht Gebrauch machen und der Löschung keine zwingenden
@@ -326,7 +326,7 @@
 			<section id="hosting" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Webhosting</h2>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Wir bedienen uns zum Vorhalten unserer Internetseiten eines Anbieters, auf dessen Server
 					unsere Internetseiten gespeichert und für den Abruf im Internet verfügbar gemacht werden
 					(Hosting). Die von uns angemieteten Server befinden sich ausschließlich innerhalb
@@ -352,15 +352,14 @@
 					Betriebs unserer Internetseite zu gewährleisten.
 				</p>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
-					Auf unserem Server schreibt der vorgeschaltete Proxy Zugriffsprotokolle. Darin stehen
-					Ihre vollständige IP-Adresse, der Zeitpunkt des Zugriffs, das Herkunftsland, die Kennung
-					Ihres Browsers, die Seite, von der Sie kommen, und die aufgerufene Adresse. Die
-					Zugriffs- und Fehlerprotokolle des Proxys werden automatisch nach spätestens 14 Tagen
-					gelöscht.
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
+					Auf unserem Server schreibt der vorgeschaltete Proxy Zugriffsprotokolle. Darin stehen Ihre
+					vollständige IP-Adresse, der Zeitpunkt des Zugriffs, das Herkunftsland, die Kennung Ihres
+					Browsers, die Seite, von der Sie kommen, und die aufgerufene Adresse. Die Zugriffs- und
+					Fehlerprotokolle des Proxys werden automatisch nach spätestens 14 Tagen gelöscht.
 				</p>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Zum Schutz vor Angriffen ist am Proxy zusätzlich CrowdSec eingebunden. Es liest diese
 					Protokolle und prüft eingehende Anfragen anhand der IP-Adresse. Bei auffälligen Zugriffen
 					wird die IP-Adresse für einige Stunden gesperrt. Die zugehörigen Alarme mit IP-Adresse
@@ -368,7 +367,7 @@
 					Anzahl von Alarmen (5.000) erhalten, danach wird der jeweils älteste gelöscht.
 				</p>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Zusätzlich meldet CrowdSec auffällige IP-Adressen (mit Zeitpunkt und Art des Vorfalls) an
 					den zentralen Dienst der CrowdSec SAS, 20 rue Maurice Arnoux, 92120 Montrouge, Frankreich.
 					Damit schützen wir unsere Systeme und tragen zum Schutz anderer Betreiber bei. Rechtsgrundlage
@@ -386,9 +385,9 @@
 					>.
 				</p>
 
-				<div class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
+				<div class="mt-fib-21 grid gap-fib-21 sm:grid-cols-2">
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="text-fib-13 uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
 							Betroffene Daten
@@ -401,7 +400,7 @@
 					</div>
 
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="text-fib-13 uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
 							Einordnung
@@ -416,7 +415,7 @@
 				</div>
 
 				<div
-					class="mt-fib-21 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+					class="mt-fib-21 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 				>
 					<p class="font-semibold text-zinc-950 dark:text-zinc-50">
 						Von uns beauftragter Webhoster
@@ -427,7 +426,7 @@
 					</p>
 					<div class="mt-fib-13 flex flex-wrap gap-x-fib-21 gap-y-fib-8 text-fib-16">
 						<a
-							class="link break-all"
+							class="link tap-y inline-flex items-center break-all"
 							href="https://www.hetzner.de/"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -435,7 +434,7 @@
 							Internetseite
 						</a>
 						<a
-							class="link break-all"
+							class="link tap-y inline-flex items-center break-all"
 							href="https://www.hetzner.de/rechtliches/datenschutz"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -450,18 +449,18 @@
 			<section id="cdn" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Content-Delivery-Network</h2>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Wir benutzen zum Ausspielen unserer Internetseiten ein Content-Delivery-Network (CDN). Ein
 					CDN ist ein Netz regional verteilter und über das Internet verbundener Server.
 				</p>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Wir möchten Sie darauf hinweisen, dass je nach Sitzland des unten genannten
 					Diensteanbieters die über den Dienst erfassten Daten außerhalb des Raumes der Europäischen
 					Union übertragen und verarbeitet werden können.
 				</p>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Cloudflare, Inc. hat seinen Sitz in den USA. Nach Angaben von Cloudflare stützt sich die
 					Übermittlung dorthin auf die Zertifizierung unter dem EU-US Data Privacy Framework
 					(Angemessenheitsbeschluss der EU-Kommission). Entfällt diese Zertifizierung, gelten
@@ -471,9 +470,9 @@
 					Internetseiten, nicht zur Analyse Ihres Nutzerverhaltens.
 				</p>
 
-				<div class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
+				<div class="mt-fib-21 grid gap-fib-21 sm:grid-cols-2">
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="text-fib-13 uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
 							Betroffene Daten
@@ -486,7 +485,7 @@
 					</div>
 
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="text-fib-13 uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
 							Einordnung
@@ -500,7 +499,7 @@
 				</div>
 
 				<div
-					class="mt-fib-21 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+					class="mt-fib-21 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 				>
 					<p class="font-semibold text-zinc-950 dark:text-zinc-50">
 						Eingesetzter CDN-Dienstleister
@@ -515,19 +514,19 @@
 
 						<div class="mt-fib-13 flex flex-wrap gap-x-fib-21 gap-y-fib-8 text-fib-16">
 							<a
-								class="link break-all"
+								class="link tap-y inline-flex items-center break-all"
 								href="https://www.cloudflare.com/"
 								target="_blank"
 								rel="noopener noreferrer">Internetseite</a
 							>
 							<a
-								class="link break-all"
+								class="link tap-y inline-flex items-center break-all"
 								href="https://www.cloudflare.com/privacypolicy/"
 								target="_blank"
 								rel="noopener noreferrer">Datenschutzerklärung</a
 							>
 							<a
-								class="link break-all"
+								class="link tap-y inline-flex items-center break-all"
 								href="https://blog.cloudflare.com/what-cloudflare-logs/"
 								target="_blank"
 								rel="noopener noreferrer">Umfang der Datenerfassung</a
@@ -541,7 +540,7 @@
 			<section id="contact" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Kontaktaufnahme</h2>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Soweit Sie uns über E-Mail, Soziale Medien, Telefon, Fax, Post, unser Kontaktformular oder
 					sonstwie ansprechen und uns hierbei personenbezogene Daten wie Ihren Namen, Ihre
 					Telefonnummer oder Ihre E-Mail-Adresse zur Verfügung stellen oder weitere Angaben zu Ihrer
@@ -552,7 +551,7 @@
 				<!-- Turnstile Hinweis -->
 				<div
 					id="spam-schutz"
-					class="mt-fib-21 scroll-mt-28 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+					class="mt-fib-21 scroll-mt-28 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 				>
 					<p class="font-semibold text-zinc-950 dark:text-zinc-50">
 						Spam-Schutz im Kontaktformular
@@ -586,7 +585,7 @@
 
 					<div class="mt-fib-13 flex flex-wrap gap-x-fib-21 gap-y-fib-8 text-fib-16">
 						<a
-							class="link break-all"
+							class="link tap-y inline-flex items-center break-all"
 							href="https://www.cloudflare.com/"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -594,7 +593,7 @@
 							Internetseite
 						</a>
 						<a
-							class="link break-all"
+							class="link tap-y inline-flex items-center break-all"
 							href="https://www.cloudflare.com/privacypolicy/"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -604,9 +603,9 @@
 					</div>
 				</div>
 
-				<div class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
+				<div class="mt-fib-21 grid gap-fib-21 sm:grid-cols-2">
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="text-fib-13 uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
 							Betroffene Daten
@@ -619,7 +618,7 @@
 					</div>
 
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<div class="text-fib-13 uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
 							Einordnung
@@ -636,7 +635,7 @@
 				</div>
 
 				<div
-					class="mt-fib-21 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+					class="mt-fib-21 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 				>
 					<h3 class="subsection-title">Angaben zu dem von uns genutzten Drittanbieter</h3>
 					<p class="mt-fib-8 text-zinc-700 dark:text-zinc-300">
@@ -652,7 +651,7 @@
 
 					<div class="mt-fib-13">
 						<a
-							class="link break-all"
+							class="link tap-y inline-flex items-center break-all"
 							href="https://www.hetzner.de/rechtliches/datenschutz"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -661,13 +660,13 @@
 						</a>
 					</div>
 
-					<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+					<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 						Für den E-Mail-Versand und das Postfach nutzen wir IONOS SE, Elgendorfer Str. 57, 56410
 						Montabaur. Mit IONOS besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
 					</p>
 					<div class="mt-fib-13">
 						<a
-							class="link break-all"
+							class="link tap-y inline-flex items-center break-all"
 							href="https://www.ionos.de/terms-gtc/datenschutzerklaerung/"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -682,16 +681,16 @@
 			<section id="content-services" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Content-Dienste</h2>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Bilder, Schriftarten und die Karte der Stadtbezirke werden von unseren eigenen Servern
 					ausgeliefert. Wir binden keine Videos, Musik, Schriftarten oder Kartendienste von
 					Drittanbietern ein. Beim Abruf wird Ihre IP-Adresse nur im Rahmen der oben beschriebenen
 					Dienste (Hosting und Content-Delivery-Network) verarbeitet.
 				</p>
 
-				<div class="mt-fib-21 grid gap-fib-13">
+				<div class="mt-fib-21 grid gap-fib-21">
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<p class="font-semibold text-zinc-950 dark:text-zinc-50">Strapi</p>
 						<p class="mt-fib-8 text-zinc-700 dark:text-zinc-300">
@@ -709,13 +708,13 @@
 			<section id="social" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Unsere Onlinepräsenzen bei sozialen Netzwerken</h2>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Wir betreiben Onlinepräsenzen innerhalb der nachfolgend aufgelisteten sozialen Netzwerke.
 					Besuchen Sie eine dieser Präsenzen, werden durch den jeweiligen Anbieter Daten erhoben und
 					verarbeitet.
 				</p>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Je nach Anbieter können wir mit diesem für die Verarbeitung der Daten der Besucher*innen
 					unserer Präsenz gemeinsam verantwortlich im Sinne von Art. 26 DSGVO sein. Die Verarbeitung
 					auf der Plattform selbst liegt in erster Linie beim Anbieter. Mehrere Anbieter haben ihren
@@ -730,15 +729,15 @@
 				<ul class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
 					{#each social as item, idx (idx)}
 						<li
-							class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+							class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
 							<div class="text-fib-13 uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
 								{item.label}
 							</div>
 							<div class="mt-fib-5 font-medium text-zinc-950 dark:text-zinc-50">{item.handle}</div>
-							<div class="mt-fib-13 text-fib-13">
+							<div class="mt-fib-21 text-fib-13">
 								<a
-									class="link break-all"
+									class="link tap-y inline-flex items-center break-all"
 									href={item.privacyUrl}
 									target="_blank"
 									rel="noopener noreferrer">Zur Datenschutzerklärung von {item.label}</a
@@ -752,7 +751,7 @@
 			<!-- Local storage -->
 			<section id="local-storage" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Lokale Speicherung im Browser</h2>
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Wenn Sie über den Umschalter zwischen hellem und dunklem Design wählen, speichert Ihr
 					Browser diese Auswahl lokal auf Ihrem Gerät (localStorage, Eintrag „theme“). Die Auswahl
 					wird nicht an uns übertragen und dient allein dazu, die Darstellung bei Ihrem nächsten
@@ -763,7 +762,7 @@
 			<!-- Security -->
 			<section id="security" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Sicherheitsmaßnahmen</h2>
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
 					Wir treffen technische und organisatorische Sicherheitsmaßnahmen nach dem Stand der
 					Technik, um die Vorschriften der Datenschutzgesetze einzuhalten und Ihre Daten gegen
 					unbefugten Zugriff zu schützen.
@@ -774,11 +773,11 @@
 			<section id="updates" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Aktualität und Änderung dieser Datenschutzerklärung</h2>
 
-				<p class="mt-fib-13 text-zinc-700 dark:text-zinc-300">
-					Diese Datenschutzerklärung ist aktuell gültig und hat den Stand <strong
-						>30. Dezember 2026</strong
-					>. Aufgrund geänderter gesetzlicher bzw. behördlicher Vorgaben kann es notwendig werden,
-					diese Datenschutzerklärung anzupassen.
+				<p class="mt-fib-21 text-zinc-700 dark:text-zinc-300">
+					Diese Datenschutzerklärung ist aktuell gültig und hat den Stand <strong>
+						30. Dezember 2026
+					</strong>. Aufgrund geänderter gesetzlicher bzw. behördlicher Vorgaben kann es notwendig
+					werden, diese Datenschutzerklärung anzupassen.
 				</p>
 			</section>
 		</div>

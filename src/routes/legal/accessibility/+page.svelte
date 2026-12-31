@@ -33,7 +33,7 @@
 	<div class="mx-auto mt-fib-21 grid max-w-3xl gap-fib-21">
 		<section class="card p-fib-21">
 			<h2 class="section-title section-bar">Ziel und Stand</h2>
-			<p class="mt-fib-13 leading-relaxed text-zinc-700 dark:text-zinc-300">
+			<p class="mt-fib-21 leading-relaxed text-zinc-700 dark:text-zinc-300">
 				Ich möchte, dass diese Seite für möglichst alle Menschen nutzbar ist. Ziel sind die Web
 				Content Accessibility Guidelines (WCAG) 2.2, Stufe AA. Diese Erklärung ist freiwillig. Ob
 				die Seite das Ziel vollständig erreicht, kann ich nicht belegen: Es gibt eine
@@ -43,10 +43,10 @@
 
 		<section class="card p-fib-21">
 			<h2 class="section-title section-bar">Was geprüft wurde</h2>
-			<ul class="mt-fib-13 grid list-disc gap-fib-8 pl-fib-21 text-zinc-700 dark:text-zinc-300">
+			<ul class="mt-fib-21 grid list-disc gap-fib-8 pl-fib-21 text-zinc-700 dark:text-zinc-300">
 				{#each geprueft as item (item)}<li>{item}</li>{/each}
 			</ul>
-			<p class="mt-fib-13 leading-relaxed text-zinc-700 dark:text-zinc-300">
+			<p class="mt-fib-21 leading-relaxed text-zinc-700 dark:text-zinc-300">
 				Ergebnis: Die automatische Prüfung fand keine Verstöße gegen WCAG 2.2 A und AA. Sie fand
 				einen Hinweis aus den Best Practices (mehrere Navigationsbereiche ohne eigene Bezeichnung),
 				der mit dieser Erklärung behoben wurde.
@@ -55,21 +55,21 @@
 
 		<section class="card p-fib-21">
 			<h2 class="section-title section-bar">Was umgesetzt ist</h2>
-			<ul class="mt-fib-13 grid list-disc gap-fib-8 pl-fib-21 text-zinc-700 dark:text-zinc-300">
+			<ul class="mt-fib-21 grid list-disc gap-fib-8 pl-fib-21 text-zinc-700 dark:text-zinc-300">
 				{#each umgesetzt as item (item)}<li>{item}</li>{/each}
 			</ul>
 		</section>
 
 		<section class="card p-fib-21">
 			<h2 class="section-title section-bar">Was nicht geprüft ist oder Einschränkungen hat</h2>
-			<ul class="mt-fib-13 grid list-disc gap-fib-8 pl-fib-21 text-zinc-700 dark:text-zinc-300">
+			<ul class="mt-fib-21 grid list-disc gap-fib-8 pl-fib-21 text-zinc-700 dark:text-zinc-300">
 				{#each offen as item (item)}<li>{item}</li>{/each}
 			</ul>
 		</section>
 
 		<section class="card p-fib-21">
 			<h2 class="section-title section-bar">Barriere melden</h2>
-			<p class="mt-fib-13 leading-relaxed text-zinc-700 dark:text-zinc-300">
+			<p class="mt-fib-21 leading-relaxed text-zinc-700 dark:text-zinc-300">
 				Wenn dir eine Barriere auffällt, sag mir bitte Bescheid. Beschreibe kurz, auf welcher Seite
 				und mit welchem Gerät oder Programm es passiert. Ich melde mich und beseitige die Barriere,
 				so weit es geht.

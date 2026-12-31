@@ -54,9 +54,7 @@
 				<span>{tagline}</span>
 			</div>
 
-			<h1
-				class="mt-fib-13 text-fib-34 font-extrabold tracking-tight text-balance uppercase sm:text-fib-55"
-			>
+			<h1 class="mt-fib-21 text-fib-55 font-extrabold tracking-tight text-balance uppercase">
 				{name}
 			</h1>
 			<p class="mt-fib-8 text-fib-21 font-medium text-sand">
@@ -78,13 +76,13 @@
 				</a>
 				<a
 					href={resolve('/braunschweig2035')}
-					class="btn btn-lg px-fib-13 text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto sm:px-fib-21"
+					class="btn btn-lg col-span-2 text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:col-span-1 sm:w-auto sm:px-fib-21"
 				>
 					Braunschweig 2035
 				</a>
 				<a
 					href={resolve('/contact')}
-					class="btn btn-lg px-fib-13 text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto sm:px-fib-21"
+					class="btn btn-lg col-span-2 text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:col-span-1 sm:w-auto sm:px-fib-21"
 				>
 					Kontakt
 				</a>

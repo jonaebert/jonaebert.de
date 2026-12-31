@@ -103,9 +103,7 @@
 				</div>
 
 				<div>
-					<h1
-						class="text-fib-34 font-extrabold tracking-tight text-balance uppercase sm:text-fib-55"
-					>
+					<h1 class="text-fib-55 font-extrabold tracking-tight text-balance uppercase">
 						{name}
 					</h1>
 					<p class="mt-fib-8 text-fib-21 font-medium text-sand">{pronouns}</p>
@@ -147,7 +145,7 @@
 
 				<dl class="grid grid-cols-1 gap-fib-13 sm:grid-cols-3">
 					{#each [['Fokus', 'Klima · Umwelt · Mobilität'], ['Ebene', 'Braunschweig · Kommune'], ['Ansatz', 'fair · sicher · zukunftsfähig']] as [label, value], idx (idx)}
-						<div class="rounded-fib-21 border border-white/15 bg-white/5 p-fib-13">
+						<div class="rounded-fib-21 border border-white/15 bg-white/5 p-fib-21">
 							<dt class="text-fib-13 text-white/70">{label}</dt>
 							<dd class="mt-fib-5 text-fib-16 font-semibold">{value}</dd>
 						</div>
@@ -157,7 +155,7 @@
 		</div>
 	</div>
 
-	<div class="card p-fib-13 sm:p-fib-21 lg:p-fib-34">
+	<div class="card p-fib-21 lg:p-fib-34">
 		<p class="eyebrow">Kommunalpolitik</p>
 		<h3 class="subsection-title mt-fib-13" id="bezirke-title">Meine Bezirke</h3>
 		<div class="mt-fib-13 max-w-3xl">
@@ -193,7 +191,7 @@
 			{#each headings.sections as section, idx (idx)}
 				<section id={`cv-${section.key}`} class="scroll-mt-24">
 					<h3
-						class="reveal relative overflow-hidden rounded-fib-21 bg-tanne px-fib-21 py-fib-13 text-fib-21 font-semibold text-white"
+						class="reveal relative overflow-hidden rounded-fib-21 bg-tanne px-fib-21 py-fib-21 text-fib-21 font-semibold text-white"
 					>
 						<span
 							class="pointer-events-none absolute -top-fib-21 -right-fib-21 size-fib-89 rounded-full bg-grashalm/80"
@@ -209,7 +207,7 @@
 							{#each list as item, i (i)}
 								{@const vd = valDate(item?.start, item?.end)}
 
-								<li class="reveal fly flex gap-fib-13">
+								<li class="reveal fly flex gap-fib-13 sm:gap-fib-21">
 									<!-- Faden: gestrichelte Linie in Klee verbindet die Logos der Stationen -->
 									<div class="relative w-fib-34 shrink-0">
 										{#if i < list.length - 1}
@@ -246,7 +244,7 @@
 									</div>
 
 									<div
-										class="min-w-0 flex-1 rounded-fib-21 border border-zinc-200/70 bg-white p-fib-13 sm:p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/35"
+										class="min-w-0 flex-1 rounded-fib-21 border border-zinc-200/70 bg-white p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/35"
 									>
 										<div
 											class="flex flex-col gap-fib-8 sm:flex-row sm:items-start sm:justify-between"
@@ -299,7 +297,7 @@
 						<div class="mt-fib-13 grid gap-fib-13 sm:grid-cols-2">
 							{#each items[section.key] ?? [] as item, idx (idx)}
 								<div
-									class="reveal fly min-w-0 rounded-fib-21 border border-zinc-200/70 bg-white p-fib-13 sm:p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/35"
+									class="reveal fly min-w-0 rounded-fib-21 border border-zinc-200/70 bg-white p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/35"
 								>
 									<div class="font-semibold text-zinc-950 dark:text-zinc-100">
 										{item.category}
@@ -309,7 +307,7 @@
 									</div>
 
 									{#if item.subcategories}
-										<div class="mt-fib-13 grid gap-fib-13">
+										<div class="mt-fib-21 grid gap-fib-21">
 											{#each item.subcategories as subcategory, idx (idx)}
 												<div>
 													<div class="text-fib-16 font-medium text-zinc-800 dark:text-zinc-200">
@@ -324,7 +322,7 @@
 											{/each}
 										</div>
 									{:else}
-										<div class="mt-fib-13 flex flex-wrap gap-fib-8">
+										<div class="mt-fib-21 flex flex-wrap gap-fib-8">
 											{#each item.skills ?? [] as skill, idx (idx)}
 												<span class={chipClasses('neutral')}>{skill}</span>
 											{/each}

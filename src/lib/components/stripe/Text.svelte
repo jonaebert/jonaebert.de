@@ -110,8 +110,8 @@
 			<svelte:element
 				this={item.format === 'ordered' ? 'ol' : 'ul'}
 				class={item.format === 'ordered'
-					? 'mb-fib-13 my-fib-13 list-decimal list-inside pl-fib-13'
-					: 'mb-fib-13 my-fib-13 list-disc list-inside pl-fib-13'}
+					? 'mb-fib-21 my-fib-13 list-decimal list-inside pl-fib-21'
+					: 'mb-fib-21 my-fib-13 list-disc list-inside pl-fib-21'}
 			>
 				{#each item.children as child, idx (idx)}
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -- Werte aus dem CMS werden vorher maskiert (childrenToHtml) -->
@@ -123,7 +123,7 @@
 			</svelte:element>
 		{:else if item.type === 'code'}
 			<div
-				class="my-fib-13 relative bg-zinc-100 dark:bg-zinc-900 rounded-fib-13 p-fib-13 h-auto max-w-4xl overflow-auto"
+				class="my-fib-13 relative bg-zinc-100 dark:bg-zinc-900 rounded-fib-13 p-fib-21 h-auto max-w-4xl overflow-auto"
 			>
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -- Werte aus dem CMS werden vorher maskiert (childrenToHtml) -->
 				<pre>{@html (() => {
@@ -132,9 +132,9 @@
 					})()}</pre>
 			</div>
 		{:else if item.type === 'image'}
-			<div class="my-fib-13">
+			<div class="my-fib-21">
 				<div
-					class="flex items-start gap-fib-13 rounded-fib-21 border border-amber-200/70 bg-amber-50/80 px-fib-13 py-fib-13 text-fib-16 text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
+					class="flex items-start gap-fib-13 rounded-fib-21 border border-amber-200/70 bg-amber-50/80 px-fib-21 py-fib-13 text-fib-16 text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
 				>
 					<svg
 						class="mt-fib-2 h-fib-21 w-fib-21 shrink-0 text-amber-500 dark:text-amber-400"
@@ -162,9 +162,9 @@
 				</div>
 			</div>
 		{:else if item.type === 'quote'}
-			<div class="my-fib-13">
+			<div class="my-fib-21">
 				<div
-					class="flex items-start gap-fib-13 rounded-fib-21 border border-amber-200/70 bg-amber-50/80 px-fib-13 py-fib-13 text-fib-16 text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
+					class="flex items-start gap-fib-13 rounded-fib-21 border border-amber-200/70 bg-amber-50/80 px-fib-21 py-fib-13 text-fib-16 text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
 				>
 					<svg
 						class="mt-fib-2 h-fib-21 w-fib-21 shrink-0 text-amber-500 dark:text-amber-400"
@@ -192,9 +192,9 @@
 				</div>
 			</div>
 		{:else}
-			<div class="my-fib-13">
+			<div class="my-fib-21">
 				<div
-					class="flex items-start gap-fib-13 rounded-fib-21 border border-rose-200/70 bg-rose-50/80 px-fib-13 py-fib-13 text-fib-16 text-rose-900 backdrop-blur-sm dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
+					class="flex items-start gap-fib-13 rounded-fib-21 border border-rose-200/70 bg-rose-50/80 px-fib-21 py-fib-13 text-fib-16 text-rose-900 backdrop-blur-sm dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
 				>
 					<svg
 						class="mt-fib-2 h-fib-21 w-fib-21 shrink-0 text-rose-500 dark:text-rose-400"

@@ -141,9 +141,9 @@
 			</div>
 		</div>
 	{:else}
-		<div class="my-fib-13">
+		<div class="my-fib-21">
 			<div
-				class="flex items-center gap-fib-13 rounded-fib-21 border border-zinc-200/70 bg-zinc-50/80 px-fib-13 py-fib-13 text-fib-16 text-zinc-700 backdrop-blur-sm dark:border-zinc-800/70 dark:bg-zinc-900/50 dark:text-zinc-300"
+				class="flex items-center gap-fib-13 rounded-fib-21 border border-zinc-200/70 bg-zinc-50/80 px-fib-21 py-fib-13 text-fib-16 text-zinc-700 backdrop-blur-sm dark:border-zinc-800/70 dark:bg-zinc-900/50 dark:text-zinc-300"
 			>
 				<!-- Icon -->
 				<svg

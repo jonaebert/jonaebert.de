@@ -36,7 +36,7 @@
 	<div class="mt-fib-21 grid w-full gap-fib-21 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
 		<!-- TOC -->
 		<aside class="lg:sticky lg:top-fib-89 min-w-0">
-			<details class="card w-full min-w-0 p-fib-13 lg:open" open>
+			<details class="card w-full min-w-0 p-fib-21 lg:open" open>
 				<summary class="cursor-pointer select-none list-none">
 					<div>
 						<p class="text-fib-13 uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
@@ -46,7 +46,7 @@
 					</div>
 				</summary>
 
-				<nav aria-label="Inhaltsverzeichnis" class="mt-fib-13">
+				<nav aria-label="Inhaltsverzeichnis" class="mt-fib-21">
 					<ul class="grid gap-fib-5">
 						{#each toc as item, idx (idx)}
 							<li>
@@ -80,9 +80,9 @@
 			<section id="contact" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Kontakt</h2>
 
-				<dl class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
+				<dl class="mt-fib-21 grid gap-fib-21 sm:grid-cols-2">
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<dt class="text-fib-13 uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 							Telefax
@@ -91,7 +91,7 @@
 					</div>
 
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 					>
 						<dt class="text-fib-13 uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 							Web
@@ -104,7 +104,7 @@
 					</div>
 
 					<div
-						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:col-span-2"
+						class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:col-span-2"
 					>
 						<dt class="text-fib-13 uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 							Mail
@@ -134,7 +134,7 @@
 			<section id="disclaimer" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h2 class="section-title section-bar">Haftungsausschluss</h2>
 
-				<p class="mt-fib-13 leading-relaxed text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
 					Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als
 					Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen
@@ -151,7 +151,7 @@
 
 			<section id="links" class="card scroll-mt-28 p-fib-21 min-w-0 overflow-hidden">
 				<h3 class="subsection-title">Haftung für Links</h3>
-				<p class="mt-fib-13 leading-relaxed text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen
 					Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.
 					Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der
@@ -169,7 +169,7 @@
 				<ul class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
 					{#each social as s, idx (idx)}
 						<li
-							class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+							class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
 							<div class="text-fib-13 uppercase tracking-wide text-zinc-600 dark:text-zinc-400">
 								{s.label}

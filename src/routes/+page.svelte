@@ -51,7 +51,7 @@
 	<section
 		class="reveal relative overflow-hidden rounded-fib-21 bg-grashalm p-fib-21 text-tanne-deep sm:p-fib-34"
 	>
-		<div class="relative flex flex-col items-start gap-fib-13 sm:max-w-[65%]">
+		<div class="relative flex flex-col items-start gap-fib-21 sm:max-w-[65%]">
 			<div>
 				<h2 class="text-fib-21 font-semibold tracking-tight">Sprechen Sie mich an</h2>
 				<p class="mt-fib-5">Ich habe ein offenes Ohr für Ihre Anliegen.</p>

@@ -60,7 +60,7 @@
 <section class="reveal" id="posts" aria-labelledby="posts-title">
 	<h2 id="posts-title" class="section-title section-bar">Neueste Beiträge</h2>
 
-	<div class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
+	<div class="mt-fib-21 grid gap-fib-21 sm:grid-cols-2">
 		{#if failed}
 			<div
 				role="status"
@@ -84,13 +84,13 @@
 							class="pointer-events-none absolute -right-fib-55 -bottom-fib-55 size-fib-144 rounded-full bg-grashalm opacity-80 sm:size-fib-233"
 							aria-hidden="true"
 						></span>
-						<div class="relative max-w-xl pb-fib-34 sm:pb-fib-13">
+						<div class="relative max-w-xl pb-fib-34 sm:pb-fib-21">
 							<div class="eyebrow-on-image">
 								<span class="eyebrow-dot"></span>
 								{label(post.type as string | undefined)} · {FormatDate(post.createdAt, 'date')}
 							</div>
 							<h3
-								class="mt-fib-13 text-fib-21 font-extrabold tracking-tight text-balance sm:text-fib-34"
+								class="mt-fib-21 text-fib-21 font-extrabold tracking-tight text-balance sm:text-fib-34"
 							>
 								{post.title}
 							</h3>
@@ -120,7 +120,7 @@
 							</p>
 						{/if}
 						<span
-							class="mt-fib-13 inline-flex items-center gap-fib-5 text-fib-16 font-medium text-accent group-hover:underline"
+							class="mt-fib-21 inline-flex items-center gap-fib-5 text-fib-16 font-medium text-accent group-hover:underline"
 						>
 							Weiterlesen
 							<Icon name="arrow-right" classes="h-4 w-4" />

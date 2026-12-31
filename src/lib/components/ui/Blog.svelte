@@ -41,7 +41,7 @@
 						Der Blog konnte gerade nicht geladen werden. Bitte versuche es in ein paar Minuten
 						erneut oder lade die Seite neu.
 					</div>
-					<div class="mt-fib-13 flex flex-wrap gap-fib-8">
+					<div class="mt-fib-21 flex flex-wrap gap-fib-8">
 						<a
 							href={resolve('/contact')}
 							class="inline-flex items-center rounded-fib-13 px-fib-13 py-fib-5 text-fib-13 font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition duration-200 ease-in-out"
@@ -49,7 +49,7 @@
 							Problem melden
 						</a>
 					</div>
-					<div class="mt-fib-13 text-fib-13 text-zinc-600 dark:text-zinc-400">
+					<div class="mt-fib-21 text-fib-13 text-zinc-600 dark:text-zinc-400">
 						Du findest aktuelle Updates auch auf meinen Social-Media-Kanälen.
 					</div>
 					<div class="mt-fib-8 max-w-fit">
@@ -126,7 +126,7 @@
 						{post.description}
 					</p>
 
-					<div class="mt-fib-13">
+					<div class="mt-fib-21">
 						<span
 							class="inline-flex items-center gap-fib-5 text-fib-16 font-medium text-accent group-hover:underline"
 						>

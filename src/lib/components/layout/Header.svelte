@@ -30,7 +30,7 @@
 <header
 	class="site-header sticky top-0 z-50 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-sand/70 dark:bg-zinc-950/60 backdrop-blur"
 >
-	<div class="mx-auto max-w-6xl px-fib-13 sm:px-fib-21 lg:px-fib-34">
+	<div class="mx-auto max-w-6xl px-fib-21 lg:px-fib-34">
 		<!-- Top row -->
 		<div class="h-fib-55 flex items-center justify-between gap-fib-13">
 			<a
@@ -133,7 +133,7 @@
 		<div
 			id="mobile-nav"
 			class="md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out
-				{mobileOpen ? 'max-h-96 opacity-100 pb-fib-13' : 'max-h-0 opacity-0 pb-0'}"
+				{mobileOpen ? 'max-h-96 opacity-100 pb-fib-21' : 'max-h-0 opacity-0 pb-0'}"
 		>
 			<div class="pt-fib-8">
 				<div class="grid gap-fib-5">

@@ -14,9 +14,9 @@
 	{#if Block}
 		<svelte:component this={Block} {...block} />
 	{:else}
-		<div class="my-fib-13">
+		<div class="my-fib-21">
 			<div
-				class="group relative flex items-start gap-fib-13 rounded-fib-21 border border-rose-200/60 bg-rose-50/80 px-fib-13 py-fib-13 text-fib-16 text-rose-900 backdrop-blur-sm
+				class="group relative flex items-start gap-fib-13 rounded-fib-21 border border-rose-200/60 bg-rose-50/80 px-fib-21 py-fib-13 text-fib-16 text-rose-900 backdrop-blur-sm
 			dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
 			>
 				<!-- Icon -->

@@ -33,7 +33,7 @@
 			</div>
 		{/if}
 
-		<h1 class="page-title mt-fib-13 text-white">{title}</h1>
+		<h1 class="page-title mt-fib-21 text-white">{title}</h1>
 
 		{#if description}
 			<p class="mt-fib-13 max-w-2xl leading-relaxed text-white/85">{description}</p>

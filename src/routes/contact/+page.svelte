@@ -122,7 +122,7 @@
 				{/if}
 			</div>
 
-			<div class="mt-fib-13 grid gap-fib-21 lg:grid-cols-12 lg:items-end">
+			<div class="mt-fib-21 grid gap-fib-21 lg:grid-cols-12 lg:items-end">
 				<div class="lg:col-span-8">
 					<h1 class="page-title text-white">Schreib mir — kurz oder ausführlich.</h1>
 
@@ -131,7 +131,7 @@
 						zurück. Wenn es dringend ist, pack „DRINGEND“ in den Text.
 					</p>
 
-					<p class="mt-fib-13 text-fib-16 text-white/75">
+					<p class="mt-fib-21 text-fib-16 text-white/75">
 						Felder mit <span class="font-semibold">*</span> sind erforderlich. Maximal {messageMax} Zeichen.
 					</p>
 				</div>
@@ -160,8 +160,8 @@
 					Ich antworte in der Regel zeitnah — je klarer dein Anliegen, desto schneller geht’s.
 				</p>
 
-				<form class="mt-fib-21 space-y-fib-13" bind:this={formEl} on:submit={submitForm}>
-					<div class="grid gap-fib-13 sm:grid-cols-2">
+				<form class="mt-fib-21 space-y-fib-21" bind:this={formEl} on:submit={submitForm}>
+					<div class="grid gap-fib-21 sm:grid-cols-2">
 						<div class="space-y-fib-8">
 							<label class="text-fib-16 font-medium text-zinc-800 dark:text-zinc-200" for="name">
 								Name *
@@ -175,7 +175,7 @@
 								{disabled}
 								placeholder="Dein Name"
 								class="w-full rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70
-								bg-white dark:bg-zinc-950 px-fib-13 py-fib-13 text-fib-16
+								bg-white dark:bg-zinc-950 px-fib-21 py-fib-13 text-fib-16
 								text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500
 								focus:outline-none focus:ring-2 ring-accent/40"
 							/>
@@ -196,7 +196,7 @@
 								{disabled}
 								placeholder="z. B. sie/ihr, they/them …"
 								class="w-full rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70
-								bg-white dark:bg-zinc-950 px-fib-13 py-fib-13 text-fib-16
+								bg-white dark:bg-zinc-950 px-fib-21 py-fib-13 text-fib-16
 								text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500
 								focus:outline-none focus:ring-2 ring-accent/40"
 							/>
@@ -216,7 +216,7 @@
 							{disabled}
 							placeholder="name@domain.de"
 							class="w-full rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70
-							bg-white dark:bg-zinc-950 px-fib-13 py-fib-13 text-fib-16
+							bg-white dark:bg-zinc-950 px-fib-21 py-fib-13 text-fib-16
 							text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500
 							focus:outline-none focus:ring-2 ring-accent/40"
 						/>
@@ -238,7 +238,7 @@
 								? 'Beschreibe kurz die Barriere (Ort/Seite, was genau passiert, ggf. Gerät/Browser)…'
 								: 'Schreib mir ein paar Zeilen…'}
 							class="w-full rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70
-							bg-white dark:bg-zinc-950 px-fib-13 py-fib-13 text-fib-16
+							bg-white dark:bg-zinc-950 px-fib-21 py-fib-13 text-fib-16
 							text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500
 							focus:outline-none focus:ring-2 ring-accent/40"></textarea>
 						<div class="flex justify-between text-fib-13 text-zinc-600 dark:text-zinc-400">
@@ -291,8 +291,8 @@
 						</label>
 					</div>
 
-					<div class="pt-fib-13">
-						<div class="grid gap-fib-13 sm:grid-cols-[minmax(0,1fr)_auto]">
+					<div class="pt-fib-21">
+						<div class="grid gap-fib-13 sm:gap-fib-21 sm:grid-cols-[minmax(0,1fr)_auto]">
 							<!-- Row 1: Label + Status (span both columns on desktop) -->
 							<div class="flex items-center justify-between sm:col-span-2">
 								<div
@@ -332,7 +332,7 @@
 									{/if}
 								{:else}
 									<div
-										class="space-y-fib-13 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-13 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+										class="space-y-fib-13 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 									>
 										<p id="turnstile-help" class="text-fib-16 text-zinc-800 dark:text-zinc-200">
 											Zum Schutz vor Spam nutze ich den Dienst Cloudflare Turnstile. Er wird erst
@@ -380,7 +380,7 @@
 									</button>
 								{:else if submitting === 2}
 									<div
-										class="inline-flex w-full sm:w-auto sm:min-w-40 items-center justify-center rounded-fib-13 border border-accent/30 bg-accent/10 p-fib-13 text-fib-16 text-accent sm:h-full"
+										class="inline-flex w-full sm:w-auto sm:min-w-40 items-center justify-center rounded-fib-13 border border-accent/30 bg-accent/10 p-fib-21 text-fib-16 text-accent sm:h-full"
 									>
 										💚 Versendet
 									</div>
@@ -388,7 +388,7 @@
 									<!-- Error-State darf ruhig "auto" sein, sonst wird's zu hoch -->
 									<div class="w-full sm:w-fib-233">
 										<div
-											class="rounded-fib-13 border border-red-200/70 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30 p-fib-13 text-fib-16 text-red-700 dark:text-red-300"
+											class="rounded-fib-13 border border-red-200/70 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30 p-fib-21 text-fib-16 text-red-700 dark:text-red-300"
 										>
 											<div class="font-semibold">Fehler!</div>
 											<div>Nachricht konnte nicht versendet werden.</div>
@@ -439,9 +439,9 @@
 				<div class="rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70 p-fib-21">
 					<h3 class="box-title">Kontaktwege</h3>
 
-					<div class="mt-fib-13 space-y-fib-13">
+					<div class="mt-fib-21 space-y-fib-13">
 						<div
-							class="rounded-fib-13 p-fib-13 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
+							class="rounded-fib-13 p-fib-21 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
 							<div class="text-fib-16 font-medium text-zinc-900 dark:text-zinc-100">E-Mail</div>
 							<a
@@ -453,7 +453,7 @@
 						</div>
 
 						<div
-							class="rounded-fib-13 p-fib-13 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
+							class="rounded-fib-13 p-fib-21 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
 							<div class="text-fib-16 font-medium text-zinc-900 dark:text-zinc-100">Fax</div>
 							<span class="mt-fib-5 text-fib-16 text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -462,7 +462,7 @@
 						</div>
 
 						<div
-							class="rounded-fib-13 p-fib-13 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
+							class="rounded-fib-13 p-fib-21 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
 							<div class="text-fib-16 font-medium text-zinc-900 dark:text-zinc-100">
 								Soziale Medien
@@ -473,7 +473,7 @@
 						</div>
 
 						<div
-							class="rounded-fib-13 p-fib-13 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
+							class="rounded-fib-13 p-fib-21 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
 							<div class="text-fib-16 font-medium text-zinc-900 dark:text-zinc-100">Post</div>
 							<div class="mt-fib-5 text-fib-16 text-zinc-700 dark:text-zinc-300 leading-relaxed">
@@ -485,7 +485,7 @@
 							</div>
 						</div>
 
-						<div class="rounded-fib-13 border border-accent/30 bg-accent/10 p-fib-13">
+						<div class="rounded-fib-13 border border-accent/30 bg-accent/10 p-fib-21">
 							<div class="text-fib-16 font-medium text-accent">Tipp</div>
 							<p class="mt-fib-5 text-fib-16 text-zinc-700 dark:text-zinc-300 leading-relaxed">
 								Wenn es dringend ist, schreib „DRINGEND“ in die Nachricht.

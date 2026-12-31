@@ -103,7 +103,7 @@
 				{#if i < visible}
 					<a
 						href={resolve('/calendar/[calslug]', { calslug: e.documentId! })}
-						class="card flex items-center gap-fib-13 p-fib-13 pr-fib-21 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
+						class="card flex items-center gap-fib-21 p-fib-21 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
 					>
 						<span
 							class={`flex size-fib-55 shrink-0 flex-col items-center justify-center rounded-full leading-none ${circle[i % 3]}`}

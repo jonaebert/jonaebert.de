@@ -212,7 +212,7 @@
 			<button
 				bind:this={triggerEl}
 				type="button"
-				class={`grid place-items-center ${sizeCls} rounded-full bg-white/95 text-black border border-zinc-200/70 cursor-pointer hover:bg-white
+				class={`relative grid place-items-center pointer-coarse:after:absolute pointer-coarse:after:-inset-[14px] pointer-coarse:after:content-[''] ${sizeCls} rounded-full bg-white/95 text-black border border-zinc-200/70 cursor-pointer hover:bg-white
 				        focus:outline-none focus:ring-2 focus:ring-accent/40 leading-none`}
 				aria-haspopup="dialog"
 				aria-expanded={open}

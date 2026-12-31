@@ -21,7 +21,7 @@
 </script>
 
 <div
-	class="relative inline-flex [--step:34px] pointer-coarse:[--step:44px] rounded-fib-13 border border-zinc-200/70 bg-white/70 p-fib-5
+	class="relative inline-flex [--step:34px] pointer-coarse:[--step:44px] pointer-coarse:border-transparent rounded-fib-13 border border-zinc-200/70 bg-white/70 p-fib-5
 		dark:border-zinc-800/70 dark:bg-zinc-900/70"
 	role="group"
 	aria-label="Darstellungsmodus wählen"

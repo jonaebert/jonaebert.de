@@ -140,12 +140,12 @@
 
 			<div class="relative flex min-h-[18rem] flex-col gap-fib-21 p-fib-21 pb-fib-89 sm:p-fib-34">
 				<!-- TOP ROW -->
-				<div class="flex items-start justify-between gap-fib-13">
+				<div class="flex items-start justify-between gap-fib-21">
 					<!-- Back -->
 					<button
 						type="button"
 						on:click={goBack}
-						class="inline-flex items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-16 text-white/90 backdrop-blur-sm transition hover:bg-white/15 hover:text-white hover:cursor-pointer"
+						class="tap-y inline-flex items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-16 text-white/90 backdrop-blur-sm transition hover:bg-white/15 hover:text-white hover:cursor-pointer"
 					>
 						<Icon name="arrow-left" classes="h-4 w-4" />
 						<span>Zurück</span>
@@ -242,7 +242,7 @@
 				</div>
 
 				<!-- Right column (sticky) -->
-				<aside class="lg:col-span-4 space-y-fib-13 lg:sticky lg:top-fib-89 self-start">
+				<aside class="lg:col-span-4 space-y-fib-21 lg:sticky lg:top-fib-89 self-start">
 					<!-- Share -->
 					<SharePanel
 						url={page.url.href}
@@ -256,7 +256,7 @@
 
 						<dl class="mt-fib-13 space-y-fib-13 text-fib-16">
 							{#if post?.updatedAt}
-								<div class="flex items-start justify-between gap-fib-13">
+								<div class="flex items-start justify-between gap-fib-21">
 									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-fib-8">
 										<Icon name="clock" classes="h-4 w-4" />
 										<span>Zuletzt aktualisiert</span>
@@ -275,14 +275,14 @@
 
 	<!-- Prev/Next Post -->
 	{#if previousPost || nextPost}
-		<div class="grid gap-fib-13 pt-fib-21 sm:pt-fib-34 sm:grid-cols-2">
+		<div class="grid gap-fib-21 pt-fib-21 sm:pt-fib-34 sm:grid-cols-2">
 			{#if previousPost && previousPost?.documentId}
 				<a
 					href={resolve('/blog/[blogslug]', { blogslug: previousPost.documentId! })}
 					on:click|preventDefault={() =>
 						goto(resolve('/blog/[blogslug]', { blogslug: previousPost.documentId! }))}
 					class="group rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70
-				       bg-white dark:bg-zinc-950 p-fib-13 sm:p-fib-21
+				       bg-white dark:bg-zinc-950 p-fib-21 sm:p-fib-21
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
 				       min-w-0"
 				>
@@ -358,7 +358,7 @@
 					on:click|preventDefault={() =>
 						goto(resolve('/blog/[blogslug]', { blogslug: nextPost.documentId! }))}
 					class="group rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70
-				       bg-white dark:bg-zinc-950 p-fib-13 sm:p-fib-21
+				       bg-white dark:bg-zinc-950 p-fib-21 sm:p-fib-21
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
 				       min-w-0"
 				>

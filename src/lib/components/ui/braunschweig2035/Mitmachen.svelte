@@ -5,13 +5,13 @@
 </script>
 
 <section id="mitmachen" class="card scroll-mt-24 py-fib-55">
-	<div class="px-fib-13 sm:px-fib-21 lg:px-fib-34">
+	<div class="px-fib-21 lg:px-fib-34">
 		<div class="text-center mb-fib-55">
 			<h2 class="section-title">
 				Machen Sie <span class="text-accent">mit!</span>
 			</h2>
 			<p
-				class="mt-fib-13 text-fib-16 sm:text-fib-21 text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto"
+				class="mt-fib-21 text-fib-16 sm:text-fib-21 text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto"
 			>
 				Gemeinsam können wir Braunschweig verändern. Hier sind einige Möglichkeiten, wie Sie mich
 				dabei unterstützen können.
@@ -22,12 +22,12 @@
 			<!-- Unterstützung 1 -->
 			<div class="card p-fib-21">
 				<div
-					class="w-fib-55 h-fib-55 bg-accent/10 text-accent rounded-fib-13 flex items-center justify-center mb-fib-13"
+					class="w-fib-55 h-fib-55 bg-accent/10 text-accent rounded-fib-13 flex items-center justify-center mb-fib-21"
 				>
 					<Icon name="star" classes="h-fib-21 w-fib-21" />
 				</div>
 				<h3 class="subsection-title mb-fib-13">Aktiv werden</h3>
-				<p class="text-zinc-600 dark:text-zinc-400 mb-fib-13">
+				<p class="text-zinc-600 dark:text-zinc-400 mb-fib-21">
 					Machen Sie mit bei Aktionen, an Infoständen oder in unseren Arbeitsgruppen – jede Hilfe
 					zählt!
 				</p>
@@ -43,16 +43,16 @@
 			<!-- Unterstützung 2 -->
 			<div class="card p-fib-21">
 				<div
-					class="w-fib-55 h-fib-55 bg-accent/10 text-accent rounded-fib-13 flex items-center justify-center mb-fib-13"
+					class="w-fib-55 h-fib-55 bg-accent/10 text-accent rounded-fib-13 flex items-center justify-center mb-fib-21"
 				>
 					<Icon name="donation" classes="h-fib-21 w-fib-21" />
 				</div>
 				<h3 class="subsection-title mb-fib-13">Spenden</h3>
-				<p class="text-zinc-600 dark:text-zinc-400 mb-fib-13">
+				<p class="text-zinc-600 dark:text-zinc-400 mb-fib-21">
 					Finanzielle Unterstützung hilft uns dabei, grüne Politik in Braunschweig sichtbar zu
 					machen und voranzubringen.
 				</p>
-				<div class="text-fib-13 text-zinc-600 dark:text-zinc-400 mb-fib-13">
+				<div class="text-fib-13 text-zinc-600 dark:text-zinc-400 mb-fib-21">
 					<p class="font-bold">HINWEIS:</p>
 					<p>
 						Ich selbst nehme keine Spenden an. Wenn Sie unsere Arbeit in Braunschweig jedoch
@@ -72,12 +72,12 @@
 			<!-- Unterstützung 3 -->
 			<div class="card p-fib-21">
 				<div
-					class="w-fib-55 h-fib-55 bg-accent/10 text-accent rounded-fib-13 flex items-center justify-center mb-fib-13"
+					class="w-fib-55 h-fib-55 bg-accent/10 text-accent rounded-fib-13 flex items-center justify-center mb-fib-21"
 				>
 					<Icon name="comment" classes="h-fib-21 w-fib-21" />
 				</div>
 				<h3 class="subsection-title mb-fib-13">Ideen einbringen</h3>
-				<p class="text-zinc-600 dark:text-zinc-400 mb-fib-13">
+				<p class="text-zinc-600 dark:text-zinc-400 mb-fib-21">
 					Ihre Meinung ist mir wichtig! Teilen Sie mir Ihre Anliegen und Vorschläge für Braunschweig
 					mit.
 				</p>

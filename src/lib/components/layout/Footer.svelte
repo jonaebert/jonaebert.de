@@ -29,10 +29,8 @@
 <footer class="relative overflow-hidden bg-tanne text-sand">
 	<BubbleBackground className="z-0 hidden sm:block" ground="tanne" />
 
-	<div
-		class="relative z-10 mx-auto max-w-6xl px-fib-13 py-fib-21 sm:px-fib-21 sm:py-fib-55 lg:px-fib-34"
-	>
-		<div class="rounded-fib-21 border border-white/15 bg-white/5 p-fib-13 sm:p-fib-21 lg:p-fib-34">
+	<div class="relative z-10 mx-auto max-w-6xl px-fib-21 py-fib-21 sm:py-fib-55 lg:px-fib-34">
+		<div class="rounded-fib-21 border border-white/15 bg-white/5 p-fib-21 lg:p-fib-34">
 			<div class="grid gap-fib-21 sm:gap-fib-34 lg:grid-cols-12 lg:gap-fib-55">
 				<div class="lg:col-span-5">
 					<div class="eyebrow-on-image hidden scale-105 sm:inline-flex">
@@ -40,16 +38,16 @@
 						<span>{tagline}</span>
 					</div>
 
-					<div class="sm:mt-fib-13">
+					<div class="sm:mt-fib-21">
 						<h2
-							class="text-fib-21 sm:mt-fib-13 font-semibold tracking-tight text-white sm:text-fib-34"
+							class="text-fib-21 sm:mt-fib-21 font-semibold tracking-tight text-white sm:text-fib-34"
 						>
 							<span class="font-bold text-grashalm">{name}</span>
 							<span class="ml-fib-8 text-sand/80">({pronouns})</span>
 						</h2>
 					</div>
 
-					<div class="mt-fib-13 grid grid-cols-2 gap-fib-13 sm:mt-fib-21 sm:flex sm:flex-wrap">
+					<div class="mt-fib-21 grid grid-cols-2 gap-fib-13 sm:flex sm:flex-wrap">
 						<a
 							href={resolve('/about')}
 							class="btn bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
@@ -109,8 +107,8 @@
 				</div>
 			</div>
 
-			<div class="mt-fib-21 border-t border-white/15 pt-fib-13 sm:mt-fib-34 sm:pt-fib-21">
-				<div class="flex flex-col gap-fib-13 lg:flex-row lg:items-end lg:justify-between">
+			<div class="mt-fib-21 border-t border-white/15 pt-fib-21 sm:mt-fib-34">
+				<div class="flex flex-col gap-fib-21 lg:flex-row lg:items-end lg:justify-between">
 					<div class="space-y-fib-8">
 						<p class="text-fib-16 text-sand/80">
 							&copy; {yearFrom}{yearFrom !== currentYear ? `–${currentYear}` : ''}
