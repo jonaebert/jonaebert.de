@@ -25,7 +25,7 @@
 	export let ground: 'default' | 'tanne' = 'default';
 	export let className = '';
 	export let ariaHidden = true;
-	/** Kreise driften sehr langsam (nur Hero). Aus bei „Bewegung reduzieren“. */
+	/** Höhenlinien atmen sehr langsam (nur Hero, nur auf Tanne). Aus bei „Bewegung reduzieren“. */
 	export let drift = false;
 
 	$: large = size ? size === 'lg' : preset === 'hero';
@@ -41,7 +41,7 @@
 	{#if ground === 'tanne'}
 		<!-- Höhenlinien: Signatur auf allen Tanne-Flächen, laufen hinter Text und Kreisen -->
 		<svg
-			class="absolute inset-0 h-full w-full text-white/15"
+			class="contours absolute inset-0 h-full w-full text-white/15"
 			viewBox="0 0 400 400"
 			preserveAspectRatio="xMidYMid slice"
 			fill="none"
@@ -108,41 +108,42 @@
 		background: var(--klee);
 	}
 
-	/* Langsames Driften: nur Verschiebung (transform), liegt neben dem translate der Position */
-	@keyframes drift {
+	/* Höhenlinien „atmen“: jeder Ring wächst und schrumpft leicht, versetzt zum Nachbarn, dadurch
+	   wandern Wellen durch die Linien. Nur transform, liegt hinter dem Text. */
+	@keyframes contour {
 		from {
-			transform: translate(0, 0);
+			transform: translate(-1.5%, 1%) scale(0.93);
 		}
 		to {
-			transform: translate(var(--dx), var(--dy));
+			transform: translate(1.5%, -1%) scale(1.09);
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {
-		.bubbles-drift .bubble {
-			animation: drift 11s ease-in-out infinite alternate;
+		.bubbles-drift .contours ellipse {
+			transform-box: fill-box;
+			transform-origin: center;
+			animation: contour 9s ease-in-out infinite alternate;
 		}
-		.bubbles-drift .bubble-highlight {
-			--dx: -9cqmin;
-			--dy: 10cqmin;
-			animation-duration: 14s;
+		.bubbles-drift .contours ellipse:nth-child(2) {
+			animation-delay: -1.1s;
 		}
-		.bubbles-drift .bubble-accent {
-			--dx: -12cqmin;
-			--dy: -9cqmin;
-			animation-duration: 18s;
+		.bubbles-drift .contours ellipse:nth-child(3) {
+			animation-delay: -2.2s;
 		}
-		.bubbles-drift .bubble-dark {
-			--dx: 10cqmin;
-			--dy: -11cqmin;
-			animation-duration: 16s;
+		.bubbles-drift .contours ellipse:nth-child(4) {
+			animation-delay: -3.3s;
 		}
-	}
-
-	/* Schmale Rahmen: unter 240px nur der große Kreis, unter 160px keiner */
-	@container (max-width: 239.98px) or (max-height: 239.98px) {
-		.bubble-highlight,
-		.bubble-dark {
-			display: none;
+		.bubbles-drift .contours ellipse:nth-child(5) {
+			animation-delay: -4.4s;
+		}
+		.bubbles-drift .contours ellipse:nth-child(n + 6) {
+			animation-duration: 11s;
+		}
+		.bubbles-drift .contours ellipse:nth-child(7) {
+			animation-delay: -3s;
+		}
+		.bubbles-drift .contours ellipse:nth-child(8) {
+			animation-delay: -6s;
 		}
 	}
 	@container (max-width: 159.98px) or (max-height: 159.98px) {
