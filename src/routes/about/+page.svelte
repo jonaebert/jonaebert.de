@@ -187,7 +187,7 @@
 			{/each}
 		</nav>
 
-		<div class="mt-8 grid gap-10">
+		<div class="mt-8 grid gap-10 overflow-x-clip">
 			{#each headings.sections as section, idx (idx)}
 				<section id={`cv-${section.key}`} class="scroll-mt-24">
 					<h3
@@ -207,7 +207,7 @@
 							{#each list as item, i (i)}
 								{@const vd = valDate(item?.start, item?.end)}
 
-								<li class="reveal flex gap-3 sm:gap-4">
+								<li class="reveal fly flex gap-3 sm:gap-4">
 									<!-- Faden: gestrichelte Linie in Klee verbindet die Logos der Stationen -->
 									<div class="relative w-11 shrink-0">
 										{#if i < list.length - 1}
@@ -295,7 +295,7 @@
 						<div class="mt-3 grid gap-3 sm:grid-cols-2">
 							{#each items[section.key] ?? [] as item, idx (idx)}
 								<div
-									class="reveal min-w-0 rounded-2xl border border-zinc-200/70 bg-white p-4 sm:p-5 dark:border-zinc-800/70 dark:bg-zinc-900/35"
+									class="reveal fly min-w-0 rounded-2xl border border-zinc-200/70 bg-white p-4 sm:p-5 dark:border-zinc-800/70 dark:bg-zinc-900/35"
 								>
 									<div class="font-semibold text-zinc-950 dark:text-zinc-100">
 										{item.category}

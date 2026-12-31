@@ -191,8 +191,24 @@ body {
 	}
 }
 
+/* Einfliegen (Lebenslauf): kurzer, klarer Weg von links unten, zügig. */
+@keyframes fly-in {
+	from {
+		opacity: 0;
+		translate: -2.5rem 1.75rem;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	@supports (animation-timeline: view()) {
+		.reveal.fly {
+			animation-name: fly-in;
+			animation-range: cover 0px cover 170px;
+		}
 		.reveal {
 			animation: reveal-in linear both;
 			animation-timeline: view();
@@ -209,6 +225,15 @@ body {
 	}
 	.reveal-js-in {
 		opacity: 1;
+		translate: 0 0;
+	}
+	.reveal-js.fly {
+		translate: -2.5rem 1.75rem;
+		transition:
+			opacity 0.4s ease-out,
+			translate 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+	}
+	.reveal-js.fly.reveal-js-in {
 		translate: 0 0;
 	}
 

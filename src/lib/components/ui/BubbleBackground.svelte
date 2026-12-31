@@ -108,42 +108,34 @@
 		background: var(--klee);
 	}
 
-	/* Höhenlinien „atmen“: jeder Ring wächst und schrumpft leicht, versetzt zum Nachbarn, dadurch
-	   wandern Wellen durch die Linien. Nur transform, liegt hinter dem Text. */
-	@keyframes contour {
-		from {
-			transform: translate(-1.5%, 1%) scale(0.93);
-		}
+	/* Höhenlinien fließen: jeder Ring dreht sich langsam um seine Mitte, die Ringe abwechselnd links und
+	   rechtsherum und unterschiedlich schnell. Weil die Ringe länglich sind, wandern Ausbuchtungen
+	   wie Wellen um die Mitte und kreuzen sich. Nur transform, liegt hinter dem Text. */
+	@keyframes contour-cw {
 		to {
-			transform: translate(1.5%, -1%) scale(1.09);
+			transform: rotate(360deg);
+		}
+	}
+	@keyframes contour-ccw {
+		to {
+			transform: rotate(-360deg);
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.bubbles-drift .contours ellipse {
 			transform-box: fill-box;
 			transform-origin: center;
-			animation: contour 9s ease-in-out infinite alternate;
+			animation: contour-cw 40s linear infinite;
 		}
-		.bubbles-drift .contours ellipse:nth-child(2) {
-			animation-delay: -1.1s;
+		.bubbles-drift .contours ellipse:nth-child(2n) {
+			animation-name: contour-ccw;
+			animation-duration: 52s;
 		}
-		.bubbles-drift .contours ellipse:nth-child(3) {
-			animation-delay: -2.2s;
+		.bubbles-drift .contours ellipse:nth-child(3n) {
+			animation-duration: 34s;
 		}
-		.bubbles-drift .contours ellipse:nth-child(4) {
-			animation-delay: -3.3s;
-		}
-		.bubbles-drift .contours ellipse:nth-child(5) {
-			animation-delay: -4.4s;
-		}
-		.bubbles-drift .contours ellipse:nth-child(n + 6) {
-			animation-duration: 11s;
-		}
-		.bubbles-drift .contours ellipse:nth-child(7) {
-			animation-delay: -3s;
-		}
-		.bubbles-drift .contours ellipse:nth-child(8) {
-			animation-delay: -6s;
+		.bubbles-drift .contours ellipse:nth-child(5n) {
+			animation-duration: 64s;
 		}
 	}
 	@container (max-width: 159.98px) or (max-height: 159.98px) {
