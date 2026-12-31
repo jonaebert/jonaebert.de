@@ -41,14 +41,16 @@
 
 	<UpcomingEvents {events} failed={data.eventsFailed} />
 
-	<section aria-labelledby="bezirke-title">
+	<section class="reveal" aria-labelledby="bezirke-title">
 		<h2 id="bezirke-title" class="section-title section-bar">Meine Bezirke</h2>
 		<div class="mt-5">
 			<BezirksKarte />
 		</div>
 	</section>
 
-	<section class="relative overflow-hidden rounded-2xl bg-grashalm p-6 text-tanne-deep sm:p-8">
+	<section
+		class="reveal relative overflow-hidden rounded-2xl bg-grashalm p-6 text-tanne-deep sm:p-8"
+	>
 		<div class="relative flex flex-col items-start gap-4 sm:max-w-[65%]">
 			<div>
 				<h2 class="text-xl font-semibold tracking-tight sm:text-2xl">Sprechen Sie mich an</h2>

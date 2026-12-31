@@ -125,11 +125,15 @@
 	<div class="grid gap-3 lg:col-span-5">
 		<div class="card p-5" aria-live="polite">
 			{#if info}
-				<p class="text-xs tracking-wide text-zinc-600 uppercase dark:text-zinc-400">
-					{info.gremium}
-				</p>
-				<h3 class="subsection-title mt-1">Stadtbezirk {info.num} · {nameOf(info.num)}</h3>
-				<p class="mt-2 text-zinc-600 dark:text-zinc-400">{info.text}</p>
+				{#key info.num}
+					<div class="info-in">
+						<p class="text-xs tracking-wide text-zinc-600 uppercase dark:text-zinc-400">
+							{info.gremium}
+						</p>
+						<h3 class="subsection-title mt-1">Stadtbezirk {info.num} · {nameOf(info.num)}</h3>
+						<p class="mt-2 text-zinc-600 dark:text-zinc-400">{info.text}</p>
+					</div>
+				{/key}
 			{:else}
 				<h3 class="subsection-title">Tippe einen eingefärbten Bezirk an</h3>
 				<p class="mt-2 text-zinc-600 dark:text-zinc-400">
@@ -196,6 +200,26 @@
 	.ring.ring-focus {
 		stroke-width: 4.5;
 		stroke-dasharray: 6 4;
+	}
+	/* Auswahl: Rahmen blendet ein, das Infofeld gleitet leicht von unten ein */
+	@keyframes ring-in {
+		from {
+			opacity: 0;
+		}
+	}
+	@keyframes info-in {
+		from {
+			opacity: 0;
+			transform: translateY(0.5rem);
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.ring {
+			animation: ring-in 0.25s ease-out;
+		}
+		.info-in {
+			animation: info-in 0.3s ease-out;
+		}
 	}
 	/* Aufbau: erst die übrigen Bezirke, die eigenen zuletzt */
 	.bezirk.pre {

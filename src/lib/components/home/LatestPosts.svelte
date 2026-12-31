@@ -57,7 +57,7 @@
 	$: sorted = byNewest([...posts, ...extra]);
 </script>
 
-<section id="posts" aria-labelledby="posts-title">
+<section class="reveal" id="posts" aria-labelledby="posts-title">
 	<h2 id="posts-title" class="section-title section-bar">Neueste Beiträge</h2>
 
 	<div class="mt-5 grid gap-4 sm:grid-cols-2">

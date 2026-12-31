@@ -158,7 +158,7 @@ body {
 
 	/* Buttons */
 	.btn {
-		@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-[transform,background-color] duration-300 ease-in-out hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 motion-reduce:hover:scale-100;
+		@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-[transform,background-color] duration-300 ease-in-out hover:scale-105 active:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:active:scale-100 motion-reduce:hover:scale-100 motion-reduce:active:scale-100;
 	}
 	.btn-primary {
 		@apply bg-accent text-on-accent hover:bg-accent-hover;
@@ -174,22 +174,89 @@ body {
 	}
 }
 
-/* Theme Switch */
-@keyframes twinkle {
-	0%,
-	100% {
-		opacity: 0.3;
-		transform: scale(0.9) translateY(0);
-		filter: drop-shadow(0 0 1px white);
+/* Bewegung (Stufe 1 und 3 im Plan): alles dezent, nur Transparenz und Verschiebung,
+   und mit „Bewegung reduzieren“ komplett aus. */
+
+/* Inhalte blenden beim Einscrollen kurz ein. Reines CSS (Scroll-Timeline); Browser ohne
+   Unterstützung bekommen denselben Effekt per IntersectionObserver (src/lib/actions/reveal.ts).
+   Ohne JavaScript oder ohne beides bleibt alles einfach sichtbar. */
+@keyframes reveal-in {
+	from {
+		opacity: 0;
+		translate: 0 2.25rem;
 	}
-	50% {
+	to {
 		opacity: 1;
-		transform: scale(1.2) translateY(-0.5px);
-		filter: drop-shadow(0 0 3px white);
+		translate: 0 0;
 	}
 }
 
-.star {
-	animation: twinkle ease-in-out infinite alternate;
-	border-radius: 9999px;
+/* Einfliegen (Lebenslauf): kurzer, klarer Weg von links unten, zügig. */
+@keyframes fly-in {
+	from {
+		opacity: 0;
+		translate: -2.5rem 1.75rem;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.reveal.fly {
+			animation-name: fly-in;
+			animation-range: cover 0px cover 170px;
+		}
+		.reveal {
+			animation: reveal-in linear both;
+			animation-timeline: view();
+			animation-range: cover 0px cover 200px;
+		}
+	}
+
+	.reveal-js {
+		opacity: 0;
+		translate: 0 2.25rem;
+		transition:
+			opacity 0.7s ease-out,
+			translate 0.7s ease-out;
+	}
+	.reveal-js-in {
+		opacity: 1;
+		translate: 0 0;
+	}
+	.reveal-js.fly {
+		translate: -2.5rem 1.75rem;
+		transition:
+			opacity 0.4s ease-out,
+			translate 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+	}
+	.reveal-js.fly.reveal-js-in {
+		translate: 0 0;
+	}
+
+	/* Seitenübergänge (View Transitions): Kopfzeile bleibt stehen, der Inhalt blendet ab und
+	   die neue Seite gleitet leicht von unten ein. */
+	.site-header {
+		view-transition-name: site-header;
+	}
+	@keyframes page-out {
+		to {
+			opacity: 0;
+		}
+	}
+	@keyframes page-in {
+		from {
+			opacity: 0;
+			translate: 0 2.5rem;
+		}
+	}
+	::view-transition-old(root) {
+		animation: page-out 200ms ease-in both;
+	}
+	::view-transition-new(root) {
+		animation: page-in 520ms ease-out both;
+	}
 }

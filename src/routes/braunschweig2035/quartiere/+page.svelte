@@ -108,7 +108,7 @@
 
 		<div class="grid gap-8 md:grid-cols-2">
 			{#each themenbereiche as bereich, idx (idx)}
-				<div class="card-muted p-6">
+				<div class="reveal card-muted p-6">
 					<div
 						class="w-12 h-12 bg-accent/10 text-accent rounded-xl flex items-center justify-center mb-4"
 					>

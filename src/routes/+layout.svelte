@@ -1,6 +1,8 @@
 <script lang="ts">
 	// Importe
 	import { onMount } from 'svelte';
+	import { afterNavigate, onNavigate } from '$app/navigation';
+	import { setupRevealFallback } from '#lib/actions/reveal.js';
 	import '../app.css';
 
 	// Import von Layout-Komponenten
@@ -34,6 +36,25 @@
 	);
 	const isStatic = $derived(path === '/' || path in routeTitles);
 	const canonical = $derived(`${page.url.origin}${path}`);
+	// Seitenübergänge per View Transitions (Stufe 3), nicht bei „Bewegung reduzieren“
+	onNavigate((navigation) => {
+		if (!document.startViewTransition) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
+
+	// Einblenden beim Scrollen: Ersatz für Browser ohne CSS-Scroll-Timeline (bei jeder Seite neu)
+	let stopReveal = () => {};
+	afterNavigate(() => {
+		stopReveal();
+		stopReveal = setupRevealFallback();
+	});
+
 	// Theme Toggle
 	onMount(() => {
 		const storedTheme = getStoredTheme();
