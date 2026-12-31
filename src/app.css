@@ -260,3 +260,23 @@ body {
 		animation: page-in 520ms ease-out both;
 	}
 }
+
+/* Aufgeklapptes Handy-Menü: Glas (hohe Deckkraft + kräftiger Weichzeichner).
+   Ohne Weichzeichner-Unterstützung oder bei „Transparenz reduzieren“ deckend. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	.site-header.menu-glass {
+		background-color: var(--sand);
+	}
+	.dark .site-header.menu-glass {
+		background-color: #09090b;
+	}
+}
+@media (prefers-reduced-transparency: reduce) {
+	.site-header.menu-glass {
+		background-color: var(--sand);
+		backdrop-filter: none;
+	}
+	.dark .site-header.menu-glass {
+		background-color: #09090b;
+	}
+}
