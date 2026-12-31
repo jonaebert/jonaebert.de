@@ -25,6 +25,8 @@
 	export let ground: 'default' | 'tanne' = 'default';
 	export let className = '';
 	export let ariaHidden = true;
+	/** Höhenlinien zeichnen sich beim Laden einmal von innen nach außen (nur Hero, nur auf Tanne). Aus bei „Bewegung reduzieren“. */
+	export let drift = false;
 
 	$: large = size ? size === 'lg' : preset === 'hero';
 </script>
@@ -33,12 +35,13 @@
 	class={`bubbles pointer-events-none absolute inset-0 overflow-hidden opacity-80 ${className}`}
 	class:bubbles-lg={large}
 	class:bubbles-on-tanne={ground === 'tanne'}
+	class:bubbles-drift={drift}
 	aria-hidden={ariaHidden}
 >
 	{#if ground === 'tanne'}
 		<!-- Höhenlinien: Signatur auf allen Tanne-Flächen, laufen hinter Text und Kreisen -->
 		<svg
-			class="absolute inset-0 h-full w-full text-white/15"
+			class="contours absolute inset-0 h-full w-full text-white/15"
 			viewBox="0 0 400 400"
 			preserveAspectRatio="xMidYMid slice"
 			fill="none"
@@ -46,14 +49,14 @@
 			stroke-width="0.8"
 			aria-hidden="true"
 		>
-			<ellipse cx="300" cy="120" rx="40" ry="26" />
-			<ellipse cx="300" cy="120" rx="80" ry="54" />
-			<ellipse cx="300" cy="120" rx="125" ry="86" />
-			<ellipse cx="300" cy="120" rx="175" ry="120" />
-			<ellipse cx="300" cy="120" rx="230" ry="160" />
-			<ellipse cx="60" cy="330" rx="36" ry="30" />
-			<ellipse cx="60" cy="330" rx="80" ry="66" />
-			<ellipse cx="60" cy="330" rx="130" ry="104" />
+			<ellipse cx="300" cy="120" rx="40" ry="26" pathLength="1" />
+			<ellipse cx="300" cy="120" rx="80" ry="54" pathLength="1" />
+			<ellipse cx="300" cy="120" rx="125" ry="86" pathLength="1" />
+			<ellipse cx="300" cy="120" rx="175" ry="120" pathLength="1" />
+			<ellipse cx="300" cy="120" rx="230" ry="160" pathLength="1" />
+			<ellipse cx="60" cy="330" rx="36" ry="30" pathLength="1" />
+			<ellipse cx="60" cy="330" rx="80" ry="66" pathLength="1" />
+			<ellipse cx="60" cy="330" rx="130" ry="104" pathLength="1" />
 		</svg>
 	{/if}
 	<div class="bubble bubble-highlight"></div>
@@ -105,7 +108,47 @@
 		background: var(--klee);
 	}
 
-	/* Schmale Rahmen: unter 240px nur der große Kreis, unter 160px keiner */
+	/* Höhenlinien zeichnen sich einmal von innen nach außen, wie Höhenlinien auf einer Karte, und
+	   stehen danach still. Ohne Animation (oder mit „Bewegung reduzieren“) sind sie sofort fertig. */
+	@keyframes contour-draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.bubbles-drift .contours ellipse {
+			stroke-dasharray: 1;
+			animation: contour-draw 2.2s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+			animation-delay: calc(var(--n, 0) * 0.22s + 0.15s);
+		}
+		.bubbles-drift .contours ellipse:nth-child(1) {
+			--n: 0;
+		}
+		.bubbles-drift .contours ellipse:nth-child(2) {
+			--n: 1;
+		}
+		.bubbles-drift .contours ellipse:nth-child(3) {
+			--n: 2;
+		}
+		.bubbles-drift .contours ellipse:nth-child(4) {
+			--n: 3;
+		}
+		.bubbles-drift .contours ellipse:nth-child(5) {
+			--n: 4;
+		}
+		.bubbles-drift .contours ellipse:nth-child(6) {
+			--n: 1;
+		}
+		.bubbles-drift .contours ellipse:nth-child(7) {
+			--n: 2;
+		}
+		.bubbles-drift .contours ellipse:nth-child(8) {
+			--n: 3;
+		}
+	}
 	@container (max-width: 239.98px) or (max-height: 239.98px) {
 		.bubble-highlight,
 		.bubble-dark {

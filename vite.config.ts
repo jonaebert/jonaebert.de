@@ -4,7 +4,6 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
-import { boneyardPlugin } from 'boneyard-js/vite';
 
 // Version des gebauten Commits (package.json); das Release-Image wird aus dem passenden Tag gebaut.
 const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
@@ -63,8 +62,7 @@ export default defineConfig(() => {
 					}
 				}
 			}),
-			tailwindcss(),
-			boneyardPlugin()
+			tailwindcss()
 		]
 	};
 });

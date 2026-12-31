@@ -14,14 +14,14 @@
 	{#if Block}
 		<svelte:component this={Block} {...block} />
 	{:else}
-		<div class="my-4">
+		<div class="my-fib-21">
 			<div
-				class="group relative flex items-start gap-3 rounded-2xl border border-rose-200/60 bg-rose-50/80 px-4 py-3 text-sm text-rose-900 backdrop-blur-sm
+				class="group relative flex items-start gap-fib-13 rounded-fib-21 border border-rose-200/60 bg-rose-50/80 px-fib-21 py-fib-13 text-fib-16 text-rose-900 backdrop-blur-sm
 			dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
 			>
 				<!-- Icon -->
 				<svg
-					class="mt-0.5 h-5 w-5 shrink-0 text-rose-500 dark:text-rose-400"
+					class="mt-fib-2 h-fib-21 w-fib-21 shrink-0 text-rose-500 dark:text-rose-400"
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
@@ -38,7 +38,7 @@
 				<!-- Content -->
 				<div class="flex-1">
 					<p class="font-medium">Block konnte nicht geladen werden</p>
-					<p class="mt-0.5 text-xs opacity-80">
+					<p class="mt-fib-2 text-fib-13 opacity-80">
 						Unbekannter Komponenten-Typ:
 						<span class="font-mono">
 							{block.__component}

@@ -104,7 +104,7 @@
 
 <!-- Share Panel (Sidebar Card) -->
 <div class="box">
-	<div class="flex items-center justify-between gap-3">
+	<div class="flex items-center justify-between gap-fib-13">
 		<h2 class="box-title">Teilen</h2>
 
 		<!-- Clipboard -->
@@ -112,7 +112,7 @@
 			type="button"
 			on:click={copyToClipboard}
 			disabled={copyBusy}
-			class="btn btn-primary px-3 py-2 text-xs"
+			class="btn btn-primary px-fib-13 py-fib-8 text-fib-13"
 			title="Link in die Zwischenablage"
 		>
 			{#if copied}
@@ -127,11 +127,11 @@
 
 	<!-- Social Share -->
 	<div
-		class="mt-3 rounded-xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-3"
+		class="mt-fib-13 rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-fib-13"
 	>
-		<div class="text-[11px] text-zinc-600 dark:text-zinc-400">Soziale Netzwerke</div>
+		<div class="text-fib-13 text-zinc-600 dark:text-zinc-400">Soziale Netzwerke</div>
 
-		<div class="mt-2 grid grid-cols-4 gap-2">
+		<div class="mt-fib-8 grid grid-cols-4 gap-fib-8">
 			{#each items() as it, idx (idx)}
 				<a
 					href={it.href}
@@ -139,7 +139,7 @@
 					rel="noopener noreferrer external"
 					aria-label={it.mode === 'share' ? `Teilen auf ${it.label}` : `${it.label} Profil öffnen`}
 					title={it.mode === 'share' ? `Teilen auf ${it.label}` : `${it.label} (öffnet Profil)`}
-					class="inline-flex h-11 w-11 items-center justify-center rounded-full
+					class="inline-flex h-fib-34 w-fib-34 pointer-coarse:size-11 items-center justify-center rounded-full
 					       bg-accent text-on-accent transition-all duration-300
 					       hover:scale-110 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
 				>
@@ -148,7 +148,7 @@
 			{/each}
 		</div>
 
-		<div class="mt-3 text-xs text-zinc-700 dark:text-zinc-300 select-all wrap-anywhere">
+		<div class="mt-fib-13 text-fib-13 text-zinc-700 dark:text-zinc-300 select-all wrap-anywhere">
 			{url}
 		</div>
 	</div>

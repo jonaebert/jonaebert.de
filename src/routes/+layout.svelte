@@ -1,6 +1,8 @@
 <script lang="ts">
 	// Importe
 	import { onMount } from 'svelte';
+	import { afterNavigate, onNavigate } from '$app/navigation';
+	import { setupRevealFallback } from '#lib/actions/reveal.js';
 	import '../app.css';
 
 	// Import von Layout-Komponenten
@@ -34,6 +36,25 @@
 	);
 	const isStatic = $derived(path === '/' || path in routeTitles);
 	const canonical = $derived(`${page.url.origin}${path}`);
+	// Seitenübergänge per View Transitions (Stufe 3), nicht bei „Bewegung reduzieren“
+	onNavigate((navigation) => {
+		if (!document.startViewTransition) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
+
+	// Einblenden beim Scrollen: Ersatz für Browser ohne CSS-Scroll-Timeline (bei jeder Seite neu)
+	let stopReveal = () => {};
+	afterNavigate(() => {
+		stopReveal();
+		stopReveal = setupRevealFallback();
+	});
+
 	// Theme Toggle
 	onMount(() => {
 		const storedTheme = getStoredTheme();
@@ -74,15 +95,19 @@
 	{/if}
 </svelte:head>
 
-<div class="min-h-dvh bg-sand text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+<div class="flex min-h-dvh flex-col bg-sand text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
 	<a
 		href="#main"
-		class="sr-only rounded-xl bg-tanne px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 dark:bg-accent dark:text-on-accent"
+		class="sr-only rounded-fib-13 bg-tanne px-fib-21 py-fib-8 text-fib-16 font-medium text-white focus:not-sr-only focus:fixed focus:top-fib-13 focus:left-fib-13 focus:z-50 dark:bg-accent dark:text-on-accent"
 	>
 		Zum Inhalt springen
 	</a>
 	<Header />
-	<main id="main" tabindex="-1" class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
+	<main
+		id="main"
+		tabindex="-1"
+		class="mx-auto w-full flex-1 max-w-6xl px-fib-21 lg:px-fib-34 py-fib-34"
+	>
 		{@render children()}
 	</main>
 	<Footer />

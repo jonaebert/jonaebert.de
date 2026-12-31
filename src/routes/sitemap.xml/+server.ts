@@ -15,7 +15,8 @@ const pages_08 = [
 	'contact',
 	'transparenz',
 	'legal/imprint',
-	'legal/privacy'
+	'legal/privacy',
+	'legal/accessibility'
 ];
 
 // Building sitemap
