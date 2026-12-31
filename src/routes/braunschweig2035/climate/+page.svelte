@@ -57,7 +57,7 @@
 	<section class="my-12 px-4 sm:px-6 lg:px-8 space-y-12">
 		{#each themenbereiche as bereich, index (index)}
 			<div
-				class="card-muted flex flex-col md:flex-row gap-8 items-center p-6"
+				class="reveal card-muted flex flex-col md:flex-row gap-8 items-center p-6"
 				class:md:flex-row-reverse={index % 2 === 1}
 			>
 				<div class="w-full md:w-1/2">

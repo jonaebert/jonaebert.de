@@ -65,7 +65,7 @@
 	<div
 		class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-tanne p-6 text-white sm:p-10 dark:border-zinc-800/70"
 	>
-		<BubbleBackground ground="tanne" />
+		<BubbleBackground ground="tanne" drift />
 
 		<div
 			class="relative flex flex-col gap-6 pb-32 sm:pb-36 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-10 lg:pb-24"
@@ -191,7 +191,7 @@
 			{#each headings.sections as section, idx (idx)}
 				<section id={`cv-${section.key}`} class="scroll-mt-24">
 					<h3
-						class="relative overflow-hidden rounded-2xl bg-tanne px-5 py-4 text-lg font-semibold text-white sm:px-6"
+						class="reveal relative overflow-hidden rounded-2xl bg-tanne px-5 py-4 text-lg font-semibold text-white sm:px-6"
 					>
 						<span
 							class="pointer-events-none absolute -top-6 -right-6 size-20 rounded-full bg-grashalm/80"

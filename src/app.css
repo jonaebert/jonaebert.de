@@ -195,7 +195,7 @@ body {
 		.reveal {
 			animation: reveal-in linear both;
 			animation-timeline: view();
-			animation-range: entry 0% entry 30%;
+			animation-range: cover 0px cover 200px;
 		}
 	}
 

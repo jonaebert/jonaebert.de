@@ -19,7 +19,7 @@
 <section
 	class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-tanne p-6 pb-32 text-white sm:p-8 sm:pb-36 lg:p-10 lg:pb-10 dark:border-zinc-800/70"
 >
-	<BubbleBackground ground="tanne" />
+	<BubbleBackground ground="tanne" drift />
 
 	<div class="relative grid items-center gap-8 lg:grid-cols-2">
 		<div class="space-y-5">

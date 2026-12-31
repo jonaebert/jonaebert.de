@@ -15,7 +15,7 @@
 	<Hero />
 
 	<!-- THEMEN SECTION -->
-	<section id="themen" class="card scroll-mt-24 py-12">
+	<section id="themen" class="reveal card scroll-mt-24 py-12">
 		<div class="px-4 sm:px-6 lg:px-8">
 			<div class="text-center mb-12">
 				<h2 class="section-title">
@@ -88,7 +88,7 @@
 	</section>
 
 	<!-- AKTUELLES SECTION -->
-	<section class="py-8">
+	<section class="reveal py-8">
 		<div class="px-4 sm:px-6 lg:px-8">
 			<div class="flex justify-between items-center mb-12">
 				<div>
