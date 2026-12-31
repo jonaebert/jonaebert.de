@@ -141,7 +141,7 @@
 						</a>
 					{/if}
 				{/each}
-				{#if sel.items.length > SHOWN}
+				{#if sel.items.length > SHOWN || !done}
 					<div class="mt-1 flex flex-wrap items-center gap-3">
 						{#if sel.items.length > visible || !done}
 							<button
@@ -152,7 +152,7 @@
 							>
 								{busy ? 'Lädt …' : 'Weitere Termine'}
 							</button>
-						{:else}
+						{:else if sel.items.length > SHOWN}
 							<button type="button" class="btn btn-secondary" on:click={() => (visible = SHOWN)}>
 								Weniger Termine
 							</button>
