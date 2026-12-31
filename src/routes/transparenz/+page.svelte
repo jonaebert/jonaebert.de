@@ -109,26 +109,26 @@
 		description="Wofür ich gewählt wurde, wo ich mitarbeite und wie diese Webseite entsteht."
 	/>
 
-	<p class="mt-4 text-sm text-zinc-600 dark:text-zinc-400">Stand: {stand}</p>
+	<p class="mt-fib-21 text-fib-16 text-zinc-600 dark:text-zinc-400">Stand: {stand}</p>
 
-	<div class="mt-6 grid w-full gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
+	<div class="mt-fib-21 grid w-full gap-fib-21 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
 		<!-- Inhaltsverzeichnis -->
-		<aside class="min-w-0 lg:sticky lg:top-24">
-			<details class="card w-full min-w-0 p-4 lg:open" open>
+		<aside class="min-w-0 lg:sticky lg:top-fib-89">
+			<details class="card w-full min-w-0 p-fib-21 lg:open" open>
 				<summary class="cursor-pointer list-none select-none">
-					<p class="text-xs tracking-wide text-zinc-600 uppercase dark:text-zinc-400">
+					<p class="text-fib-13 tracking-wide text-zinc-600 uppercase dark:text-zinc-400">
 						Transparenz
 					</p>
-					<p class="mt-0.5 font-semibold text-zinc-950 dark:text-zinc-50">Inhalt</p>
+					<p class="mt-fib-2 font-semibold text-zinc-950 dark:text-zinc-50">Inhalt</p>
 				</summary>
 
-				<nav class="mt-4" aria-label="Inhalt dieser Seite">
-					<ul class="grid gap-1.5">
+				<nav class="mt-fib-21" aria-label="Inhalt dieser Seite">
+					<ul class="grid gap-fib-5">
 						{#each toc as item (item.id)}
 							<li>
 								<a
 									href={`#${item.id}`}
-									class="block rounded-xl px-3 py-2 text-sm text-zinc-700 transition hover:bg-zinc-100/70 dark:text-zinc-300 dark:hover:bg-zinc-900/40"
+									class="block rounded-fib-13 px-fib-13 py-fib-8 text-fib-16 text-zinc-700 transition hover:bg-zinc-100/70 dark:text-zinc-300 dark:hover:bg-zinc-900/40"
 								>
 									<span class="text-accent">#</span>
 									{item.label}
@@ -140,25 +140,27 @@
 			</details>
 		</aside>
 
-		<div class="grid min-w-0 gap-6">
-			<section id="mandate" class="card min-w-0 scroll-mt-28 overflow-hidden p-5 sm:p-6">
+		<div class="grid min-w-0 gap-fib-21">
+			<section id="mandate" class="card min-w-0 scroll-mt-fib-89 overflow-hidden p-fib-21">
 				<h2 class="section-title section-bar">Mandate und Funktionen</h2>
-				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Das sind meine aktuellen Mandate und Funktionen in der Braunschweiger Kommunalpolitik. Den
 					ganzen Werdegang gibt es unter <a class="link" href={resolve('/about')}>Über mich</a>.
 				</p>
 
-				<ul class="mt-5 grid gap-3">
+				<ul class="mt-fib-21 grid gap-fib-13">
 					{#each mandate as m, idx (idx)}
 						<li
-							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+							class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
 							<p class="font-medium text-zinc-950 dark:text-zinc-50">{m.title}</p>
-							<p class="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+							<p class="mt-fib-2 text-fib-16 text-zinc-600 dark:text-zinc-400">
 								{m.company} · {zeitraum(m)}
 							</p>
 							{#if m.description.length}
-								<ul class="mt-2 list-disc pl-5 text-sm text-zinc-700 dark:text-zinc-300">
+								<ul
+									class="mt-fib-8 list-disc pl-fib-21 text-fib-16 text-zinc-700 dark:text-zinc-300"
+								>
 									{#each m.description as d, i (i)}
 										<li>{d}</li>
 									{/each}
@@ -169,43 +171,43 @@
 				</ul>
 			</section>
 
-			<section id="gremien" class="card min-w-0 scroll-mt-28 overflow-hidden p-5 sm:p-6">
+			<section id="gremien" class="card min-w-0 scroll-mt-fib-89 overflow-hidden p-fib-21">
 				<h2 class="section-title section-bar">Gremien und Beteiligungen</h2>
-				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Aufsichtsräte, Beiräte und Verbände, in die ich entsandt wurde.
 				</p>
 
-				<ul class="mt-5 grid gap-3">
+				<ul class="mt-fib-21 grid gap-fib-13">
 					{#each gremien as m, idx (idx)}
 						<li
-							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+							class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
 							<p class="font-medium text-zinc-950 dark:text-zinc-50">{m.title}</p>
-							<p class="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">{zeitraum(m)}</p>
+							<p class="mt-fib-2 text-fib-16 text-zinc-600 dark:text-zinc-400">{zeitraum(m)}</p>
 						</li>
 					{/each}
 				</ul>
 			</section>
 
-			<section id="einnahmen" class="card min-w-0 scroll-mt-28 overflow-hidden p-5 sm:p-6">
+			<section id="einnahmen" class="card min-w-0 scroll-mt-fib-89 overflow-hidden p-fib-21">
 				<h2 class="section-title section-bar">Einnahmen aus den Mandaten</h2>
-				<p class="mt-4 leading-relaxed text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Das sind die Entschädigungen für meine Mandate nach der Entschädigungssatzung der Stadt
 					Braunschweig. Alle Beträge sind brutto.
 				</p>
 
-				<h3 class="subsection-title mt-6">Monatlich</h3>
-				<ul class="mt-3 grid gap-3">
+				<h3 class="subsection-title mt-fib-21">Monatlich</h3>
+				<ul class="mt-fib-13 grid gap-fib-13">
 					{#each monatlich as e (e.mandat)}
 						<li
-							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+							class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
 							<p class="font-medium text-zinc-950 dark:text-zinc-50">{e.mandat}</p>
-							<dl class="mt-2 grid gap-1 text-sm text-zinc-700 dark:text-zinc-300">
+							<dl class="mt-fib-8 grid gap-fib-5 text-fib-16 text-zinc-700 dark:text-zinc-300">
 								{#each e.posten as [label, betrag] (label)}
-									<div class="flex justify-between gap-4">
+									<div class="flex flex-col gap-fib-2 sm:flex-row sm:justify-between sm:gap-fib-21">
 										<dt>{label}</dt>
-										<dd class="shrink-0 font-medium tabular-nums">{betrag}</dd>
+										<dd class="font-medium tabular-nums sm:shrink-0">{betrag}</dd>
 									</div>
 								{/each}
 							</dl>
@@ -213,21 +215,21 @@
 					{/each}
 				</ul>
 
-				<h3 class="subsection-title mt-8">Erhalten im Jahr 2026</h3>
-				<p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+				<h3 class="subsection-title mt-fib-34">Erhalten im Jahr 2026</h3>
+				<p class="mt-fib-13 text-fib-16 text-zinc-600 dark:text-zinc-400">
 					Meine Mandate haben im November 2026 begonnen.
 				</p>
-				<ul class="mt-3 grid gap-3">
+				<ul class="mt-fib-13 grid gap-fib-13">
 					{#each erhalten as e (e.mandat)}
 						<li
-							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+							class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
 							<p class="font-medium text-zinc-950 dark:text-zinc-50">{e.mandat}</p>
-							<dl class="mt-2 grid gap-1 text-sm text-zinc-700 dark:text-zinc-300">
+							<dl class="mt-fib-8 grid gap-fib-5 text-fib-16 text-zinc-700 dark:text-zinc-300">
 								{#each e.posten as [label, betrag] (label)}
-									<div class="flex justify-between gap-4">
+									<div class="flex flex-col gap-fib-2 sm:flex-row sm:justify-between sm:gap-fib-21">
 										<dt>{label}</dt>
-										<dd class="shrink-0 font-medium tabular-nums">{betrag}</dd>
+										<dd class="font-medium tabular-nums sm:shrink-0">{betrag}</dd>
 									</div>
 								{/each}
 							</dl>
@@ -236,24 +238,24 @@
 				</ul>
 			</section>
 
-			<section id="webseite" class="card min-w-0 scroll-mt-28 overflow-hidden p-5 sm:p-6">
+			<section id="webseite" class="card min-w-0 scroll-mt-fib-89 overflow-hidden p-fib-21">
 				<h2 class="section-title section-bar">Zu dieser Webseite</h2>
 
-				<dl class="mt-5 grid gap-3 sm:grid-cols-2">
+				<dl class="mt-fib-21 grid gap-fib-13 sm:grid-cols-2">
 					{#each technik as t (t.titel)}
 						<div
-							class="rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+							class="rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 						>
-							<dt class="text-xs tracking-wide text-zinc-600 uppercase dark:text-zinc-400">
+							<dt class="text-fib-13 tracking-wide text-zinc-600 uppercase dark:text-zinc-400">
 								{t.titel}
 							</dt>
-							<dd class="mt-1 text-zinc-800 dark:text-zinc-200">{t.text}</dd>
+							<dd class="mt-fib-5 text-zinc-800 dark:text-zinc-200">{t.text}</dd>
 						</div>
 					{/each}
 				</dl>
 
-				<h3 class="subsection-title mt-8">Quellen und Lizenzen</h3>
-				<ul class="mt-4 list-disc pl-5 leading-relaxed text-zinc-700 dark:text-zinc-300">
+				<h3 class="subsection-title mt-fib-34">Quellen und Lizenzen</h3>
+				<ul class="mt-fib-21 list-disc pl-fib-21 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					<li>
 						Der Quellcode ist offen und steht unter der GNU General Public License v3.0:
 						<a
@@ -275,15 +277,15 @@
 					</li>
 				</ul>
 
-				<p class="mt-6 leading-relaxed text-zinc-700 dark:text-zinc-300">
+				<p class="mt-fib-21 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					Wie personenbezogene Daten verarbeitet werden, steht in der
 					<a class="link" href={resolve('/legal/privacy')}>Datenschutzerklärung</a>. Fehler oder
 					Barrieren kannst du
 					<a class="link" href={resolve('/contact?barrier=true')}>hier melden</a>.
 				</p>
 
-				<h3 class="subsection-title mt-8">Abgabe an die Partei</h3>
-				<p class="mt-3 leading-relaxed text-zinc-700 dark:text-zinc-300">
+				<h3 class="subsection-title mt-fib-34">Abgabe an die Partei</h3>
+				<p class="mt-fib-13 leading-relaxed text-zinc-700 dark:text-zinc-300">
 					50 % der Aufwandsentschädigungen und Sitzungsgelder aus meinen Mandaten gebe ich als
 					Mandatsbeitrag an den Kreisverband BÜNDNIS 90/DIE GRÜNEN Braunschweig ab. Ausgenommen ist
 					die Fahrkostenpauschale im Rat. Die Fahrkostenpauschale im Stadtbezirksrat ist nicht
