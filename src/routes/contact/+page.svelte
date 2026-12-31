@@ -106,7 +106,7 @@
 	<div
 		class="relative overflow-hidden rounded-fib-21 border border-zinc-200/70 bg-tanne dark:border-zinc-800/70"
 	>
-		<BubbleBackground ground="tanne" />
+		<BubbleBackground ground="tanne" drift />
 
 		<div class="relative p-fib-21 pb-fib-89 sm:p-fib-34">
 			<div class="eyebrow-on-image">

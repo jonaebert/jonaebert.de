@@ -22,7 +22,7 @@
 	{:else}
 		<div class="absolute inset-0 bg-tanne dark:bg-zinc-900" aria-hidden="true"></div>
 		<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
-		<BubbleBackground ground="tanne" />
+		<BubbleBackground ground="tanne" drift />
 	{/if}
 
 	<div class="relative p-fib-21 sm:p-fib-34">

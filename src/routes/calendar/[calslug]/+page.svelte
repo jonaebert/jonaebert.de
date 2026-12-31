@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { pageTitle } from '#lib/util/title.js';
 	import { je_cms_base_url, uri, img_alte_waage } from '#lib/store.js';
 	import { goto } from '$app/navigation';
@@ -201,7 +202,9 @@
 		>
 			<div class="absolute inset-0 bg-tanne" aria-hidden="true"></div>
 			<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
-			<BubbleBackground ground="tanne" />
+			{#key page.url.pathname}
+				<BubbleBackground ground="tanne" drift />
+			{/key}
 
 			<div
 				class="relative z-10 flex min-h-[18rem] flex-col gap-fib-21 p-fib-21 pb-fib-89 sm:p-fib-34"
