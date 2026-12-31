@@ -101,14 +101,12 @@
 				</div>
 			</div>
 
-			{#await posts then loadedPosts}
-				{#if loadedPosts.length === 0}
-					<p class="text-zinc-600 dark:text-zinc-400 text-center">
-						Aktuell keine Beiträge gefunden. <br /> Bitte schauen Sie später noch einmal vorbei.
-					</p>
-				{/if}
-			{/await}
-			<Blog {posts} limit={4} />
+			{#if !data.postsFailed && posts.length === 0}
+				<p class="text-zinc-600 dark:text-zinc-400 text-center">
+					Aktuell keine Beiträge gefunden. <br /> Bitte schauen Sie später noch einmal vorbei.
+				</p>
+			{/if}
+			<Blog {posts} failed={data.postsFailed} limit={4} />
 
 			<div class="text-center mt-12">
 				<a href={resolve('/#posts')} class="btn btn-lg btn-secondary"> Alle Beiträge anzeigen </a>
