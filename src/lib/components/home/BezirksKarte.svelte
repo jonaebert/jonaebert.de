@@ -61,8 +61,8 @@
 	}
 </script>
 
-<div class="grid gap-5 lg:grid-cols-12 lg:items-start">
-	<div class="card-muted p-3 sm:p-5 lg:col-span-7">
+<div class="grid gap-fib-21 lg:grid-cols-12 lg:items-start">
+	<div class="card-muted p-fib-13 sm:p-fib-21 lg:col-span-7">
 		<svg
 			bind:this={mapEl}
 			viewBox={stadtbezirkeViewBox}
@@ -110,7 +110,7 @@
 					y={b.cy}
 					text-anchor="middle"
 					dominant-baseline="middle"
-					class="pointer-events-none text-[11px] font-semibold {meine.get(b.num)
+					class="pointer-events-none text-fib-13 font-semibold {meine.get(b.num)
 						? meine.get(b.num)?.farbe === 'klee'
 							? 'fill-white'
 							: 'fill-tanne'
@@ -122,42 +122,42 @@
 		</svg>
 	</div>
 
-	<div class="grid gap-3 lg:col-span-5">
-		<div class="card p-5" aria-live="polite">
+	<div class="grid gap-fib-13 lg:col-span-5">
+		<div class="card p-fib-21" aria-live="polite">
 			{#if info}
 				{#key info.num}
 					<div class="info-in">
-						<p class="text-xs tracking-wide text-zinc-600 uppercase dark:text-zinc-400">
+						<p class="text-fib-13 tracking-wide text-zinc-600 uppercase dark:text-zinc-400">
 							{info.gremium}
 						</p>
-						<h3 class="subsection-title mt-1">Stadtbezirk {info.num} · {nameOf(info.num)}</h3>
-						<p class="mt-2 text-zinc-600 dark:text-zinc-400">{info.text}</p>
+						<h3 class="subsection-title mt-fib-5">Stadtbezirk {info.num} · {nameOf(info.num)}</h3>
+						<p class="mt-fib-8 text-zinc-600 dark:text-zinc-400">{info.text}</p>
 					</div>
 				{/key}
 			{:else}
 				<h3 class="subsection-title">Tippe einen eingefärbten Bezirk an</h3>
-				<p class="mt-2 text-zinc-600 dark:text-zinc-400">
+				<p class="mt-fib-8 text-zinc-600 dark:text-zinc-400">
 					Die farbigen Flächen sind die Bezirke, für die ich zuständig bin.
 				</p>
 			{/if}
 		</div>
 
-		<ul class="grid gap-2 text-sm text-zinc-600 dark:text-zinc-400">
-			<li class="flex items-center gap-2">
-				<span class="size-3 rounded-full bg-grashalm"></span>
+		<ul class="grid gap-fib-8 text-fib-16 text-zinc-600 dark:text-zinc-400">
+			<li class="flex items-center gap-fib-8">
+				<span class="size-fib-13 rounded-full bg-grashalm"></span>
 				211 und 212 · Betreuungswahlkreise im Rat
 			</li>
-			<li class="flex items-center gap-2">
-				<span class="size-3 rounded-full bg-klee"></span>
+			<li class="flex items-center gap-fib-8">
+				<span class="size-fib-13 rounded-full bg-klee"></span>
 				322 · Stadtbezirksrat
 			</li>
-			<li class="flex items-center gap-2">
-				<span class="size-3 rounded-full bg-zinc-200 dark:bg-zinc-800"></span>
+			<li class="flex items-center gap-fib-8">
+				<span class="size-fib-13 rounded-full bg-zinc-200 dark:bg-zinc-800"></span>
 				Übrige Stadtbezirke
 			</li>
 		</ul>
 
-		<p class="text-xs text-zinc-600 dark:text-zinc-400">
+		<p class="text-fib-13 text-zinc-600 dark:text-zinc-400">
 			Datenquelle:
 			<a
 				class="link"

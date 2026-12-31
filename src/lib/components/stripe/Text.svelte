@@ -79,65 +79,65 @@
 
 	function getHeadingClass(level: number | undefined): string {
 		const classes: Record<number, string> = {
-			1: 'text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
-			2: 'text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
-			3: 'text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
-			4: 'text-lg font-semibold text-zinc-900 dark:text-zinc-100',
-			5: 'text-base font-semibold text-zinc-900 dark:text-zinc-100',
-			6: 'text-base font-medium text-zinc-900 dark:text-zinc-100'
+			1: 'text-fib-34 sm:text-fib-34 font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
+			2: 'text-fib-21 sm:text-fib-21 font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
+			3: 'text-fib-21 sm:text-fib-21 font-semibold tracking-tight text-zinc-950 dark:text-zinc-50',
+			4: 'text-fib-21 font-semibold text-zinc-900 dark:text-zinc-100',
+			5: 'text-fib-16 font-semibold text-zinc-900 dark:text-zinc-100',
+			6: 'text-fib-16 font-medium text-zinc-900 dark:text-zinc-100'
 		};
 		return classes[level ?? 0] || '';
 	}
 </script>
 
-<div class="prose max-w-none mb-6 text-zinc-800 dark:text-zinc-300">
+<div class="prose max-w-none mb-fib-21 text-zinc-800 dark:text-zinc-300">
 	{#each body as item, idx (idx)}
 		{#if item.type === 'paragraph'}
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -- Werte aus dem CMS werden vorher maskiert (childrenToHtml) -->
 			{@html (() => {
 				const html = childrenToHtml(item);
-				return `<p class="my-3 leading-relaxed">${html}</p>`;
+				return `<p class="my-fib-13 leading-relaxed">${html}</p>`;
 			})()}
 		{:else if item.type === 'heading'}
 			<svelte:element this={`h${item.level}`} class={getHeadingClass(item.level)}>
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -- Werte aus dem CMS werden vorher maskiert (childrenToHtml) -->
 				{@html (() => {
 					const html = childrenToHtml(item);
-					return `<p class="my-3 leading-relaxed">${html}</p>`;
+					return `<p class="my-fib-13 leading-relaxed">${html}</p>`;
 				})()}
 			</svelte:element>
 		{:else if item.type === 'list'}
 			<svelte:element
 				this={item.format === 'ordered' ? 'ol' : 'ul'}
 				class={item.format === 'ordered'
-					? 'mb-4 my-3 list-decimal list-inside pl-4'
-					: 'mb-4 my-3 list-disc list-inside pl-4'}
+					? 'mb-fib-21 my-fib-13 list-decimal list-inside pl-fib-21'
+					: 'mb-fib-21 my-fib-13 list-disc list-inside pl-fib-21'}
 			>
 				{#each item.children as child, idx (idx)}
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -- Werte aus dem CMS werden vorher maskiert (childrenToHtml) -->
 					{@html (() => {
 						const html = childrenToHtml(child);
-						return `<li class="my-3 leading-relaxed">${html}</li>`;
+						return `<li class="my-fib-13 leading-relaxed">${html}</li>`;
 					})()}
 				{/each}
 			</svelte:element>
 		{:else if item.type === 'code'}
 			<div
-				class="my-3 relative bg-zinc-100 dark:bg-zinc-900 rounded-xl p-4 h-auto max-w-4xl overflow-auto"
+				class="my-fib-13 relative bg-zinc-100 dark:bg-zinc-900 rounded-fib-13 p-fib-21 h-auto max-w-4xl overflow-auto"
 			>
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -- Werte aus dem CMS werden vorher maskiert (childrenToHtml) -->
 				<pre>{@html (() => {
 						const html = childrenToHtml(item);
-						return `<code class="leading-relaxed text-sm text-zinc-800 dark:text-zinc-200 whitespace-pre">${html}</code>`;
+						return `<code class="leading-relaxed text-fib-16 text-zinc-800 dark:text-zinc-200 whitespace-pre">${html}</code>`;
 					})()}</pre>
 			</div>
 		{:else if item.type === 'image'}
-			<div class="my-4">
+			<div class="my-fib-21">
 				<div
-					class="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
+					class="flex items-start gap-fib-13 rounded-fib-21 border border-amber-200/70 bg-amber-50/80 px-fib-21 py-fib-13 text-fib-16 text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
 				>
 					<svg
-						class="mt-0.5 h-5 w-5 shrink-0 text-amber-500 dark:text-amber-400"
+						class="mt-fib-2 h-fib-21 w-fib-21 shrink-0 text-amber-500 dark:text-amber-400"
 						viewBox="0 0 24 24"
 						fill="none"
 						stroke="currentColor"
@@ -155,19 +155,19 @@
 
 					<div>
 						<p class="font-medium">Falsche Verwendung</p>
-						<p class="text-xs opacity-80">
+						<p class="text-fib-13 opacity-80">
 							Bitte die <span class="font-mono">Image</span>-Komponente nutzen.
 						</p>
 					</div>
 				</div>
 			</div>
 		{:else if item.type === 'quote'}
-			<div class="my-4">
+			<div class="my-fib-21">
 				<div
-					class="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/80 px-4 py-3 text-sm text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
+					class="flex items-start gap-fib-13 rounded-fib-21 border border-amber-200/70 bg-amber-50/80 px-fib-21 py-fib-13 text-fib-16 text-amber-900 backdrop-blur-sm dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200"
 				>
 					<svg
-						class="mt-0.5 h-5 w-5 shrink-0 text-amber-500 dark:text-amber-400"
+						class="mt-fib-2 h-fib-21 w-fib-21 shrink-0 text-amber-500 dark:text-amber-400"
 						viewBox="0 0 24 24"
 						fill="none"
 						stroke="currentColor"
@@ -185,19 +185,19 @@
 
 					<div>
 						<p class="font-medium">Falsche Verwendung</p>
-						<p class="text-xs opacity-80">
+						<p class="text-fib-13 opacity-80">
 							Bitte die <span class="font-mono">Quote</span>-Komponente nutzen.
 						</p>
 					</div>
 				</div>
 			</div>
 		{:else}
-			<div class="my-4">
+			<div class="my-fib-21">
 				<div
-					class="flex items-start gap-3 rounded-2xl border border-rose-200/70 bg-rose-50/80 px-4 py-3 text-sm text-rose-900 backdrop-blur-sm dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
+					class="flex items-start gap-fib-13 rounded-fib-21 border border-rose-200/70 bg-rose-50/80 px-fib-21 py-fib-13 text-fib-16 text-rose-900 backdrop-blur-sm dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200"
 				>
 					<svg
-						class="mt-0.5 h-5 w-5 shrink-0 text-rose-500 dark:text-rose-400"
+						class="mt-fib-2 h-fib-21 w-fib-21 shrink-0 text-rose-500 dark:text-rose-400"
 						viewBox="0 0 24 24"
 						fill="none"
 						stroke="currentColor"
@@ -213,7 +213,7 @@
 
 					<div>
 						<p class="font-medium">Unbekannter Typ</p>
-						<p class="text-xs opacity-80">
+						<p class="text-fib-13 opacity-80">
 							<span class="font-mono">{item.type}</span>
 						</p>
 					</div>

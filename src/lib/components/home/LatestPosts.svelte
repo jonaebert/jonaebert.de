@@ -60,17 +60,17 @@
 <section class="reveal" id="posts" aria-labelledby="posts-title">
 	<h2 id="posts-title" class="section-title section-bar">Neueste Beiträge</h2>
 
-	<div class="mt-5 grid gap-4 sm:grid-cols-2">
+	<div class="mt-fib-21 grid gap-fib-21 sm:grid-cols-2">
 		{#if failed}
 			<div
 				role="status"
-				class="card-muted p-5 text-sm text-zinc-600 sm:col-span-2 dark:text-zinc-400"
+				class="card-muted p-fib-21 text-fib-16 text-zinc-600 sm:col-span-2 dark:text-zinc-400"
 			>
 				Die Beiträge konnten gerade nicht geladen werden. Bitte lade die Seite später neu.
 			</div>
 		{:else}
 			{#if sorted.length === 0}
-				<p class="card-muted p-5 text-sm text-zinc-600 sm:col-span-2 dark:text-zinc-400">
+				<p class="card-muted p-fib-21 text-fib-16 text-zinc-600 sm:col-span-2 dark:text-zinc-400">
 					Noch keine Beiträge.
 				</p>
 			{/if}
@@ -78,24 +78,28 @@
 				{#if i === 0}
 					<a
 						href={resolve('/blog/[blogslug]', { blogslug: post.documentId! })}
-						class="group relative block overflow-hidden rounded-2xl bg-tanne p-6 text-white sm:col-span-2 sm:p-8"
+						class="group relative block overflow-hidden rounded-fib-21 bg-tanne p-fib-21 text-white sm:col-span-2 sm:p-fib-34"
 					>
 						<span
-							class="pointer-events-none absolute -right-16 -bottom-16 size-44 rounded-full bg-grashalm opacity-80 sm:size-56"
+							class="pointer-events-none absolute -right-fib-55 -bottom-fib-55 size-fib-144 rounded-full bg-grashalm opacity-80 sm:size-fib-233"
 							aria-hidden="true"
 						></span>
-						<div class="relative max-w-xl pb-10 sm:pb-4">
+						<div class="relative max-w-xl pb-fib-34 sm:pb-fib-21">
 							<div class="eyebrow-on-image">
 								<span class="eyebrow-dot"></span>
 								{label(post.type as string | undefined)} · {FormatDate(post.createdAt, 'date')}
 							</div>
-							<h3 class="mt-4 text-2xl font-extrabold tracking-tight text-balance sm:text-4xl">
+							<h3
+								class="mt-fib-21 text-fib-21 font-extrabold tracking-tight text-balance sm:text-fib-34"
+							>
 								{post.title}
 							</h3>
 							{#if post.description}
-								<p class="mt-3 line-clamp-3 text-white/85">{post.description}</p>
+								<p class="mt-fib-13 line-clamp-3 text-white/85">{post.description}</p>
 							{/if}
-							<span class="mt-5 inline-flex items-center gap-1 font-medium group-hover:underline">
+							<span
+								class="mt-fib-21 inline-flex items-center gap-fib-5 font-medium group-hover:underline"
+							>
 								Weiterlesen
 								<Icon name="arrow-right" classes="h-4 w-4" />
 							</span>
@@ -104,19 +108,19 @@
 				{:else if i < visible}
 					<a
 						href={resolve('/blog/[blogslug]', { blogslug: post.documentId! })}
-						class="card group block p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
+						class="card group block p-fib-21 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
 					>
-						<div class="text-xs text-zinc-600 dark:text-zinc-400">
+						<div class="text-fib-13 text-zinc-600 dark:text-zinc-400">
 							{label(post.type as string | undefined)} · {FormatDate(post.createdAt, 'date')}
 						</div>
-						<h3 class="card-title mt-2 line-clamp-2">{post.title}</h3>
+						<h3 class="card-title mt-fib-8 line-clamp-2">{post.title}</h3>
 						{#if post.description}
-							<p class="mt-2 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">
+							<p class="mt-fib-8 line-clamp-2 text-fib-16 text-zinc-600 dark:text-zinc-400">
 								{post.description}
 							</p>
 						{/if}
 						<span
-							class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent group-hover:underline"
+							class="mt-fib-21 inline-flex items-center gap-fib-5 text-fib-16 font-medium text-accent group-hover:underline"
 						>
 							Weiterlesen
 							<Icon name="arrow-right" classes="h-4 w-4" />
@@ -125,7 +129,7 @@
 				{/if}
 			{/each}
 			{#if sorted.length > SHOWN}
-				<div class="flex flex-wrap items-center gap-3 sm:col-span-2">
+				<div class="flex flex-wrap items-center gap-fib-13 sm:col-span-2">
 					{#if sorted.length > visible || !done}
 						<button
 							type="button"
@@ -141,7 +145,7 @@
 						</button>
 					{/if}
 					{#if moreFailed}
-						<p role="alert" class="text-sm text-zinc-600 dark:text-zinc-400">
+						<p role="alert" class="text-fib-16 text-zinc-600 dark:text-zinc-400">
 							Weitere Beiträge konnten gerade nicht geladen werden.
 						</p>
 					{/if}
