@@ -7,11 +7,18 @@
 	import { FormatDate } from '#lib/util/date.js';
 	import type { EventWithCopyright } from '#lib/api/models.js';
 	import { isThenable } from '#lib/util/pending.js';
+	import { INITIAL, PAGE, SHOWN, fetchMore } from '#lib/util/more.js';
 
 	export let events: EventWithCopyright[] | Promise<EventWithCopyright[]>;
 
 	let loading = isThenable(events);
-	let showAll = false;
+	// Die Startseite liefert die ersten Termine; „Weitere Termine“ holt jeweils ein paar mehr beim Server.
+	let base: EventWithCopyright[] = [];
+	let extra: EventWithCopyright[] = [];
+	let visible = SHOWN;
+	let done = false;
+	let busy = false;
+	let failed = false;
 
 	// Gemeinsame Uhrzeit für Auswahl und „jetzt“-Anzeige; wird jede Minute aktualisiert.
 	let now = new Date();
@@ -22,11 +29,38 @@
 
 	function track(value: unknown) {
 		loading = isThenable(value);
-		if (isThenable(value))
+		if (isThenable<EventWithCopyright[]>(value))
 			value.then(
-				() => (loading = false),
+				(list) => {
+					base = list;
+					extra = [];
+					visible = SHOWN;
+					done = list.length < INITIAL;
+					loading = false;
+				},
 				() => (loading = false)
 			);
+	}
+
+	async function more(total: number) {
+		if (busy) return;
+		visible += PAGE;
+		// Reichen die geladenen Termine nicht (plus einer zum Erkennen, ob es mehr gibt), nachladen
+		if (total > visible || done) return;
+		busy = true;
+		failed = false;
+		try {
+			const have = base.length + extra.length;
+			const res = await fetchMore<EventWithCopyright>('events', have, visible + 1);
+			const known = new Set([...base, ...extra].map((e) => e.documentId));
+			extra = [...extra, ...res.items.filter((e) => !known.has(e.documentId))];
+			done = res.exhausted;
+		} catch {
+			failed = true;
+			visible = Math.max(SHOWN, visible - PAGE);
+		} finally {
+			busy = false;
+		}
 	}
 
 	const endOf = (e: EventWithCopyright) =>
@@ -68,12 +102,12 @@
 			{#await events}
 				<div class="min-h-48"></div>
 			{:then es}
-				{@const sel = pick(es, now)}
+				{@const sel = pick([...es, ...extra], now)}
 				{#if sel.items.length === 0}
 					<p class="card-muted p-5 text-sm text-zinc-600 dark:text-zinc-400">Keine Termine.</p>
 				{/if}
 				{#each sel.items as e, i (e.id ?? e.documentId)}
-					{#if i < 3 || showAll}
+					{#if i < visible}
 						<a
 							href={resolve('/calendar/[calslug]', { calslug: e.documentId! })}
 							class="card flex items-center gap-4 p-3 pr-5 transition-colors hover:bg-zinc-50 sm:p-4 dark:hover:bg-zinc-900/60"
@@ -107,16 +141,27 @@
 						</a>
 					{/if}
 				{/each}
-				{#if sel.items.length > 3}
-					<div class="mt-1">
-						<button
-							type="button"
-							class="btn btn-secondary"
-							aria-expanded={showAll}
-							on:click={() => (showAll = !showAll)}
-						>
-							{showAll ? 'Weniger Termine' : 'Weitere Termine'}
-						</button>
+				{#if sel.items.length > SHOWN}
+					<div class="mt-1 flex flex-wrap items-center gap-3">
+						{#if sel.items.length > visible || !done}
+							<button
+								type="button"
+								class="btn btn-secondary"
+								disabled={busy}
+								on:click={() => more(sel.items.length)}
+							>
+								{busy ? 'Lädt …' : 'Weitere Termine'}
+							</button>
+						{:else}
+							<button type="button" class="btn btn-secondary" on:click={() => (visible = SHOWN)}>
+								Weniger Termine
+							</button>
+						{/if}
+						{#if failed}
+							<p role="alert" class="text-sm text-zinc-600 dark:text-zinc-400">
+								Weitere Termine konnten gerade nicht geladen werden.
+							</p>
+						{/if}
 					</div>
 				{/if}
 			{:catch}
