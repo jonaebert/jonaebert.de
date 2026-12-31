@@ -28,7 +28,10 @@
 </script>
 
 <header
-	class="site-header sticky top-0 z-50 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-sand/70 dark:bg-zinc-950/60 backdrop-blur"
+	class="site-header sticky top-0 z-50 border-b border-zinc-200/70 dark:border-zinc-800/70 backdrop-blur
+		{mobileOpen
+		? 'menu-glass max-lg:bg-sand/85 max-lg:dark:bg-zinc-950/85 max-lg:backdrop-blur-xl'
+		: 'bg-sand/70 dark:bg-zinc-950/60'} lg:bg-sand/70 lg:dark:bg-zinc-950/60"
 >
 	<div class="mx-auto max-w-6xl px-fib-21 lg:px-fib-34">
 		<!-- Top row -->
