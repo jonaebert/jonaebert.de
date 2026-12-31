@@ -119,21 +119,21 @@
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.bubbles-drift .bubble {
-			animation: drift 16s ease-in-out infinite alternate;
+			animation: drift 11s ease-in-out infinite alternate;
 		}
 		.bubbles-drift .bubble-highlight {
-			--dx: -4cqmin;
-			--dy: 5cqmin;
+			--dx: -9cqmin;
+			--dy: 10cqmin;
 			animation-duration: 14s;
 		}
 		.bubbles-drift .bubble-accent {
-			--dx: -6cqmin;
-			--dy: -4cqmin;
+			--dx: -12cqmin;
+			--dy: -9cqmin;
 			animation-duration: 18s;
 		}
 		.bubbles-drift .bubble-dark {
-			--dx: 5cqmin;
-			--dy: -5cqmin;
+			--dx: 10cqmin;
+			--dy: -11cqmin;
 			animation-duration: 16s;
 		}
 	}
