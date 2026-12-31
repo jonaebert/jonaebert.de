@@ -136,7 +136,7 @@
 		>
 			<div class="absolute inset-0 bg-tanne" aria-hidden="true"></div>
 			<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
-			<BubbleBackground ground="tanne" />
+			<BubbleBackground ground="tanne" drift />
 
 			<div class="relative flex min-h-[18rem] flex-col gap-6 p-6 pb-20 sm:p-8 sm:pb-20">
 				<!-- TOP ROW -->
