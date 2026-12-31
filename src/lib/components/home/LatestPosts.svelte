@@ -8,20 +8,54 @@
 	import Icon from '#lib/components/icons/Icon.svelte';
 	import type { PostWithCopyright } from '#lib/api/models.js';
 	import { isThenable } from '#lib/util/pending.js';
+	import { INITIAL, PAGE, SHOWN, fetchMore } from '#lib/util/more.js';
 
 	export let posts: PostWithCopyright[] | Promise<PostWithCopyright[]>;
 
 	let loading = isThenable(posts);
-	let showAll = false;
+	// Die Startseite liefert die ersten Beiträge; „Weitere Beiträge“ holt jeweils ein paar mehr beim Server.
+	let base: PostWithCopyright[] = [];
+	let extra: PostWithCopyright[] = [];
+	let visible = SHOWN;
+	let done = false;
+	let busy = false;
+	let failed = false;
 	$: track(posts);
 
 	function track(value: unknown) {
 		loading = isThenable(value);
-		if (isThenable(value))
+		if (isThenable<PostWithCopyright[]>(value))
 			value.then(
-				() => (loading = false),
+				(list) => {
+					base = list;
+					extra = [];
+					visible = SHOWN;
+					done = list.length < INITIAL;
+					loading = false;
+				},
 				() => (loading = false)
 			);
+	}
+
+	async function more(total: number) {
+		if (busy) return;
+		visible += PAGE;
+		// Reichen die geladenen Einträge nicht (plus einer zum Erkennen, ob es mehr gibt), nachladen
+		if (total > visible || done) return;
+		busy = true;
+		failed = false;
+		try {
+			const have = base.length + extra.length;
+			const res = await fetchMore<PostWithCopyright>('posts', have, visible + 1);
+			const known = new Set([...base, ...extra].map((p) => p.documentId));
+			extra = [...extra, ...res.items.filter((p) => !known.has(p.documentId))];
+			done = res.exhausted;
+		} catch {
+			failed = true;
+			visible = Math.max(SHOWN, visible - PAGE);
+		} finally {
+			busy = false;
+		}
 	}
 
 	const label = (type?: string) =>
@@ -41,7 +75,7 @@
 			{#await posts}
 				<div class="min-h-64 sm:col-span-2"></div>
 			{:then ps}
-				{@const sorted = byNewest(ps)}
+				{@const sorted = byNewest([...ps, ...extra])}
 				{#if sorted.length === 0}
 					<p class="card-muted p-5 text-sm text-zinc-600 sm:col-span-2 dark:text-zinc-400">
 						Noch keine Beiträge.
@@ -74,7 +108,7 @@
 								</span>
 							</div>
 						</a>
-					{:else if i < 3 || showAll}
+					{:else if i < visible}
 						<a
 							href={resolve('/blog/[blogslug]', { blogslug: post.documentId! })}
 							class="card group block p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-900/60"
@@ -97,16 +131,27 @@
 						</a>
 					{/if}
 				{/each}
-				{#if sorted.length > 3}
-					<div class="sm:col-span-2">
-						<button
-							type="button"
-							class="btn btn-secondary"
-							aria-expanded={showAll}
-							on:click={() => (showAll = !showAll)}
-						>
-							{showAll ? 'Weniger Beiträge' : 'Weitere Beiträge'}
-						</button>
+				{#if sorted.length > SHOWN}
+					<div class="flex flex-wrap items-center gap-3 sm:col-span-2">
+						{#if sorted.length > visible || !done}
+							<button
+								type="button"
+								class="btn btn-secondary"
+								disabled={busy}
+								on:click={() => more(sorted.length)}
+							>
+								{busy ? 'Lädt …' : 'Weitere Beiträge'}
+							</button>
+						{:else}
+							<button type="button" class="btn btn-secondary" on:click={() => (visible = SHOWN)}>
+								Weniger Beiträge
+							</button>
+						{/if}
+						{#if failed}
+							<p role="alert" class="text-sm text-zinc-600 dark:text-zinc-400">
+								Weitere Beiträge konnten gerade nicht geladen werden.
+							</p>
+						{/if}
 					</div>
 				{/if}
 			{:catch}
