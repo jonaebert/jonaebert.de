@@ -8,6 +8,7 @@
 	const legalLinks = [
 		{ href: '/legal/imprint', label: 'Impressum' },
 		{ href: '/legal/privacy', label: 'Datenschutzerklärung' },
+		{ href: '/legal/accessibility', label: 'Barrierefreiheit' },
 		{ href: '/contact?barrier=true', label: 'Barriere melden' }
 	] as const;
 
@@ -69,7 +70,7 @@
 								<span>Rechtliches</span>
 							</div>
 
-							<nav class="mt-3 flex flex-col">
+							<nav aria-label="Rechtliches" class="mt-3 flex flex-col">
 								{#each legalLinks as item, idx (idx)}
 									<a
 										class="block py-1.5 text-sm text-sand/80 transition hover:text-white hover:underline underline-offset-4"
@@ -87,7 +88,7 @@
 								<span>Empfehlungen</span>
 							</div>
 
-							<nav class="mt-3 flex flex-col">
+							<nav aria-label="Empfehlungen" class="mt-3 flex flex-col">
 								{#each recLinks as item, idx (idx)}
 									<a
 										class="block py-1.5 text-sm text-sand/80 transition hover:text-white hover:underline underline-offset-4"

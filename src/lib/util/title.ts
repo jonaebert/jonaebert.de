@@ -22,7 +22,8 @@ export const routeTitles: Record<string, string> = {
 	'/braunschweig2035/quartiere': 'Lebenswerte Quartiere – Braunschweig 2035',
 	'/braunschweig2035/mobilitaet': 'Moderne Mobilität – Braunschweig 2035',
 	'/legal/imprint': 'Impressum',
-	'/legal/privacy': 'Datenschutzerklärung'
+	'/legal/privacy': 'Datenschutzerklärung',
+	'/legal/accessibility': 'Erklärung zur Barrierefreiheit'
 };
 
 /** Standard-Beschreibung für Suchmaschinen und Vorschauen */
@@ -44,7 +45,9 @@ export const routeDescriptions: Record<string, string> = {
 	'/braunschweig2035/mobilitaet':
 		'Moderne Mobilität in Braunschweig: Vorschläge für Braunschweig 2035.',
 	'/legal/imprint': 'Impressum von jonaebert.de.',
-	'/legal/privacy': 'Datenschutzerklärung von jonaebert.de.'
+	'/legal/privacy': 'Datenschutzerklärung von jonaebert.de.',
+	'/legal/accessibility':
+		'Erklärung zur Barrierefreiheit von jonaebert.de: was geprüft wurde, was fehlt und wie du eine Barriere meldest.'
 };
 
 /** Seiten, die ihre Canonical-Adresse selbst setzen */
