@@ -281,6 +281,14 @@
 					Barrieren kannst du
 					<a class="link" href={resolve('/contact?barrier=true')}>hier melden</a>.
 				</p>
+
+				<h3 class="subsection-title mt-8">Abgabe an die Partei</h3>
+				<p class="mt-3 leading-relaxed text-zinc-700 dark:text-zinc-300">
+					50 % der Aufwandsentschädigungen und Sitzungsgelder aus meinen Mandaten gebe ich als
+					Mandatsbeitrag an den Kreisverband BÜNDNIS 90/DIE GRÜNEN Braunschweig ab. Ausgenommen ist
+					die Fahrkostenpauschale im Rat. Die Fahrkostenpauschale im Stadtbezirksrat ist nicht
+					ausgenommen.
+				</p>
 			</section>
 		</div>
 	</div>
