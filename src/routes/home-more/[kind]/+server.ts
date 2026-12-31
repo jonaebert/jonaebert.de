@@ -7,12 +7,12 @@ import { PAGE } from '#lib/util/more.js';
 // `limit` = wie viele Einträge insgesamt, `skip` = wie viele davon der Client schon hat.
 export const GET: RequestHandler = async ({ params, url, fetch, setHeaders }) => {
 	if (params.kind !== 'posts' && params.kind !== 'events') error(404, 'Nicht gefunden');
-	const skip = Math.min(MAX, Math.max(0, Number(url.searchParams.get('skip')) || 0));
+	const skip = Math.min(MAX, Math.max(0, Math.trunc(Number(url.searchParams.get('skip'))) || 0));
 	// Pro Anfrage höchstens eine Seite plus einer zum Erkennen, ob es mehr gibt (begrenzt den Aufwand)
 	const limit = Math.min(
 		MAX,
 		skip + PAGE + 2,
-		Math.max(1, Number(url.searchParams.get('limit')) || 0)
+		Math.max(1, Math.trunc(Number(url.searchParams.get('limit'))) || 0)
 	);
 	try {
 		const items =
