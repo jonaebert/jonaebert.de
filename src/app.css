@@ -212,7 +212,7 @@ body {
 		.reveal {
 			animation: reveal-in linear both;
 			animation-timeline: view();
-			animation-range: cover 0px cover 260px;
+			animation-range: cover 0px cover 200px;
 		}
 	}
 
@@ -239,7 +239,7 @@ body {
 
 	/* Seitenübergänge (View Transitions): Kopfzeile bleibt stehen, der Inhalt blendet ab und
 	   die neue Seite gleitet leicht von unten ein. */
-	header {
+	.site-header {
 		view-transition-name: site-header;
 	}
 	@keyframes page-out {

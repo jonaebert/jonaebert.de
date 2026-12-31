@@ -149,6 +149,12 @@
 			--n: 3;
 		}
 	}
+	@container (max-width: 239.98px) or (max-height: 239.98px) {
+		.bubble-highlight,
+		.bubble-dark {
+			display: none;
+		}
+	}
 	@container (max-width: 159.98px) or (max-height: 159.98px) {
 		.bubble-accent {
 			display: none;

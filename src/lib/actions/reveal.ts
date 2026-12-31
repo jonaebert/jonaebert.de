@@ -26,15 +26,24 @@ export function setupRevealFallback(): () => void {
 			el.classList.add('reveal-js-in');
 			return false;
 		});
-		if (!pending.length) window.removeEventListener('scroll', onScroll);
+		if (!pending.length) stopListening();
+	};
+	const stopListening = () => {
+		window.removeEventListener('scroll', onScroll);
+		window.removeEventListener('resize', onScroll);
 	};
 	const onScroll = () => {
 		if (!frame) frame = requestAnimationFrame(check);
 	};
-	if (pending.length) window.addEventListener('scroll', onScroll, { passive: true });
+	if (pending.length) {
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
+	}
 
 	return () => {
-		window.removeEventListener('scroll', onScroll);
+		stopListening();
 		cancelAnimationFrame(frame);
+		// Noch versteckte Elemente freigeben, damit das nächste Setup (z. B. bei Navigation auf dieselbe Seite) sie wieder übernimmt.
+		for (const el of pending) el.classList.remove('reveal-js');
 	};
 }
