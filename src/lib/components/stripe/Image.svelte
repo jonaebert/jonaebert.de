@@ -15,8 +15,8 @@
 	}
 </script>
 
-<div class="prose max-w-none mb-6">
-	<div class="relative h-auto max-w-lg overflow-hidden rounded-xl">
+<div class="prose max-w-none mb-fib-21">
+	<div class="relative h-auto max-w-lg overflow-hidden rounded-fib-13">
 		<Image
 			src={getMediaURL(file) ?? ''}
 			srcset={coverSrcset(file?.url ? je_cms_base_url + file.url : undefined)}
@@ -24,7 +24,7 @@
 			loading="lazy"
 			decoding="async"
 			alt={file?.alternativeText}
-			classNames="h-auto max-w-lg rounded-xl object-cover"
+			classNames="h-auto max-w-lg rounded-fib-13 object-cover"
 			copyright={[]}
 		/>
 	</div>

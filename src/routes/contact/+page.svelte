@@ -104,40 +104,40 @@
 
 <section>
 	<div
-		class="relative overflow-hidden rounded-2xl border border-zinc-200/70 bg-tanne dark:border-zinc-800/70"
+		class="relative overflow-hidden rounded-fib-21 border border-zinc-200/70 bg-tanne dark:border-zinc-800/70"
 	>
 		<BubbleBackground ground="tanne" drift />
 
-		<div class="relative p-6 pb-24 sm:p-10 sm:pb-24 lg:pb-20">
+		<div class="relative p-fib-21 pb-fib-89 sm:p-fib-34">
 			<div class="eyebrow-on-image">
 				<span class="eyebrow-dot"></span>
 				<span>Kontakt</span>
 
 				{#if barrierChecked}
 					<span
-						class="ml-2 rounded-full px-2 py-0.5 text-[11px] bg-accent/20 text-white border border-white/15"
+						class="ml-fib-8 rounded-full px-fib-8 py-fib-2 text-fib-13 bg-accent/20 text-white border border-white/15"
 					>
 						Barriere melden
 					</span>
 				{/if}
 			</div>
 
-			<div class="mt-4 grid gap-6 lg:grid-cols-12 lg:items-end">
+			<div class="mt-fib-21 grid gap-fib-21 lg:grid-cols-12 lg:items-end">
 				<div class="lg:col-span-8">
 					<h1 class="page-title text-white">Schreib mir — kurz oder ausführlich.</h1>
 
-					<p class="mt-3 max-w-2xl leading-relaxed text-white/85">
+					<p class="mt-fib-13 max-w-2xl leading-relaxed text-white/85">
 						Ob Termin, Feedback oder ein Hinweis (auch zu Barrieren): Ich lese alles und melde mich
 						zurück. Wenn es dringend ist, pack „DRINGEND“ in den Text.
 					</p>
 
-					<p class="mt-4 text-sm text-white/75">
+					<p class="mt-fib-21 text-fib-16 text-white/75">
 						Felder mit <span class="font-semibold">*</span> sind erforderlich. Maximal {messageMax} Zeichen.
 					</p>
 				</div>
 
 				<div class="lg:col-span-4">
-					<div class="flex flex-col gap-3 lg:items-end">
+					<div class="flex flex-col gap-fib-13 lg:items-end">
 						<div class="w-fit">
 							<SocialIcons onTanne />
 						</div>
@@ -148,20 +148,22 @@
 	</div>
 
 	<!-- CONTENT GRID -->
-	<div class="mt-6 grid gap-6 lg:grid-cols-12">
+	<div class="mt-fib-21 grid gap-fib-21 lg:grid-cols-12">
 		<!-- FORM -->
 		<div class="lg:col-span-8">
-			<div class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-6 sm:p-8">
+			<div
+				class="rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70 p-fib-21 sm:p-fib-34"
+			>
 				<h2 class="section-title">Kontaktformular</h2>
 
-				<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+				<p class="mt-fib-8 text-fib-16 text-zinc-600 dark:text-zinc-400">
 					Ich antworte in der Regel zeitnah — je klarer dein Anliegen, desto schneller geht’s.
 				</p>
 
-				<form class="mt-6 space-y-4" bind:this={formEl} on:submit={submitForm}>
-					<div class="grid gap-4 sm:grid-cols-2">
-						<div class="space-y-2">
-							<label class="text-sm font-medium text-zinc-800 dark:text-zinc-200" for="name">
+				<form class="mt-fib-21 space-y-fib-21" bind:this={formEl} on:submit={submitForm}>
+					<div class="grid gap-fib-21 sm:grid-cols-2">
+						<div class="space-y-fib-8">
+							<label class="text-fib-16 font-medium text-zinc-800 dark:text-zinc-200" for="name">
 								Name *
 							</label>
 							<input
@@ -172,15 +174,18 @@
 								required
 								{disabled}
 								placeholder="Dein Name"
-								class="w-full rounded-xl border border-zinc-200/70 dark:border-zinc-800/70
-								bg-white dark:bg-zinc-950 px-4 py-3 text-sm
+								class="w-full rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70
+								bg-white dark:bg-zinc-950 px-fib-21 py-fib-13 text-fib-16
 								text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500
 								focus:outline-none focus:ring-2 ring-accent/40"
 							/>
 						</div>
 
-						<div class="space-y-2">
-							<label class="text-sm font-medium text-zinc-800 dark:text-zinc-200" for="pronouns">
+						<div class="space-y-fib-8">
+							<label
+								class="text-fib-16 font-medium text-zinc-800 dark:text-zinc-200"
+								for="pronouns"
+							>
 								Pronomen
 							</label>
 							<input
@@ -190,16 +195,16 @@
 								maxlength={CONTACT_LIMITS.pronouns}
 								{disabled}
 								placeholder="z. B. sie/ihr, they/them …"
-								class="w-full rounded-xl border border-zinc-200/70 dark:border-zinc-800/70
-								bg-white dark:bg-zinc-950 px-4 py-3 text-sm
+								class="w-full rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70
+								bg-white dark:bg-zinc-950 px-fib-21 py-fib-13 text-fib-16
 								text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500
 								focus:outline-none focus:ring-2 ring-accent/40"
 							/>
 						</div>
 					</div>
 
-					<div class="space-y-2">
-						<label class="text-sm font-medium text-zinc-800 dark:text-zinc-200" for="email">
+					<div class="space-y-fib-8">
+						<label class="text-fib-16 font-medium text-zinc-800 dark:text-zinc-200" for="email">
 							E-Mail *
 						</label>
 						<input
@@ -210,15 +215,15 @@
 							required
 							{disabled}
 							placeholder="name@domain.de"
-							class="w-full rounded-xl border border-zinc-200/70 dark:border-zinc-800/70
-							bg-white dark:bg-zinc-950 px-4 py-3 text-sm
+							class="w-full rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70
+							bg-white dark:bg-zinc-950 px-fib-21 py-fib-13 text-fib-16
 							text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500
 							focus:outline-none focus:ring-2 ring-accent/40"
 						/>
 					</div>
 
-					<div class="space-y-2">
-						<label class="text-sm font-medium text-zinc-800 dark:text-zinc-200" for="message">
+					<div class="space-y-fib-8">
+						<label class="text-fib-16 font-medium text-zinc-800 dark:text-zinc-200" for="message">
 							Deine Nachricht *
 						</label>
 						<textarea
@@ -232,11 +237,11 @@
 							placeholder={barrierChecked
 								? 'Beschreibe kurz die Barriere (Ort/Seite, was genau passiert, ggf. Gerät/Browser)…'
 								: 'Schreib mir ein paar Zeilen…'}
-							class="w-full rounded-xl border border-zinc-200/70 dark:border-zinc-800/70
-							bg-white dark:bg-zinc-950 px-4 py-3 text-sm
+							class="w-full rounded-fib-13 border border-zinc-200/70 dark:border-zinc-800/70
+							bg-white dark:bg-zinc-950 px-fib-21 py-fib-13 text-fib-16
 							text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500
 							focus:outline-none focus:ring-2 ring-accent/40"></textarea>
-						<div class="flex justify-between text-xs text-zinc-600 dark:text-zinc-400">
+						<div class="flex justify-between text-fib-13 text-zinc-600 dark:text-zinc-400">
 							<span
 								class:text-amber-600={messageText.length >= messageMax * 0.9 &&
 									messageText.length < messageMax}
@@ -250,8 +255,8 @@
 						</div>
 					</div>
 
-					<div class="space-y-3 pt-1">
-						<label class="flex items-center gap-3 select-none">
+					<div class="space-y-fib-13 pt-fib-5">
+						<label class="tap-y flex items-center gap-fib-13 select-none">
 							<input
 								type="checkbox"
 								name="barrier"
@@ -259,14 +264,14 @@
 								value="true"
 								bind:checked={barrierChecked}
 								{disabled}
-								class="h-6 w-6 shrink-0 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 accent-accent focus:outline-none focus:ring-2 ring-accent/40"
+								class="h-fib-21 w-fib-21 shrink-0 rounded-fib-8 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 accent-accent focus:outline-none focus:ring-2 ring-accent/40"
 							/>
-							<span class="text-sm text-zinc-800 dark:text-zinc-200">
+							<span class="text-fib-16 text-zinc-800 dark:text-zinc-200">
 								Ich möchte eine Barriere melden.
 							</span>
 						</label>
 
-						<label class="flex items-center gap-3 select-none">
+						<label class="tap-y flex items-center gap-fib-13 select-none">
 							<input
 								type="checkbox"
 								name="privacy"
@@ -274,9 +279,9 @@
 								value="true"
 								required
 								{disabled}
-								class="h-6 w-6 shrink-0 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 accent-accent focus:outline-none focus:ring-2 ring-accent/40"
+								class="h-fib-21 w-fib-21 shrink-0 rounded-fib-8 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 accent-accent focus:outline-none focus:ring-2 ring-accent/40"
 							/>
-							<span class="text-sm text-zinc-800 dark:text-zinc-200">
+							<span class="text-fib-16 text-zinc-800 dark:text-zinc-200">
 								Ich bin mit der
 								<a class="link" href={resolve('/legal/privacy')} target="_blank">
 									Datenschutzerklärung
@@ -286,29 +291,29 @@
 						</label>
 					</div>
 
-					<div class="pt-4">
-						<div class="grid gap-3 sm:gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
+					<div class="pt-fib-21">
+						<div class="grid gap-fib-13 sm:gap-fib-21 sm:grid-cols-[minmax(0,1fr)_auto]">
 							<!-- Row 1: Label + Status (span both columns on desktop) -->
 							<div class="flex items-center justify-between sm:col-span-2">
 								<div
 									id="turnstile-label"
-									class="text-sm font-medium text-zinc-800 dark:text-zinc-200"
+									class="text-fib-16 font-medium text-zinc-800 dark:text-zinc-200"
 								>
 									Kurze Sicherheitsbestätigung <span class="font-semibold">*</span>
 								</div>
 
 								{#if turnstileToken}
 									<span
-										class="inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-[11px] bg-accent/10 text-accent border border-accent/20"
+										class="inline-flex items-center gap-fib-8 rounded-full px-fib-8 py-fib-5 text-fib-13 bg-accent/10 text-accent border border-accent/20"
 									>
-										<span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+										<span class="h-fib-5 w-fib-5 rounded-full bg-accent"></span>
 										Bestätigt
 									</span>
 								{/if}
 							</div>
 
 							<!-- Row 2: Widget left, Button right (aligned nicely) -->
-							<div class="space-y-2">
+							<div class="space-y-fib-8">
 								{#if spamCheckEnabled}
 									<Turnstile
 										bind:this={turnstileRef}
@@ -320,16 +325,16 @@
 									/>
 
 									{#if !turnstileToken}
-										<p id="turnstile-help" class="text-xs text-zinc-600 dark:text-zinc-400">
+										<p id="turnstile-help" class="text-fib-13 text-zinc-600 dark:text-zinc-400">
 											Zum Schutz vor automatisierten Nachrichten. Kein Captcha-Rätsel – nur ein
 											kurzer Check.
 										</p>
 									{/if}
 								{:else}
 									<div
-										class="space-y-3 rounded-xl border border-zinc-200/70 bg-zinc-50 p-4 dark:border-zinc-800/70 dark:bg-zinc-900/40"
+										class="space-y-fib-13 rounded-fib-13 border border-zinc-200/70 bg-zinc-50 p-fib-21 dark:border-zinc-800/70 dark:bg-zinc-900/40"
 									>
-										<p id="turnstile-help" class="text-sm text-zinc-800 dark:text-zinc-200">
+										<p id="turnstile-help" class="text-fib-16 text-zinc-800 dark:text-zinc-200">
 											Zum Schutz vor Spam nutze ich den Dienst Cloudflare Turnstile. Er wird erst
 											geladen, wenn du hier klickst. Dabei werden technische Daten wie deine
 											IP-Adresse an Cloudflare in den USA übermittelt. Mehr dazu steht in der
@@ -345,7 +350,7 @@
 										>
 											Sicherheitsbestätigung laden
 										</button>
-										<p class="text-xs text-zinc-600 dark:text-zinc-400">
+										<p class="text-fib-13 text-zinc-600 dark:text-zinc-400">
 											Das möchtest du nicht? Dann schreib mir direkt per E-Mail an
 											<a class="link break-all" href="mailto:{contact.mail}">{contact.mail}</a>.
 										</p>
@@ -369,29 +374,30 @@
 										class="btn btn-lg w-full sm:w-auto sm:min-w-40 sm:h-full bg-accent/20 text-accent ring-1 ring-inset ring-accent/30 cursor-not-allowed hover:scale-100"
 									>
 										<span
-											class="h-4 w-4 rounded-full border-2 border-current border-t-transparent animate-spin mr-3"
+											class="h-4 w-4 rounded-full border-2 border-current border-t-transparent animate-spin mr-fib-13"
 										></span>
 										Wird gesendet…
 									</button>
 								{:else if submitting === 2}
 									<div
-										class="inline-flex w-full sm:w-auto sm:min-w-40 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 p-4 text-sm text-accent sm:h-full"
+										class="inline-flex w-full sm:w-auto sm:min-w-40 items-center justify-center rounded-fib-13 border border-accent/30 bg-accent/10 p-fib-21 text-fib-16 text-accent sm:h-full"
 									>
 										💚 Versendet
 									</div>
 								{:else}
 									<!-- Error-State darf ruhig "auto" sein, sonst wird's zu hoch -->
-									<div class="w-full sm:w-70">
+									<div class="w-full sm:w-fib-233">
 										<div
-											class="rounded-xl border border-red-200/70 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30 p-4 text-sm text-red-700 dark:text-red-300"
+											class="rounded-fib-13 border border-red-200/70 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30 p-fib-21 text-fib-16 text-red-700 dark:text-red-300"
 										>
 											<div class="font-semibold">Fehler!</div>
 											<div>Nachricht konnte nicht versendet werden.</div>
-											<pre class="mt-2 text-xs whitespace-pre-wrap opacity-90">{response?.error ??
+											<pre
+												class="mt-fib-8 text-fib-13 whitespace-pre-wrap opacity-90">{response?.error ??
 													formError}</pre>
 										</div>
 
-										<div class="mt-3 flex flex-wrap gap-3">
+										<div class="mt-fib-13 flex flex-wrap gap-fib-13">
 											<button
 												type="button"
 												disabled={!turnstileToken}
@@ -403,7 +409,7 @@
 
 											<button
 												type="button"
-												class="inline-flex w-full sm:w-auto items-center justify-center px-5 py-3 rounded-xl text-sm font-medium border border-zinc-200/70 dark:border-zinc-800/70 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition"
+												class="inline-flex w-full sm:w-auto items-center justify-center px-fib-21 py-fib-13 rounded-fib-13 text-fib-16 font-medium border border-zinc-200/70 dark:border-zinc-800/70 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition"
 												on:click={() => (submitting = 0)}
 											>
 												Zurück
@@ -420,52 +426,57 @@
 
 		<!-- SIDEBAR -->
 		<aside class="lg:col-span-4">
-			<div class="lg:sticky lg:top-24 space-y-6">
+			<div class="lg:sticky lg:top-fib-89 space-y-fib-21">
 				{#if barrierChecked}
-					<div class="rounded-2xl border border-accent/30 bg-accent/10 p-6">
+					<div class="rounded-fib-21 border border-accent/30 bg-accent/10 p-fib-21">
 						<h3 class="box-title text-accent">Barriere melden</h3>
-						<p class="mt-2 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+						<p class="mt-fib-8 text-fib-16 text-zinc-700 dark:text-zinc-300 leading-relaxed">
 							Wenn du magst, nenne kurz Seite/Ort, was genau nicht funktioniert und welches
 							Gerät/Browser du nutzt.
 						</p>
 					</div>
 				{/if}
-				<div class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 p-6">
+				<div class="rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70 p-fib-21">
 					<h3 class="box-title">Kontaktwege</h3>
 
-					<div class="mt-4 space-y-3">
+					<div class="mt-fib-21 space-y-fib-13">
 						<div
-							class="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
+							class="rounded-fib-13 p-fib-21 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
-							<div class="text-sm font-medium text-zinc-900 dark:text-zinc-100">E-Mail</div>
-							<a class="link mt-1 block break-all text-sm" href="mailto:{contact.mail}">
+							<div class="text-fib-16 font-medium text-zinc-900 dark:text-zinc-100">E-Mail</div>
+							<a
+								class="link tap-y mt-fib-5 flex items-center break-all text-fib-16"
+								href="mailto:{contact.mail}"
+							>
 								{contact.mail}
 							</a>
 						</div>
 
 						<div
-							class="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
+							class="rounded-fib-13 p-fib-21 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
-							<div class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Fax</div>
-							<span class="mt-1 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+							<div class="text-fib-16 font-medium text-zinc-900 dark:text-zinc-100">Fax</div>
+							<span class="mt-fib-5 text-fib-16 text-zinc-700 dark:text-zinc-300 leading-relaxed">
 								{contact.fax}
 							</span>
 						</div>
 
 						<div
-							class="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
+							class="rounded-fib-13 p-fib-21 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
-							<div class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Soziale Medien</div>
-							<div class="mt-2 w-fit">
+							<div class="text-fib-16 font-medium text-zinc-900 dark:text-zinc-100">
+								Soziale Medien
+							</div>
+							<div class="mt-fib-8 w-fit">
 								<SocialIcons />
 							</div>
 						</div>
 
 						<div
-							class="rounded-xl p-4 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
+							class="rounded-fib-13 p-fib-21 bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
-							<div class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Post</div>
-							<div class="mt-1 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+							<div class="text-fib-16 font-medium text-zinc-900 dark:text-zinc-100">Post</div>
+							<div class="mt-fib-5 text-fib-16 text-zinc-700 dark:text-zinc-300 leading-relaxed">
 								{name}<br />
 								{address.street}<br />
 								{address.zipcode}
@@ -474,9 +485,9 @@
 							</div>
 						</div>
 
-						<div class="rounded-xl border border-accent/30 bg-accent/10 p-4">
-							<div class="text-sm font-medium text-accent">Tipp</div>
-							<p class="mt-1 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+						<div class="rounded-fib-13 border border-accent/30 bg-accent/10 p-fib-21">
+							<div class="text-fib-16 font-medium text-accent">Tipp</div>
+							<p class="mt-fib-5 text-fib-16 text-zinc-700 dark:text-zinc-300 leading-relaxed">
 								Wenn es dringend ist, schreib „DRINGEND“ in die Nachricht.
 							</p>
 						</div>

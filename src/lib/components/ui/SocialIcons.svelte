@@ -53,7 +53,7 @@
 </script>
 
 <div
-	class="flex w-full max-w-[calc(6*2.75rem+5*0.5rem)] flex-wrap gap-2 sm:max-w-[calc(6*2.75rem+5*0.75rem)] sm:gap-3"
+	class="flex w-full max-w-[calc(6*44px+5*8px)] flex-wrap gap-fib-8 pointer-fine:max-w-[calc(6*34px+5*13px)] sm:gap-fib-13"
 >
 	{#each socialLinks as { href, icon, glyph, label }, idx (idx)}
 		<a
@@ -62,7 +62,7 @@
 			rel="noopener noreferrer external"
 			aria-label={label}
 			title={label}
-			class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-all duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 {onTanne
+			class="inline-flex h-fib-34 w-fib-34 pointer-coarse:size-11 shrink-0 items-center justify-center rounded-full transition-all duration-300 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 {onTanne
 				? 'bg-white/10 text-sand ring-1 ring-sand/40 hover:bg-white/20 focus-visible:ring-sand focus-visible:ring-offset-tanne'
 				: 'bg-accent text-on-accent hover:bg-accent-hover focus-visible:ring-accent'}"
 		>

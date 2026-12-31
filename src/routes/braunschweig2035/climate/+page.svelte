@@ -49,15 +49,15 @@
 	];
 </script>
 
-<div class="space-y-5">
+<div class="space-y-fib-21">
 	<!-- HERO SECTION -->
 	<Hero {slogan} />
 
 	<!-- Themenbereiche -->
-	<section class="my-12 px-4 sm:px-6 lg:px-8 space-y-12">
+	<section class="my-fib-55 px-fib-21 lg:px-fib-34 space-y-fib-55">
 		{#each themenbereiche as bereich, index (index)}
 			<div
-				class="reveal card-muted flex flex-col md:flex-row gap-8 items-center p-6"
+				class="reveal card-muted flex flex-col md:flex-row gap-fib-34 items-center p-fib-21"
 				class:md:flex-row-reverse={index % 2 === 1}
 			>
 				<div class="w-full md:w-1/2">
@@ -66,13 +66,13 @@
 						srcset={coverSrcset(`${je_cms_base_url}/uploads/${bereich.bild}`)}
 						sizes="(min-width: 1152px) 472px, (min-width: 768px) 50vw, 100vw"
 						alt={bereich.alt}
-						classNames="rounded-xl object-cover w-full h-64"
+						classNames="rounded-fib-13 object-cover w-full h-fib-233"
 					/>
 				</div>
 
 				<!-- Text mit Titel + Badge -->
 				<div class="w-full md:w-1/2">
-					<div class="flex items-center gap-2 mb-4">
+					<div class="flex items-center gap-fib-8 mb-fib-21">
 						<h2 class="section-title">
 							{bereich.titel}
 						</h2>
@@ -87,9 +87,9 @@
 	</section>
 
 	<!-- Zurück zu den Themen -->
-	<div class="px-4 sm:px-6 lg:px-8">
+	<div class="px-fib-21 lg:px-fib-34">
 		<a href={resolve('/braunschweig2035#themen')} class="btn btn-secondary btn-lg">
-			<Icon name="arrow-left" classes="h-5 w-5" />
+			<Icon name="arrow-left" classes="h-fib-21 w-fib-21" />
 			Alle Themen ansehen
 		</a>
 	</div>

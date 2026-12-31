@@ -129,32 +129,32 @@
 </svelte:head>
 
 <section>
-	<div class="space-y-6">
+	<div class="space-y-fib-21">
 		<!-- HEADER / HERO -->
 		<div
-			class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
+			class="relative overflow-hidden rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70"
 		>
 			<div class="absolute inset-0 bg-tanne" aria-hidden="true"></div>
 			<!-- Eck-Kreise nur auf Tanne, nie auf Fotos -->
 			<BubbleBackground ground="tanne" drift />
 
-			<div class="relative flex min-h-[18rem] flex-col gap-6 p-6 pb-20 sm:p-8 sm:pb-20">
+			<div class="relative flex min-h-[18rem] flex-col gap-fib-21 p-fib-21 pb-fib-89 sm:p-fib-34">
 				<!-- TOP ROW -->
-				<div class="flex items-start justify-between gap-4">
+				<div class="flex items-start justify-between gap-fib-21">
 					<!-- Back -->
 					<button
 						type="button"
 						on:click={goBack}
-						class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-sm text-white/90 backdrop-blur-sm transition hover:bg-white/15 hover:text-white hover:cursor-pointer"
+						class="tap-y inline-flex items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-16 text-white/90 backdrop-blur-sm transition hover:bg-white/15 hover:text-white hover:cursor-pointer"
 					>
 						<Icon name="arrow-left" classes="h-4 w-4" />
 						<span>Zurück</span>
 					</button>
 
 					<!-- Meta Pills -->
-					<div class="flex flex-wrap items-center justify-end gap-2 max-w-[60%]">
+					<div class="flex flex-wrap items-center justify-end gap-fib-8 max-w-[60%]">
 						<span
-							class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs sm:text-sm text-white/90 backdrop-blur-sm"
+							class="inline-flex max-w-full items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-13 sm:text-fib-16 text-white/90 backdrop-blur-sm"
 						>
 							<Icon name={post.type as IconName} classes="h-4 w-4 shrink-0" />
 							<span>{typeLabel(post?.type as string | undefined)}</span>
@@ -162,13 +162,13 @@
 
 						{#if post?.author?.name}
 							<span
-								class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs sm:text-sm text-white/90 backdrop-blur-sm"
+								class="inline-flex max-w-full items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-13 sm:text-fib-16 text-white/90 backdrop-blur-sm"
 							>
 								{#if authorAvatarUrl(post.author)}
 									<Image
 										src={authorAvatarUrl(post.author) ?? ''}
 										alt={post.author.name}
-										classNames="h-5 w-5 shrink-0 rounded-full object-cover"
+										classNames="h-fib-21 w-fib-21 shrink-0 rounded-full object-cover"
 										loading="lazy"
 									/>
 								{/if}
@@ -178,7 +178,7 @@
 
 						{#if post?.createdAt}
 							<span
-								class="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs sm:text-sm text-white/90 backdrop-blur-sm"
+								class="inline-flex max-w-full items-center gap-fib-8 rounded-full border border-white/15 bg-white/10 px-fib-13 py-fib-5 text-fib-13 sm:text-fib-16 text-white/90 backdrop-blur-sm"
 							>
 								<Icon name="calendar" classes="h-4 w-4 shrink-0" />
 								<span>{FormatDate(post.createdAt, 'date')}</span>
@@ -194,7 +194,7 @@
 					</h1>
 
 					{#if post?.description}
-						<p class="mt-3 text-sm sm:text-base text-white/90 leading-relaxed">
+						<p class="mt-fib-13 text-fib-16 text-white/90 leading-relaxed">
 							{post.description}
 						</p>
 					{/if}
@@ -204,14 +204,14 @@
 
 		<!-- Content -->
 		<div
-			class="rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-6 sm:p-8"
+			class="rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70 bg-white dark:bg-zinc-950 p-fib-21 sm:p-fib-34"
 		>
-			<div class="grid gap-8 lg:grid-cols-12 min-w-0">
+			<div class="grid gap-fib-34 lg:grid-cols-12 min-w-0">
 				<!-- Left column -->
-				<div class="lg:col-span-8 min-w-0 space-y-6">
+				<div class="lg:col-span-8 min-w-0 space-y-fib-21">
 					{#if getCoverUrl(post?.cover, true)}
 						<div
-							class="overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70"
+							class="overflow-hidden rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70"
 						>
 							<Image
 								src={getCoverUrl(post.cover, true) ?? ''}
@@ -242,7 +242,7 @@
 				</div>
 
 				<!-- Right column (sticky) -->
-				<aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-24 self-start">
+				<aside class="lg:col-span-4 space-y-fib-21 lg:sticky lg:top-fib-89 self-start">
 					<!-- Share -->
 					<SharePanel
 						url={page.url.href}
@@ -254,10 +254,10 @@
 					<div class="box">
 						<h2 class="box-title">Infos</h2>
 
-						<dl class="mt-3 space-y-3 text-sm">
+						<dl class="mt-fib-13 space-y-fib-13 text-fib-16">
 							{#if post?.updatedAt}
-								<div class="flex items-start justify-between gap-4">
-									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-2">
+								<div class="flex items-start justify-between gap-fib-21">
+									<dt class="text-zinc-600 dark:text-zinc-400 inline-flex items-center gap-fib-8">
 										<Icon name="clock" classes="h-4 w-4" />
 										<span>Zuletzt aktualisiert</span>
 									</dt>
@@ -275,21 +275,21 @@
 
 	<!-- Prev/Next Post -->
 	{#if previousPost || nextPost}
-		<div class="grid gap-4 pt-6 sm:pt-8 sm:grid-cols-2">
+		<div class="grid gap-fib-21 pt-fib-21 sm:pt-fib-34 sm:grid-cols-2">
 			{#if previousPost && previousPost?.documentId}
 				<a
 					href={resolve('/blog/[blogslug]', { blogslug: previousPost.documentId! })}
 					on:click|preventDefault={() =>
 						goto(resolve('/blog/[blogslug]', { blogslug: previousPost.documentId! }))}
-					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
-				       bg-white dark:bg-zinc-950 p-4 sm:p-5
+					class="group rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70
+				       bg-white dark:bg-zinc-950 p-fib-21 sm:p-fib-21
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
 				       min-w-0"
 				>
-					<div class="grid min-w-0 grid-cols-[auto_auto_1fr] items-center gap-3">
+					<div class="grid min-w-0 grid-cols-[auto_auto_1fr] items-center gap-fib-13">
 						<Icon
 							name="arrow-left"
-							classes="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400
+							classes="h-fib-21 w-fib-21 shrink-0 text-zinc-600 dark:text-zinc-400
 						         group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition"
 						/>
 
@@ -300,7 +300,7 @@
 									srcset={coverSrcset(getCoverUrl(previousPost.cover, false))}
 									sizes={THUMB_SIZES}
 									alt={previousPost.cover?.alternativeText ?? previousPost.title}
-									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
+									classNames="h-fib-55 w-fib-55 sm:h-fib-55 sm:w-fib-55 rounded-fib-21 object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
 									copyright={[
 										{
@@ -317,7 +317,7 @@
 									srcset={coverSrcset(getCoverUrl(previousPost.cover, false))}
 									sizes={THUMB_SIZES}
 									alt={previousPost.cover?.alternativeText ?? previousPost.title}
-									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
+									classNames="h-fib-55 w-fib-55 sm:h-fib-55 sm:w-fib-55 rounded-fib-21 object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
 									copyright={[
 										{
@@ -332,17 +332,17 @@
 						{/if}
 
 						<div class="min-w-0">
-							<div class="text-xs text-zinc-600 dark:text-zinc-400">Vorheriger Beitrag</div>
+							<div class="text-fib-13 text-zinc-600 dark:text-zinc-400">Vorheriger Beitrag</div>
 
 							<div
-								class="mt-1 font-semibold text-zinc-900 dark:text-zinc-100
+								class="mt-fib-5 font-semibold text-zinc-900 dark:text-zinc-100
 							       group-hover:underline
 							       min-w-0 wrap-break-word line-clamp-2"
 							>
 								{previousPost.title}
 							</div>
 
-							<div class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+							<div class="mt-fib-5 text-fib-16 text-zinc-600 dark:text-zinc-400">
 								{FormatDate(previousPost.createdAt, 'date')}
 							</div>
 						</div>
@@ -357,12 +357,12 @@
 					href={resolve('/blog/[blogslug]', { blogslug: nextPost.documentId! })}
 					on:click|preventDefault={() =>
 						goto(resolve('/blog/[blogslug]', { blogslug: nextPost.documentId! }))}
-					class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70
-				       bg-white dark:bg-zinc-950 p-4 sm:p-5
+					class="group rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70
+				       bg-white dark:bg-zinc-950 p-fib-21 sm:p-fib-21
 				       hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition
 				       min-w-0"
 				>
-					<div class="grid min-w-0 grid-cols-[auto_auto_1fr_auto] items-center gap-3">
+					<div class="grid min-w-0 grid-cols-[auto_auto_1fr_auto] items-center gap-fib-13">
 						{#if getCoverUrl(nextPost.cover, false)}
 							{#if nextPost?.copyright !== null}
 								<Image
@@ -370,7 +370,7 @@
 									srcset={coverSrcset(getCoverUrl(nextPost.cover, false))}
 									sizes={THUMB_SIZES}
 									alt={nextPost.cover?.alternativeText ?? nextPost.title}
-									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
+									classNames="h-fib-55 w-fib-55 sm:h-fib-55 sm:w-fib-55 rounded-fib-21 object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
 									copyright={[
 										{
@@ -387,7 +387,7 @@
 									srcset={coverSrcset(getCoverUrl(nextPost.cover, false))}
 									sizes={THUMB_SIZES}
 									alt={nextPost.cover?.alternativeText ?? nextPost.title}
-									classNames="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl object-cover border border-zinc-200/70 dark:border-zinc-800/70"
+									classNames="h-fib-55 w-fib-55 sm:h-fib-55 sm:w-fib-55 rounded-fib-21 object-cover border border-zinc-200/70 dark:border-zinc-800/70"
 									loading="lazy"
 									copyright={[
 										{
@@ -402,24 +402,24 @@
 						{/if}
 
 						<div class="min-w-0">
-							<div class="text-xs text-zinc-600 dark:text-zinc-400">Nächster Beitrag</div>
+							<div class="text-fib-13 text-zinc-600 dark:text-zinc-400">Nächster Beitrag</div>
 
 							<div
-								class="mt-1 font-semibold text-zinc-900 dark:text-zinc-100
+								class="mt-fib-5 font-semibold text-zinc-900 dark:text-zinc-100
 							       group-hover:underline
 							       min-w-0 wrap-break-word line-clamp-2"
 							>
 								{nextPost.title}
 							</div>
 
-							<div class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+							<div class="mt-fib-5 text-fib-16 text-zinc-600 dark:text-zinc-400">
 								{FormatDate(nextPost.createdAt, 'date')}
 							</div>
 						</div>
 
 						<Icon
 							name="arrow-right"
-							classes="h-5 w-5 shrink-0 text-zinc-600 dark:text-zinc-400
+							classes="h-fib-21 w-fib-21 shrink-0 text-zinc-600 dark:text-zinc-400
 						         group-hover:text-zinc-900 dark:group-hover:text-zinc-100 transition"
 						/>
 					</div>

@@ -9,7 +9,9 @@
 	export let image: string = '';
 </script>
 
-<div class="relative overflow-hidden rounded-2xl border border-zinc-200/70 dark:border-zinc-800/70">
+<div
+	class="relative overflow-hidden rounded-fib-21 border border-zinc-200/70 dark:border-zinc-800/70"
+>
 	{#if image}
 		<div
 			class="absolute inset-0 bg-cover bg-center"
@@ -23,7 +25,7 @@
 		<BubbleBackground ground="tanne" drift />
 	{/if}
 
-	<div class="relative p-6 sm:p-10">
+	<div class="relative p-fib-21 sm:p-fib-34">
 		{#if eyebrow}
 			<div class="eyebrow-on-image">
 				<span class="eyebrow-dot"></span>
@@ -31,10 +33,10 @@
 			</div>
 		{/if}
 
-		<h1 class="page-title mt-4 text-white">{title}</h1>
+		<h1 class="page-title mt-fib-21 text-white">{title}</h1>
 
 		{#if description}
-			<p class="mt-3 max-w-2xl leading-relaxed text-white/85">{description}</p>
+			<p class="mt-fib-13 max-w-2xl leading-relaxed text-white/85">{description}</p>
 		{/if}
 
 		<slot />

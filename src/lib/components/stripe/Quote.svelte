@@ -4,10 +4,10 @@
 	export let position: string;
 </script>
 
-<div class="prose max-w-none mb-6">
-	<figure class="card-muted max-w-3xl text-start p-6">
+<div class="prose max-w-none mb-fib-21">
+	<figure class="card-muted max-w-3xl text-start p-fib-21">
 		<svg
-			class="size-7.5 mb-3 text-accent"
+			class="size-fib-34 mb-fib-13 text-accent"
 			aria-hidden="true"
 			xmlns="http://www.w3.org/2000/svg"
 			fill="currentColor"
@@ -18,18 +18,20 @@
 			/>
 		</svg>
 		<blockquote>
-			<p class="text-2xl italic font-medium text-zinc-800 dark:text-zinc-200">
+			<p class="text-fib-21 italic font-medium text-zinc-800 dark:text-zinc-200">
 				{body}
 			</p>
 		</blockquote>
 		{#if name}
-			<figcaption class="flex items-center justify-center mt-6 space-x-3 rtl:space-x-reverse">
+			<figcaption
+				class="flex items-center justify-center mt-fib-21 space-x-fib-13 rtl:space-x-reverse"
+			>
 				<div
 					class="flex items-center divide-x rtl:divide-x-reverse divide-zinc-300 dark:divide-zinc-700"
 				>
-					<cite class="pe-3 font-medium text-zinc-900 dark:text-zinc-100">{name}</cite>
+					<cite class="pe-fib-13 font-medium text-zinc-900 dark:text-zinc-100">{name}</cite>
 					{#if position}
-						<cite class="ps-3 text-sm text-zinc-600 dark:text-zinc-400">{position}</cite>
+						<cite class="ps-fib-13 text-fib-16 text-zinc-600 dark:text-zinc-400">{position}</cite>
 					{/if}
 				</div>
 			</figcaption>
