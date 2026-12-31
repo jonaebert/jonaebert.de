@@ -61,7 +61,7 @@
 				</div>
 
 				<!-- Desktop nav -->
-				<nav class="hidden md:flex items-center gap-1">
+				<nav aria-label="Hauptnavigation" class="hidden md:flex items-center gap-1">
 					{#each navItems as item, idx (idx)}
 						<a
 							href={resolve(item.href)}

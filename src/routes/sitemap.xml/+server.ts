@@ -14,7 +14,8 @@ const pages_08 = [
 	'braunschweig2035/quartiere',
 	'contact',
 	'legal/imprint',
-	'legal/privacy'
+	'legal/privacy',
+	'legal/accessibility'
 ];
 
 // Building sitemap

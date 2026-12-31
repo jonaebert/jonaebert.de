@@ -92,7 +92,7 @@
 					</div>
 				</summary>
 
-				<nav class="mt-4">
+				<nav aria-label="Inhaltsverzeichnis" class="mt-4">
 					<ul class="grid gap-1.5">
 						{#each toc as item, idx (idx)}
 							<li>
