@@ -4,7 +4,6 @@
 	import LatestPosts from '#lib/components/home/LatestPosts.svelte';
 	import UpcomingEvents from '#lib/components/home/UpcomingEvents.svelte';
 	import BezirksKarte from '#lib/components/home/BezirksKarte.svelte';
-	import BubbleBackground from '#lib/components/ui/BubbleBackground.svelte';
 
 	export let data;
 	const { posts, events, portraitCopyright } = data;
@@ -50,13 +49,15 @@
 	</section>
 
 	<section class="relative overflow-hidden rounded-2xl bg-grashalm p-6 text-tanne-deep sm:p-8">
-		<BubbleBackground className="hidden sm:block" />
 		<div class="relative flex flex-col items-start gap-4 sm:max-w-[65%]">
 			<div>
 				<h2 class="text-xl font-semibold tracking-tight sm:text-2xl">Sprechen Sie mich an</h2>
 				<p class="mt-1">Ich habe ein offenes Ohr für Ihre Anliegen.</p>
 			</div>
-			<a href={resolve('/contact')} class="btn btn-lg bg-tanne text-white hover:bg-tanne-deep">
+			<a
+				href={resolve('/contact')}
+				class="btn btn-lg bg-tanne text-white hover:bg-tanne-deep focus-visible:ring-tanne-deep dark:focus-visible:ring-white"
+			>
 				Kontakt aufnehmen
 			</a>
 		</div>

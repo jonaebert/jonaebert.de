@@ -76,13 +76,13 @@
 				</a>
 				<a
 					href={resolve('/braunschweig2035')}
-					class="btn btn-lg text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto"
+					class="btn btn-lg px-3 text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto sm:px-6"
 				>
 					Braunschweig 2035
 				</a>
 				<a
 					href={resolve('/contact')}
-					class="btn btn-lg text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto"
+					class="btn btn-lg px-3 text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto sm:px-6"
 				>
 					Kontakt
 				</a>
