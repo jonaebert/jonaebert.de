@@ -95,7 +95,7 @@
 	{/if}
 </svelte:head>
 
-<div class="min-h-dvh bg-sand text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+<div class="flex min-h-dvh flex-col bg-sand text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
 	<a
 		href="#main"
 		class="sr-only rounded-xl bg-tanne px-4 py-2 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 dark:bg-accent dark:text-on-accent"
@@ -103,7 +103,7 @@
 		Zum Inhalt springen
 	</a>
 	<Header />
-	<main id="main" tabindex="-1" class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
+	<main id="main" tabindex="-1" class="mx-auto w-full flex-1 max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
 		{@render children()}
 	</main>
 	<Footer />

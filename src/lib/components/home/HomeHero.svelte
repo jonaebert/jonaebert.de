@@ -18,7 +18,7 @@
 	<BubbleBackground ground="tanne" drift />
 
 	<div
-		class="relative flex flex-col gap-6 p-6 pb-40 sm:p-10 sm:pb-40 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-10 lg:pb-24"
+		class="relative flex flex-col gap-6 p-6 pb-32 sm:p-10 sm:pb-40 lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-10 lg:pb-24"
 	>
 		<div class="flex shrink-0 flex-col items-start gap-2 lg:mr-6 lg:items-center">
 			<a
@@ -67,28 +67,28 @@
 				Ort.
 			</p>
 
-			<div class="mt-6 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
+			<div class="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
 				<a
 					href={resolve('/about')}
-					class="btn btn-lg bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
+					class="btn btn-lg col-span-2 bg-grashalm text-tanne-deep hover:bg-grashalm/85 sm:w-auto"
 				>
 					Über mich
 				</a>
 				<a
 					href={resolve('/braunschweig2035')}
-					class="btn btn-lg text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto"
+					class="btn btn-lg px-3 text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto sm:px-6"
 				>
 					Braunschweig 2035
 				</a>
 				<a
 					href={resolve('/contact')}
-					class="btn btn-lg text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto"
+					class="btn btn-lg px-3 text-white ring-1 ring-white/40 ring-inset hover:bg-white/10 sm:w-auto sm:px-6"
 				>
 					Kontakt
 				</a>
 			</div>
 
-			<div class="mt-6 w-fit text-white">
+			<div class="mt-6 hidden w-fit text-white sm:block">
 				<SocialIcons onTanne />
 			</div>
 		</div>
